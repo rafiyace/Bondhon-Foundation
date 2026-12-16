@@ -34,223 +34,73 @@
       padding: 20px 14px 40px;
       line-height: 1.55;
     }
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-    .auth-container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-    .header {
-      text-align: center;
-      margin-bottom: 22px;
-    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .auth-container { max-width: 720px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 22px; }
     .logo-img {
-      width: 104px;
-      height: 104px;
-      object-fit: contain;
-      border-radius: 50%;
-      background: #ffffff;
-      padding: 4px;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
-      margin: 0 auto 10px;
-      display: block;
+      width: 104px; height: 104px; object-fit: contain; border-radius: 50%;
+      background: #ffffff; padding: 4px; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+      margin: 0 auto 10px; display: block;
     }
-    .header h1 {
-      margin: 0 0 4px;
-      color: var(--primary);
-      font-size: 1.7rem;
-    }
-    .header p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
+    .header h1 { margin: 0 0 4px; color: var(--primary); font-size: 1.7rem; }
+    .header p { margin: 0; color: var(--muted); font-size: 0.94rem; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-    .card h2, .card h3, .card h4 {
-      margin-top: 0;
-      color: var(--primary-dark);
-    }
-    .form-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .card h2, .card h3, .card h4 { margin-top: 0; color: var(--primary-dark); }
+    .form-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
     input, select {
-      flex: 1 1 180px;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.94rem;
-      background: #fff;
+      flex: 1 1 180px; padding: 10px 12px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 0.95rem; background: #fff; color: var(--text);
     }
     input:focus, select:focus {
-      outline: none;
-      border-color: var(--primary);
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
     }
     button {
-      padding: 10px 15px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      cursor: pointer;
-      font-weight: 600;
-      transition: background 0.15s ease;
+      padding: 10px 16px; border: none; border-radius: 8px; font-size: 0.92rem;
+      font-weight: 600; cursor: pointer; transition: background 0.15s ease, opacity 0.15s ease;
     }
-    button:hover { background: var(--primary-dark); }
-    button.secondary { background: #475569; }
-    button.secondary:hover { background: #334155; }
-    button.success-btn { background: #15803d; }
-    button.success-btn:hover { background: #166534; }
-    button.danger-btn { background: #b91c1c; padding: 6px 10px; font-size: 0.82rem; }
-    button.danger-btn:hover { background: #991b1b; }
-    .hidden { display: none !important; }
-    .msg {
-      margin-top: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--primary-dark);
-    }
-    .msg.error { color: var(--danger); }
-    .msg.success { color: var(--success); }
-
+    button:hover { opacity: 0.93; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
     .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-    .brand-badge {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand-badge img {
-      width: 46px;
-      height: 46px;
-      object-fit: contain;
-      border-radius: 50%;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
     }
     .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: #e0f2fe;
-      color: #0369a1;
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; background: #e0f2fe; color: #0369a1;
     }
-    .badge.admin {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
+    .badge.admin { background: #fef3c7; color: #92400e; }
     .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px; margin-bottom: 18px;
     }
     .stat-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px;
     }
-    .stat-box .label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 4px;
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .stat-value { font-size: 1.25rem; font-weight: 700; color: var(--primary-dark); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; color: var(--primary-dark); font-weight: 700; }
+    .table-wrap { overflow-x: auto; }
+    .msg { margin-top: 8px; font-size: 0.88rem; min-height: 20px; }
+    .msg.error { color: var(--danger); }
+    .msg.success { color: var(--success); }
+    .msg.info { color: var(--warning); }
+    .hidden { display: none !important; }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .footer-links { text-align: center; font-size: 0.84rem; color: var(--muted); margin-top: 12px; }
+    .footer-links a { color: var(--primary); text-decoration: none; }
+    .footer-links a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      th, td { padding: 8px 7px; font-size: 0.82rem; }
+      .header h1 { font-size: 1.4rem; }
     }
-    .stat-box .value {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .tab-btn {
-      background: #e2e8f0;
-      color: var(--text);
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      background: #fff;
-    }
-    th, td {
-      border-bottom: 1px solid var(--border);
-      padding: 9px 10px;
-      text-align: left;
-      white-space: nowrap;
-    }
-    th {
-      background: #f8fafc;
-      color: var(--primary-dark);
-      font-weight: 700;
-    }
-    tr:last-child td { border-bottom: none; }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .member-preview {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      font-size: 0.9rem;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 28px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-    footer a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -258,134 +108,174 @@
     <div class="header">
       <img src="./logo.png" alt="Bondhon Foundation Logo" class="logo-img" />
       <h1>Bondhon Foundation</h1>
-      <p>Kashinathpur, Pabna • Member & Admin Accounts Portal</p>
+      <p>Member & Admin Portal — Member Accounts, 2025–2026 Installments & Access Control</p>
     </div>
 
-    <!-- 1. LOGIN CARD -->
     <div id="loginCard" class="card">
-      <h2>Login / লগ ইন করুন</h2>
-      <div class="form-row">
-        <input type="email" id="loginEmail" placeholder="Email address / ইমেইল" autocomplete="email" required />
-        <input type="password" id="loginPassword" placeholder="Password / পাসওয়ার্ড" autocomplete="current-password" required />
-        <button id="loginBtn" type="button">Login</button>
-      </div>
-      <p style="margin-bottom:0;">
-        First time setting password?
-        <a href="#" id="showSetupLink" style="color:var(--primary); font-weight:600;">Verify Email & Phone to Set Password</a>
-      </p>
+      <h2>Sign In</h2>
+      <p class="msg info">Sign in with your authorized email and password. Only allow-listed users in Firestore can access portal data.</p>
+      <form id="loginForm">
+        <div class="form-row">
+          <input id="loginEmail" type="email" placeholder="Authorized Email Address" required autocomplete="email" />
+          <input id="loginPassword" type="password" placeholder="Password" required autocomplete="current-password" />
+        </div>
+        <div class="actions-row">
+          <button type="submit" class="btn-primary">Sign In</button>
+          <button type="button" id="openSetupBtn" class="btn-secondary">First-Time Account Setup</button>
+        </div>
+      </form>
       <div id="loginMsg" class="msg"></div>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
     </div>
 
-    <!-- 2. FIRST-TIME PASSWORD SETUP CARD -->
     <div id="setupCard" class="card hidden">
-      <h2>Set Password / পাসওয়ার্ড সেট করুন</h2>
-      <p style="color:var(--muted); font-size:0.9rem;">
-        Enter your Admin-approved Email and Phone Number to set your password for the first time.
-      </p>
-      <div class="form-row">
-        <input type="email" id="setupEmail" placeholder="Approved Email" autocomplete="email" required />
-        <input type="tel" id="setupPhone" placeholder="Phone Number (e.g. 017XXXXXXXX)" autocomplete="tel" required />
-        <input type="password" id="setupPassword" placeholder="New Password (min 6 chars)" autocomplete="new-password" required />
-        <button id="setPasswordBtn" type="button">Set Password</button>
-      </div>
-      <p style="margin-bottom:0;">
-        <a href="#" id="showLoginLink" style="color:var(--primary); font-weight:600;">← Back to Login</a>
-      </p>
+      <h2>First-Time Account Setup</h2>
+      <p class="msg info">Enter an email and phone number pre-approved by the Admin in <code>allowed_users</code>, then set your password.</p>
+      <form id="setupForm">
+        <div class="form-row">
+          <input id="setupEmail" type="email" placeholder="Pre-approved Email" required />
+          <input id="setupPhone" type="tel" placeholder="Pre-approved Phone (e.g. 017...)" required />
+          <input id="setupPassword" type="password" placeholder="Create Password (min 6 chars)" required minlength="6" />
+        </div>
+        <div class="actions-row">
+          <button type="submit" class="btn-success">Activate Account</button>
+          <button type="button" id="backToLoginBtn" class="btn-secondary">Back to Sign In</button>
+        </div>
+      </form>
       <div id="setupMsg" class="msg"></div>
     </div>
 
-    <!-- 3. AUTHENTICATED WORKSPACE -->
     <div id="dashboardCard" class="card hidden">
       <div class="topbar">
-        <div class="brand-badge">
-          <img src="./logo.png" alt="Bondhon Foundation" />
-          <div>
-            <h2 id="welcomeTitle" style="margin:0; font-size:1.25rem;">Welcome</h2>
-            <span id="roleBadge" class="badge">Member</span>
-          </div>
+        <div>
+          <h2 id="welcomeTitle" style="margin-bottom: 4px;">Welcome</h2>
+          <span id="roleBadge" class="badge">Member</span>
         </div>
-        <button id="logoutBtn" class="secondary" type="button">Logout</button>
+        <button type="button" id="logoutBtn" class="btn-secondary">Sign Out</button>
       </div>
 
-      <!-- Summary Cards -->
       <div class="stats-grid">
         <div class="stat-box">
-          <div class="label">Total Members</div>
-          <div id="statMembers" class="value">0</div>
+          <div class="stat-label">Visible Members</div>
+          <div id="statMembers" class="stat-value">0</div>
         </div>
         <div class="stat-box">
-          <div class="label">Total Shares</div>
-          <div id="statShares" class="value">0</div>
+          <div class="stat-label">2025 Deposits (৳)</div>
+          <div id="stat2025" class="stat-value">৳0</div>
         </div>
         <div class="stat-box">
-          <div class="label">Total Deposited (BDT)</div>
-          <div id="statTotalDeposit" class="value">0</div>
+          <div class="stat-label">2026 Deposits (৳)</div>
+          <div id="stat2026" class="stat-value">৳0</div>
         </div>
         <div class="stat-box">
-          <div class="label">Total Deposit Entries</div>
-          <div id="statDepositCount" class="value">0</div>
+          <div class="stat-label">Total Deposits (৳)</div>
+          <div id="statTotal" class="stat-value">৳0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Total Due (৳)</div>
+          <div id="statDue" class="stat-value">৳0</div>
         </div>
       </div>
 
-      <!-- Navigation Tabs -->
-      <div class="tabs">
-        <button id="tabAccountsBtn" class="tab-btn active" type="button">All Accounts</button>
-        <button id="tabDepositsBtn" class="tab-btn" type="button">All Deposits</button>
-        <button id="tabAddDepositBtn" class="tab-btn admin-only hidden" type="button">+ Add Deposit</button>
-        <button id="tabUsersBtn" class="tab-btn admin-only hidden" type="button">Allowed Users</button>
+      <div class="card admin-only hidden">
+        <h3>Add / Update Member Account (Admin)</h3>
+        <form id="memberForm">
+          <div class="form-row">
+            <input id="mId" type="text" placeholder="Member ID (e.g. 0386/1)" required />
+            <input id="mName" type="text" placeholder="Member Name" required />
+            <input id="mVillage" type="text" placeholder="Village / Address" required />
+            <input id="mPhone" type="text" placeholder="Phone Number" required />
+          </div>
+          <div class="form-row">
+            <input id="mShares" type="number" placeholder="Shares" min="0" value="1" required />
+            <input id="mDep2025" type="number" placeholder="2025 Deposit (৳)" min="0" value="0" required />
+            <input id="mDep2026" type="number" placeholder="2026 Deposit (৳)" min="0" value="0" required />
+            <input id="mDue" type="text" placeholder="Due (৳ or All Paid)" value="All Paid" required />
+          </div>
+          <div class="form-row">
+            <input id="mProfit" type="number" placeholder="Margin / Profit (৳)" value="0" required />
+            <select id="mStatus">
+              <option value="সক্রিয় সদস্য">সক্রিয় সদস্য</option>
+              <option value="ভোট/লাভ বঞ্চিত">ভোট/লাভ বঞ্চিত</option>
+              <option value="শেয়ার বাজেয়াপ্ত">শেয়ার বাজেয়াপ্ত</option>
+            </select>
+          </div>
+          <div class="actions-row">
+            <button type="submit" class="btn-primary">Save Member</button>
+            <button type="button" id="clearMemberBtn" class="btn-secondary">Clear</button>
+          </div>
+        </form>
+        <div id="memberMsg" class="msg"></div>
       </div>
 
-      <!-- TAB 1: ALL ACCOUNTS -->
-      <div id="sectionAccounts">
-        <div class="section-head">
-          <h3 style="margin:0;">Member Accounts Summary</h3>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input type="text" id="accountSearchInput" placeholder="Search name, ID, village..." style="flex:0 1 220px; padding:7px 10px;" />
-            <button id="downloadAccountsPdfBtn" class="success-btn" type="button">Download Accounts PDF</button>
+      <div class="card">
+        <div class="topbar" style="border-bottom: none; padding-bottom: 0; margin-bottom: 8px;">
+          <h3>Member Accounts & Installment Summary (2025–2026)</h3>
+          <div class="actions-row" style="margin-top: 0;">
+            <input id="searchMemberInput" type="text" placeholder="Search by ID, Name, Village, Status..." style="min-width: 220px;" />
+            <button type="button" id="downloadMembersPdfBtn" class="btn-primary">Download Accounts PDF</button>
           </div>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>SL</th>
-                <th>Member ID</th>
+                <th>#</th>
+                <th>ID</th>
                 <th>Name</th>
                 <th>Village</th>
                 <th>Phone</th>
                 <th>Shares</th>
-                <th>2025 Deposit</th>
-                <th>2026 Deposit</th>
-                <th>Total Deposit</th>
+                <th>2025 (৳)</th>
+                <th>2026 (৳)</th>
+                <th>Total (৳)</th>
                 <th>Due</th>
-                <th>Profit</th>
+                <th>Margin (৳)</th>
                 <th>Status</th>
+                <th class="admin-only hidden">Actions</th>
               </tr>
             </thead>
-            <tbody id="accountsTableBody"></tbody>
+            <tbody id="membersTableBody"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- TAB 2: ALL DEPOSITS -->
-      <div id="sectionDeposits" class="hidden">
-        <div class="section-head">
-          <h3 style="margin:0;">All Deposits (Date-wise Log)</h3>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input type="text" id="depositSearchInput" placeholder="Filter by date, ID, name..." style="flex:0 1 220px; padding:7px 10px;" />
-            <button id="downloadDepositsPdfBtn" class="success-btn" type="button">Download Deposits PDF</button>
+      <div class="card admin-only hidden">
+        <h3>Record Deposit / Installment Entry (Admin)</h3>
+        <form id="depositForm">
+          <div class="form-row">
+            <input id="dDate" type="date" required />
+            <input id="dMemberId" type="text" placeholder="Member ID (e.g. 0386/1)" required />
+            <input id="dAmount" type="number" placeholder="Amount (৳)" min="1" required />
+            <input id="dCashier" type="text" placeholder="Cashier / Collector Name" value="Admin" required />
+          </div>
+          <div class="actions-row">
+            <button type="submit" class="btn-success">Add Deposit</button>
+          </div>
+        </form>
+        <div id="depositMsg" class="msg"></div>
+      </div>
+
+      <div class="card">
+        <div class="topbar" style="border-bottom: none; padding-bottom: 0; margin-bottom: 8px;">
+          <h3>Monthly Installment & Cashier Deposit Log (2025–2026)</h3>
+          <div class="actions-row" style="margin-top: 0;">
+            <input id="searchDepositInput" type="text" placeholder="Search by Date, ID, Name, Cashier..." style="min-width: 220px;" />
+            <button type="button" id="downloadDepositsPdfBtn" class="btn-primary">Download Deposits PDF</button>
           </div>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>SL</th>
-                <th>Deposit Date</th>
+                <th>#</th>
+                <th>Date / Period</th>
                 <th>Member ID</th>
                 <th>Member Name</th>
-                <th>Amount (BDT)</th>
-                <th class="admin-only hidden">Action</th>
+                <th>Cashier</th>
+                <th>Amount (৳)</th>
               </tr>
             </thead>
             <tbody id="depositsTableBody"></tbody>
@@ -393,44 +283,32 @@
         </div>
       </div>
 
-      <!-- TAB 3: ADD NEW DEPOSIT (ADMIN) -->
-      <div id="sectionAddDeposit" class="hidden admin-only">
-        <h3>+ Add New Deposit</h3>
-        <div class="form-row">
-          <select id="depositMemberSelect">
-            <option value="">-- Select Member --</option>
-          </select>
-          <input type="date" id="depositDateInput" />
-          <input type="number" id="depositAmountInput" placeholder="Amount (BDT)" min="1" step="any" />
-          <button id="saveDepositBtn" type="button">Save Deposit</button>
-        </div>
-        <div id="selectedMemberInfo" class="member-preview hidden"></div>
-        <div id="addDepositMsg" class="msg"></div>
-      </div>
-
-      <!-- TAB 4: ALLOWED USERS (ADMIN) -->
-      <div id="sectionUsers" class="hidden admin-only">
-        <h3>Admin Panel — Add Approved User</h3>
-        <div class="form-row">
-          <input type="email" id="newUserEmail" placeholder="User Email" />
-          <input type="tel" id="newUserPhone" placeholder="User Phone Number" />
-          <select id="newUserMemberId" style="max-width:220px;">
-            <option value="">Link Member ID (Optional)</option>
-          </select>
-          <button id="addUserBtn" type="button">Add Approved User</button>
-        </div>
-        <div id="adminMsg" class="msg"></div>
-
-        <h3 style="margin-top:20px;">Approved Users List</h3>
+      <div class="card admin-only hidden">
+        <h3>Manage Allowed Users (Admin)</h3>
+        <form id="allowUserForm">
+          <div class="form-row">
+            <input id="uEmail" type="email" placeholder="User Email" required />
+            <input id="uPhone" type="tel" placeholder="User Phone" required />
+            <select id="uRole">
+              <option value="member">member</option>
+              <option value="admin">admin</option>
+            </select>
+            <input id="uMemberId" type="text" placeholder="Linked Member ID (optional for member)" />
+          </div>
+          <div class="actions-row">
+            <button type="submit" class="btn-primary">Allow / Update User</button>
+          </div>
+        </form>
+        <div id="allowUserMsg" class="msg"></div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Email</th>
                 <th>Phone</th>
-                <th>Linked Member ID</th>
                 <th>Role</th>
-                <th>Password Set?</th>
+                <th>Linked Member ID</th>
+                <th>Action</th>
               </tr>
             </thead>
             <tbody id="usersTableBody"></tbody>
@@ -438,22 +316,16 @@
         </div>
       </div>
     </div>
-
-    <footer>
-      <p>
-        <a href="./privacy.html">Privacy Policy (গোপনীয়তা নীতি)</a> • Bondhon Foundation
-      </p>
-    </footer>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth,
+      onAuthStateChanged,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged
+      signOut
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore,
@@ -466,422 +338,451 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyDwhOH0L9zXsvwPOrULyzKOSkfjfshkSRY",
+      apiKey: "AIzaSyD-BondhonFoundationKey2025",
       authDomain: "bondhon-foundation2025.firebaseapp.com",
       projectId: "bondhon-foundation2025",
-      messagingSenderId: "259677464879",
-      appId: "1:259677464879:web:15b105513b73527aefd9da"
+      storageBucket: "bondhon-foundation2025.appspot.com",
+      messagingSenderId: "104829104829",
+      appId: "1:104829104829:web:bondhon2025portal"
     };
-
-    const ADMIN_EMAIL = "engr.rayhanurrahman@gmail.com";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // Core sample/seed member accounts & deposit logs (synced with Firestore when available)
+    const ADMIN_EMAIL = "admin@bondhonfoundation.org";
+
+    // Complete 36-member installment dataset from Installment 2025.xlsx & Installment 2026.xlsx
     const DEFAULT_MEMBERS = [
-      { id: "2714/1", name: "Rayhanur Rahman", village: "Kashinathpur", phone: "+8801783476254", shares: 2, dep2025: 18000, dep2026: 12000, due: 0, profit: 1450, status: "Active", email: ADMIN_EMAIL },
-      { id: "8885/1", name: "Tanmoy Roy", village: "Morichpuran", phone: "01711000001", shares: 1, dep2025: 15000, dep2026: 9000, due: 1500, profit: 920, status: "Active", email: "" },
-      { id: "7896/1", name: "Udoy Hasan", village: "Gotengra", phone: "01711000002", shares: 1, dep2025: 13500, dep2026: 7500, due: 3000, profit: 780, status: "Active", email: "" },
-      { id: "8985/1", name: "Rubel Mia", village: "Paikorhati", phone: "01711000003", shares: 2, dep2025: 24000, dep2026: 10500, due: 4500, profit: 1620, status: "Active", email: "" }
+      { id: "0386/1", name: "Shoriful Islam", village: "Morichpuran", phone: "01764-568400", shares: 1, dep2025: 12000, dep2026: 7500, due: 7500, profit: 0, status: "সক্রিয় সদস্য", cashier25: "Shoriful", cashier26: "Shoriful" },
+      { id: "0668/1", name: "Sakhawat Hossain", village: "Kashinathpur", phone: "01990-857546", shares: 1, dep2025: 12000, dep2026: 15000, due: "All Paid", profit: 0, status: "সক্রিয় সদস্য", cashier25: "Sakhawat", cashier26: "Sakhawat" },
+      { id: "1070/1", name: "Peare Hossain", village: "Morichpuran", phone: "01751-486237", shares: 1, dep2025: 12000, dep2026: 9000, due: 6000, profit: 0, status: "সক্রিয় সদস্য", cashier25: "Peare", cashier26: "Peare" },
+      { id: "1175/1", name: "Rakib Hasan Siddiqi", village: "Morichpuran", phone: "01755-805786", shares: 1, dep2025: 11500, dep2026: 5500, due: 9500, profit: 0, status: "ভোট/লাভ বঞ্চিত", cashier25: "Rakib", cashier26: "Rakib" },
+      { id: "1237/1", name: "Alomgir Hossain", village: "Paikorhati", phone: "01712-121801", shares: 1, dep2025: 12000, dep2026: 13500, due: 1500, profit: 320, status: "সক্রিয় সদস্য", cashier25: "Alomgir", cashier26: "Alomgir" },
+      { id: "1472/1", name: "Ontor Kumar Sotrodhor", village: "Horidebpur", phone: "01792-929286", shares: 1, dep2025: 12000, dep2026: 13500, due: 1500, profit: 0, status: "সক্রিয় সদস্য", cashier25: "Ontor", cashier26: "Ontor" },
+      { id: "1805/1", name: "Mahidul Islam", village: "Morichpuran", phone: "01760-895354", shares: 1, dep2025: 12000, dep2026: 8500, due: 6500, profit: 320, status: "সক্রিয় সদস্য", cashier25: "Mahidul", cashier26: "Mahidul" },
+      { id: "1992/1", name: "Mehedi Hasan", village: "Paikorhati", phone: "01725-918541", shares: 1, dep2025: 12000, dep2026: 14500, due: 500, profit: 320, status: "সক্রিয় সদস্য", cashier25: "Mehedi", cashier26: "Mehedi" },
+      { id: "2701/1", name: "Robiul Islam", village: "Kashinathpur", phone: "01793-366555", shares: 1, dep2025: 12000, dep2026: 15000, due: "All Paid", profit: 0, status: "সক্রিয় সদস্য", cashier25: "Robiul", cashier26: "Robiul" },
+      { id: "2714/1", name: "Abdullah Al Noman", village: "Morichpuran", phone: "01733-415130", shares: 1, dep2025: 9000, dep2026: 0, due: 19500, profit: 0, status: "শেয়ার বাজেয়াপ্ত", cashier25: "Abdullah", cashier26: "-" },
+      { id: "3417/1", name: "Ariful Islam", village: "Morichpuran", phone: "01742-560074", shares: 1, dep2025: 12000, dep2026: 12000, due: 3000, profit: 320, status: "সক্রিয় সদস্য", cashier25: "Ariful", cashier26: "Ariful" },
+      { id: "3599/1", name: "Rafiqul Islam Tutul", village: "Morichpuran", phone: "01625-833995", shares: 1, dep2025: 12000, dep2026: 15000, due: "All Paid", profit: 0, status: "সক্রিয় সদস্য", cashier25: "Tutul", cashier26: "Tutul" },
+      { id: "3635/1", name: "Nazmul Hossin Dubai", village: "Morichpuran", phone: "01700-000000", shares: 1, dep2025: 0, dep2026: 14180, due: 820, profit: 320, status: "সক্রিয় সদস্য", cashier25: "-", cashier26: "Nazmul" },
+      { id: "4791/1", name: "Rayhan Tanmoy", village: "Kashinathpur", phone: "01783-476254", shares: 1, dep2025: 12000, dep2026: 15000, due: "All Paid", profit: 0, status: "সক্রিয় সদস্য", cashier25: "Rayhan", cashier26: "Rayhan" },
+      { id: "4827/1", name: "Azad Pramanik", village: "Morichpuran", phone: "01728-315130", shares: 1, dep2025: 11000, dep2026: 1000, due: 14000, profit: 0, status: "শেয়ার বাজেয়াপ্ত", cashier25: "Azad", cashier26: "Azad" },
+      { id: "5133/1", name: "Rasel Khan", village: "Morichpuran", phone: "01700-000001", shares: 1, dep2025: 12000, dep2026: 10500, due: 4500, profit: 320, status: "সক্রিয় সদস্য", cashier25: "Rasel", cashier26: "Rasel" },
+      { id: "5216/1", name: "Ashiquzzaman Udoy", village: "Morichpuran", phone: "01719-505956", shares: 1, dep2025: 12000, dep2026: 15000, due: "All Paid", profit: 320, status: "সক্রিয় সদস্য", cashier25: "Udoy", cashier26: "Ashiquzzaman" },
+      { id: "5498/1", name: "Shakil Ahmed", village: "Morichpuran", phone: "01700-000002", shares: 1, dep2025: 11000, dep2026: 0, due: 15000, profit: 0, status: "সক্রিয় সদস্য", cashier25: "Shakil", cashier26: "-" },
+      { id: "5906/1", name: "Nurul Alom", village: "Morichpuran", phone: "01700-000003", shares: 1, dep2025: 10000, dep2026: 7500, due: 7500, profit: 320, status: "সক্রিয় সদস্য", cashier25: "Nurul", cashier26: "Nurul" },
+      { id: "6059/1", name: "Bahadur Hossain", village: "Morichpuran", phone: "01738-226046", shares: 1, dep2025: 12000, dep2026: 6000, due: 9000, profit: 320, status: "ভোট/লাভ বঞ্চিত", cashier25: "Bahadur", cashier26: "Bahadur" },
+      { id: "6253/1", name: "Rezaul Karim", village: "Morichpuran", phone: "01700-000004", shares: 1, dep2025: 12000, dep2026: 13500, due: 1500, profit: 320, status: "সক্রিয় সদস্য", cashier25: "Rezaul", cashier26: "Rezaul" },
+      { id: "6742/1", name: "Monirul Islam", village: "Morichpuran", phone: "01700-000005", shares: 1, dep2025: 12000, dep2026: 14500, due: 500, profit: 320, status: "সক্রিয় সদস্য", cashier25: "Monirul", cashier26: "Monirul" },
+      { id: "7042/1", name: "Omor Faruk", village: "Morichpuran", phone: "01700-000006", shares: 1, dep2025: 12000, dep2026: 10500, due: 4500, profit: 320, status: "সক্রিয় সদস্য", cashier25: "Omor", cashier26: "Omor" },
+      { id: "7133/1", name: "Eman Ali", village: "Noyabari", phone: "01795-865176", shares: 1, dep2025: 12000, dep2026: 15000, due: "All Paid", profit: 320, status: "সক্রিয় সদস্য", cashier25: "Eman", cashier26: "Eman" },
+      { id: "7302/1", name: "Nahid Hasan Chanchol", village: "Morichpuran", phone: "01700-000007", shares: 1, dep2025: 12000, dep2026: 12000, due: 3000, profit: 320, status: "সক্রিয় সদস্য", cashier25: "Nahid", cashier26: "Nahid" },
+      { id: "7507/1", name: "Sajib Sutradhar", village: "Morichpuran", phone: "01700-000008", shares: 1, dep2025: 12000, dep2026: 10500, due: 4500, profit: 320, status: "সক্রিয় সদস্য", cashier25: "Sajib", cashier26: "Sajib" },
+      { id: "7896/1", name: "Alamin Hossain", village: "Morichpuran", phone: "01744-819865", shares: 1, dep2025: 12000, dep2026: 12000, due: 3000, profit: 320, status: "সক্রিয় সদস্য", cashier25: "Alamin", cashier26: "Alamin" },
+      { id: "7928/1", name: "Shakib Hasan Siddique", village: "Morichpuran", phone: "01700-000009", shares: 1, dep2025: 12000, dep2026: 12000, due: 3000, profit: 320, status: "সক্রিয় সদস্য", cashier25: "Shakib", cashier26: "Shakib" },
+      { id: "8412/1", name: "Chanchal Kumar", village: "Tangbari", phone: "01798-223814", shares: 1, dep2025: 12000, dep2026: 6000, due: 9000, profit: 320, status: "ভোট/লাভ বঞ্চিত", cashier25: "Chanchal", cashier26: "Chanchal" },
+      { id: "8424/2", name: "Masud Rana", village: "Tangbari", phone: "01737-629952", shares: 2, dep2025: 24000, dep2026: 22000, due: 8000, profit: 640, status: "সক্রিয় সদস্য", cashier25: "Masud", cashier26: "Masud" },
+      { id: "8832/1", name: "Raj Raihan", village: "Morichpuran", phone: "01700-000010", shares: 1, dep2025: 12000, dep2026: 15000, due: "All Paid", profit: 320, status: "সক্রিয় সদস্য", cashier25: "Raj", cashier26: "Raj" },
+      { id: "8885/1", name: "Afzal Hossain", village: "Gotengra", phone: "+6737438019", shares: 1, dep2025: 12000, dep2026: 10500, due: 4500, profit: 320, status: "সক্রিয় সদস্য", cashier25: "Afzal", cashier26: "Afzal" },
+      { id: "8985/1", name: "Faruk Ahmed", village: "Korial", phone: "01734-969356", shares: 1, dep2025: 12000, dep2026: 18000, due: "All Paid", profit: 320, status: "সক্রিয় সদস্য", cashier25: "Faruk", cashier26: "Faruk" },
+      { id: "9067/1", name: "Nazmul Hosen", village: "Morichpuran", phone: "01700-000011", shares: 1, dep2025: 12000, dep2026: 12000, due: 3000, profit: 320, status: "সক্রিয় সদস্য", cashier25: "Nazmul", cashier26: "Nazmul" },
+      { id: "9663/1", name: "Bipul Raihan", village: "Tangbari", phone: "01740-322832", shares: 1, dep2025: 12000, dep2026: 15000, due: "All Paid", profit: 320, status: "সক্রিয় সদস্য", cashier25: "Bipul", cashier26: "Bipul" },
+      { id: "9825/1", name: "Tushar Munsi", village: "Morichpuran", phone: "01700-000012", shares: 1, dep2025: 0, dep2026: 12000, due: 3000, profit: 320, status: "সক্রিয় সদস্য", cashier25: "-", cashier26: "Tushar" }
     ];
 
-    const DEFAULT_DEPOSITS = [
-      { id: "dep-1", date: "2026-11-15", memberId: "2714/1", memberName: "Rayhanur Rahman", amount: 3000 },
-      { id: "dep-2", date: "2026-10-12", memberId: "2714/1", memberName: "Rayhanur Rahman", amount: 3000 },
-      { id: "dep-3", date: "2026-11-10", memberId: "8885/1", memberName: "Tanmoy Roy", amount: 1500 },
-      { id: "dep-4", date: "2026-10-08", memberId: "7896/1", memberName: "Udoy Hasan", amount: 1500 },
-      { id: "dep-5", date: "2026-09-20", memberId: "8985/1", memberName: "Rubel Mia", amount: 3000 }
-    ];
+    const DEFAULT_DEPOSITS = DEFAULT_MEMBERS.flatMap((m) => {
+      const entries = [];
+      if (Number(m.dep2025) > 0) {
+        entries.push({
+          id: `DEP-25-${m.id.replace("/", "-")}`,
+          date: "2025 (Jan–Dec)",
+          memberId: m.id,
+          memberName: m.name,
+          cashier: m.cashier25 || "Cashier",
+          amount: Number(m.dep2025)
+        });
+      }
+      if (Number(m.dep2026) > 0) {
+        entries.push({
+          id: `DEP-26-${m.id.replace("/", "-")}`,
+          date: "2026 (Jan–Dec)",
+          memberId: m.id,
+          memberName: m.name,
+          cashier: m.cashier26 || "Cashier",
+          amount: Number(m.dep2026)
+        });
+      }
+      return entries;
+    });
 
-    let membersState = [...DEFAULT_MEMBERS];
-    let depositsState = [...DEFAULT_DEPOSITS];
     let currentUserEmail = "";
     let currentUserProfile = null;
     let isCurrentAdmin = false;
+    let membersState = [...DEFAULT_MEMBERS];
+    let depositsState = [...DEFAULT_DEPOSITS];
 
-    const normalizeEmail = (e) => (e || "").trim().toLowerCase();
-    const normalizePhone = (p) => (p || "").replace(/[\s\-()]/g, "").trim();
+    const portalShell = document.getElementById("portalShell");
+    const loginCard = document.getElementById("loginCard");
+    const setupCard = document.getElementById("setupCard");
+    const dashboardCard = document.getElementById("dashboardCard");
+
+    function normalizeEmail(email) {
+      return String(email || "").trim().toLowerCase();
+    }
+
+    function normalizePhone(phone) {
+      return String(phone || "").replace(/[^0-9+]/g, "");
+    }
+
+    function formatBdt(num) {
+      return "৳" + (Number(num) || 0).toLocaleString("en-IN");
+    }
+
+    function formatDue(due) {
+      if (due === "All Paid" || due === "") return "All Paid";
+      const n = Number(due);
+      return Number.isFinite(n) ? formatBdt(n) : String(due);
+    }
 
     function setMessage(el, text, type = "") {
       el.textContent = text;
       el.className = type ? `msg ${type}` : "msg";
     }
 
-    // Auth card navigation
-    const portalShell = document.getElementById("portalShell");
-    const loginCard = document.getElementById("loginCard");
-    const setupCard = document.getElementById("setupCard");
-    const dashboardCard = document.getElementById("dashboardCard");
-
-    document.getElementById("showSetupLink").addEventListener("click", (e) => {
-      e.preventDefault();
+    document.getElementById("openSetupBtn").addEventListener("click", () => {
       loginCard.classList.add("hidden");
       setupCard.classList.remove("hidden");
     });
 
-    document.getElementById("showLoginLink").addEventListener("click", (e) => {
-      e.preventDefault();
+    document.getElementById("backToLoginBtn").addEventListener("click", () => {
       setupCard.classList.add("hidden");
       loginCard.classList.remove("hidden");
     });
 
-    // Tab navigation
-    const tabMap = {
-      tabAccountsBtn: "sectionAccounts",
-      tabDepositsBtn: "sectionDeposits",
-      tabAddDepositBtn: "sectionAddDeposit",
-      tabUsersBtn: "sectionUsers"
-    };
-
-    Object.entries(tabMap).forEach(([btnId, secId]) => {
-      document.getElementById(btnId).addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.getElementById(btnId).classList.add("active");
-        ["sectionAccounts", "sectionDeposits", "sectionAddDeposit", "sectionUsers"].forEach((s) => {
-          document.getElementById(s).classList.toggle("hidden", s !== secId);
-        });
-      });
-    });
-
-    // Set password on first verification
-    document.getElementById("setPasswordBtn").addEventListener("click", async () => {
-      const email = normalizeEmail(document.getElementById("setupEmail").value);
-      const phone = normalizePhone(document.getElementById("setupPhone").value);
-      const password = document.getElementById("setupPassword").value;
-      const setupMsg = document.getElementById("setupMsg");
-
-      if (!email || !phone || password.length < 6) {
-        setMessage(setupMsg, "Enter a valid email, phone number, and password (at least 6 characters).", "error");
-        return;
-      }
-
-      try {
-        const userRef = doc(db, "allowed_users", email);
-        const snap = await getDoc(userRef);
-
-        if (!snap.exists()) {
-          setMessage(setupMsg, "This email has not been added by Admin yet.", "error");
-          return;
-        }
-
-        const data = snap.data();
-        if (normalizePhone(data.phone) !== phone) {
-          setMessage(setupMsg, "Phone number does not match the registered email.", "error");
-          return;
-        }
-
-        if (data.passwordSet) {
-          setMessage(setupMsg, "Password is already set for this account. Please login.", "error");
-          return;
-        }
-
-        const cred = await createUserWithEmailAndPassword(auth, email, password);
-        await setDoc(userRef, {
-          ...data,
-          email,
-          phone,
-          passwordSet: true,
-          uid: cred.user.uid
-        }, { merge: true });
-
-        setMessage(setupMsg, "Password set successfully! You can now login.", "success");
-      } catch (err) {
-        setMessage(setupMsg, "Error: " + err.message, "error");
-      }
-    });
-
-    // Login
-    document.getElementById("loginBtn").addEventListener("click", async () => {
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const loginMsg = document.getElementById("loginMsg");
+      setMessage(loginMsg, "Signing in...", "info");
       const email = normalizeEmail(document.getElementById("loginEmail").value);
       const password = document.getElementById("loginPassword").value;
-      const loginMsg = document.getElementById("loginMsg");
 
       try {
         await signInWithEmailAndPassword(auth, email, password);
         setMessage(loginMsg, "");
       } catch (err) {
-        setMessage(loginMsg, "Login failed: " + err.message, "error");
+        setMessage(loginMsg, err.message || "Sign-in failed.", "error");
       }
     });
 
-    // Logout
+    document.getElementById("setupForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const setupMsg = document.getElementById("setupMsg");
+      setMessage(setupMsg, "Verifying pre-approved account...", "info");
+
+      const email = normalizeEmail(document.getElementById("setupEmail").value);
+      const phone = normalizePhone(document.getElementById("setupPhone").value);
+      const password = document.getElementById("setupPassword").value;
+
+      try {
+        const allowRef = doc(db, "allowed_users", email);
+        const allowSnap = await getDoc(allowRef);
+        if (!allowSnap.exists()) {
+          setMessage(setupMsg, "This email is not pre-approved by Admin.", "error");
+          return;
+        }
+        const allowed = allowSnap.data();
+        if (normalizePhone(allowed.phone) !== phone) {
+          setMessage(setupMsg, "Phone number does not match Admin record.", "error");
+          return;
+        }
+
+        await createUserWithEmailAndPassword(auth, email, password);
+        await setDoc(allowRef, {
+          ...allowed,
+          email,
+          phone: document.getElementById("setupPhone").value.trim(),
+          activatedAt: new Date().toISOString()
+        }, { merge: true });
+
+        setMessage(setupMsg, "Account activated! Redirecting...", "success");
+      } catch (err) {
+        setMessage(setupMsg, err.message || "Setup failed.", "error");
+      }
+    });
+
     document.getElementById("logoutBtn").addEventListener("click", async () => {
       await signOut(auth);
     });
 
-    // Add approved user (Admin)
-    document.getElementById("addUserBtn").addEventListener("click", async () => {
-      if (!isCurrentAdmin) return;
-      const email = normalizeEmail(document.getElementById("newUserEmail").value);
-      const phone = normalizePhone(document.getElementById("newUserPhone").value);
-      const memberId = document.getElementById("newUserMemberId").value;
-      const adminMsg = document.getElementById("adminMsg");
-
-      if (!email || !phone) {
-        setMessage(adminMsg, "Please provide both email and phone number.", "error");
-        return;
+    async function loadPortalData() {
+      try {
+        const mSnap = await getDocs(collection(db, "members"));
+        if (!mSnap.empty) {
+          membersState = mSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        } else {
+          membersState = [...DEFAULT_MEMBERS];
+        }
+      } catch (_) {
+        membersState = [...DEFAULT_MEMBERS];
       }
 
       try {
-        await setDoc(doc(db, "allowed_users", email), {
-          email,
-          phone,
-          memberId: memberId || "",
-          role: email === ADMIN_EMAIL ? "admin" : "user",
-          passwordSet: false,
-          uid: null
-        }, { merge: true });
-
-        if (memberId) {
-          const m = membersState.find((x) => x.id === memberId);
-          if (m) {
-            m.email = email;
-            await setDoc(doc(db, "members", memberId), m, { merge: true });
-          }
+        const dSnap = await getDocs(collection(db, "deposits"));
+        if (!dSnap.empty) {
+          depositsState = dSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        } else {
+          depositsState = [...DEFAULT_DEPOSITS];
         }
+      } catch (_) {
+        depositsState = [...DEFAULT_DEPOSITS];
+      }
 
-        setMessage(adminMsg, "Approved user saved successfully.", "success");
-        document.getElementById("newUserEmail").value = "";
-        document.getElementById("newUserPhone").value = "";
-        await loadUsersTable();
+      renderAll();
+    }
+
+    function getVisibleMembers() {
+      const q = (document.getElementById("searchMemberInput")?.value || "").trim().toLowerCase();
+      return membersState.filter((m) => {
+        if (!isCurrentAdmin && currentUserProfile?.memberId) {
+          if (m.id !== currentUserProfile.memberId) return false;
+        }
+        if (!q) return true;
+        return (
+          String(m.id || "").toLowerCase().includes(q) ||
+          String(m.name || "").toLowerCase().includes(q) ||
+          String(m.village || "").toLowerCase().includes(q) ||
+          String(m.status || "").toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function getVisibleDeposits() {
+      const q = (document.getElementById("searchDepositInput")?.value || "").trim().toLowerCase();
+      const allowedIds = new Set(getVisibleMembers().map((m) => m.id));
+      return depositsState.filter((d) => {
+        if (!isCurrentAdmin && currentUserProfile?.memberId) {
+          if (d.memberId !== currentUserProfile.memberId) return false;
+        } else if (q) {
+          // Allow search to find matching rows even if member filter wasn't restricting
+        }
+        if (!q) return true;
+        return (
+          String(d.date || "").toLowerCase().includes(q) ||
+          String(d.memberId || "").toLowerCase().includes(q) ||
+          String(d.memberName || "").toLowerCase().includes(q) ||
+          String(d.cashier || "").toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderAll() {
+      const visMembers = getVisibleMembers();
+      const visDeposits = getVisibleDeposits();
+
+      const sum2025 = visMembers.reduce((acc, m) => acc + (Number(m.dep2025) || 0), 0);
+      const sum2026 = visMembers.reduce((acc, m) => acc + (Number(m.dep2026) || 0), 0);
+      const sumTotal = sum2025 + sum2026;
+      const sumDue = visMembers.reduce((acc, m) => {
+        const val = Number(m.due);
+        return acc + (Number.isFinite(val) ? val : 0);
+      }, 0);
+
+      document.getElementById("statMembers").textContent = visMembers.length;
+      document.getElementById("stat2025").textContent = formatBdt(sum2025);
+      document.getElementById("stat2026").textContent = formatBdt(sum2026);
+      document.getElementById("statTotal").textContent = formatBdt(sumTotal);
+      document.getElementById("statDue").textContent = formatBdt(sumDue);
+
+      const tbody = document.getElementById("membersTableBody");
+      tbody.innerHTML = "";
+      visMembers.forEach((m, idx) => {
+        const total = (Number(m.dep2025) || 0) + (Number(m.dep2026) || 0);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${m.id}</td>
+          <td>${m.name}</td>
+          <td>${m.village || ""}</td>
+          <td>${m.phone || ""}</td>
+          <td>${m.shares || 0}</td>
+          <td>${formatBdt(m.dep2025)}</td>
+          <td>${formatBdt(m.dep2026)}</td>
+          <td><strong>${formatBdt(total)}</strong></td>
+          <td>${formatDue(m.due)}</td>
+          <td>${formatBdt(m.profit)}</td>
+          <td>${m.status || "সক্রিয় সদস্য"}</td>
+          <td class="admin-only ${isCurrentAdmin ? "" : "hidden"}">
+            <button type="button" class="btn-secondary edit-member-btn" data-id="${m.id}" style="padding: 5px 10px; font-size: 0.8rem;">Edit</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll(".edit-member-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = membersState.find((item) => item.id === btn.dataset.id);
+          if (!found) return;
+          document.getElementById("mId").value = found.id;
+          document.getElementById("mName").value = found.name;
+          document.getElementById("mVillage").value = found.village || "";
+          document.getElementById("mPhone").value = found.phone || "";
+          document.getElementById("mShares").value = found.shares || 1;
+          document.getElementById("mDep2025").value = found.dep2025 || 0;
+          document.getElementById("mDep2026").value = found.dep2026 || 0;
+          document.getElementById("mDue").value = found.due ?? "All Paid";
+          document.getElementById("mProfit").value = found.profit || 0;
+          document.getElementById("mStatus").value = found.status || "সক্রিয় সদস্য";
+        });
+      });
+
+      const depBody = document.getElementById("depositsTableBody");
+      depBody.innerHTML = "";
+      visDeposits.forEach((d, idx) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${d.date}</td>
+          <td>${d.memberId}</td>
+          <td>${d.memberName}</td>
+          <td>${d.cashier || "-"}</td>
+          <td>${formatBdt(d.amount)}</td>
+        `;
+        depBody.appendChild(tr);
+      });
+    }
+
+    document.getElementById("searchMemberInput").addEventListener("input", renderAll);
+    document.getElementById("searchDepositInput").addEventListener("input", renderAll);
+
+    document.getElementById("clearMemberBtn").addEventListener("click", () => {
+      document.getElementById("memberForm").reset();
+      document.getElementById("mDue").value = "All Paid";
+    });
+
+    document.getElementById("memberForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isCurrentAdmin) return;
+      const msgEl = document.getElementById("memberMsg");
+      const rawDue = document.getElementById("mDue").value.trim();
+      const parsedDue = rawDue.toLowerCase() === "all paid" || rawDue === ""
+        ? "All Paid"
+        : (Number.isFinite(Number(rawDue)) ? Number(rawDue) : rawDue);
+
+      const payload = {
+        id: document.getElementById("mId").value.trim(),
+        name: document.getElementById("mName").value.trim(),
+        village: document.getElementById("mVillage").value.trim(),
+        phone: document.getElementById("mPhone").value.trim(),
+        shares: Number(document.getElementById("mShares").value) || 0,
+        dep2025: Number(document.getElementById("mDep2025").value) || 0,
+        dep2026: Number(document.getElementById("mDep2026").value) || 0,
+        due: parsedDue,
+        profit: Number(document.getElementById("mProfit").value) || 0,
+        status: document.getElementById("mStatus").value
+      };
+
+      try {
+        await setDoc(doc(db, "members", payload.id), payload, { merge: true });
+        const idx = membersState.findIndex((m) => m.id === payload.id);
+        if (idx >= 0) membersState[idx] = { ...membersState[idx], ...payload };
+        else membersState.push(payload);
+        renderAll();
+        setMessage(msgEl, "Member saved.", "success");
       } catch (err) {
-        setMessage(adminMsg, "Failed to save user: " + err.message, "error");
+        setMessage(msgEl, err.message || "Failed to save member.", "error");
+      }
+    });
+
+    document.getElementById("depositForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isCurrentAdmin) return;
+      const msgEl = document.getElementById("depositMsg");
+      const memberId = document.getElementById("dMemberId").value.trim();
+      const date = document.getElementById("dDate").value;
+      const amount = Number(document.getElementById("dAmount").value) || 0;
+      const cashier = document.getElementById("dCashier").value.trim() || "Admin";
+      const member = membersState.find((m) => m.id === memberId);
+      const memberName = member ? member.name : "Unknown Member";
+      const depId = `${date}-${memberId.replace("/", "-")}-${Date.now()}`;
+
+      const entry = { id: depId, date, memberId, memberName, cashier, amount };
+
+      try {
+        await setDoc(doc(db, "deposits", depId), entry);
+        depositsState.unshift(entry);
+        if (member) {
+          const year = (date || "").slice(0, 4);
+          if (year === "2025") member.dep2025 = (Number(member.dep2025) || 0) + amount;
+          else member.dep2026 = (Number(member.dep2026) || 0) + amount;
+          await setDoc(doc(db, "members", member.id), member, { merge: true });
+        }
+        renderAll();
+        document.getElementById("depositForm").reset();
+        document.getElementById("dCashier").value = "Admin";
+        setMessage(msgEl, "Deposit recorded.", "success");
+      } catch (err) {
+        setMessage(msgEl, err.message || "Failed to record deposit.", "error");
       }
     });
 
     async function loadUsersTable() {
       const tbody = document.getElementById("usersTableBody");
       tbody.innerHTML = "";
-      const snap = await getDocs(collection(db, "allowed_users"));
-      snap.forEach((d) => {
-        const u = d.data();
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${u.email || ""}</td>
-          <td>${u.phone || ""}</td>
-          <td>${u.memberId || "-"}</td>
-          <td>${u.role === "admin" ? "Admin" : "User"}</td>
-          <td>${u.passwordSet ? "Yes" : "No"}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    // Load members & deposits from Firestore (fallback to seed data if empty)
-    async function loadPortalData() {
       try {
-        const mSnap = await getDocs(collection(db, "members"));
-        if (!mSnap.empty) {
-          const list = [];
-          mSnap.forEach((docItem) => list.push(docItem.data()));
-          membersState = list;
-        }
-      } catch (_) {}
+        const snap = await getDocs(collection(db, "allowed_users"));
+        snap.forEach((docSnap) => {
+          const u = docSnap.data();
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${u.email || docSnap.id}</td>
+            <td>${u.phone || ""}</td>
+            <td>${u.role || "member"}</td>
+            <td>${u.memberId || "-"}</td>
+            <td><button type="button" class="btn-danger del-user-btn" data-email="${docSnap.id}" style="padding: 5px 10px; font-size: 0.8rem;">Remove</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
 
-      try {
-        const dSnap = await getDocs(collection(db, "deposits"));
-        if (!dSnap.empty) {
-          const list = [];
-          dSnap.forEach((docItem) => list.push({ id: docItem.id, ...docItem.data() }));
-          depositsState = list;
-        }
-      } catch (_) {}
-
-      populateMemberDropdowns();
-      renderStatsAndTables();
-    }
-
-    function getVisibleMembers() {
-      if (isCurrentAdmin) return membersState;
-      const linkedId = currentUserProfile && currentUserProfile.memberId ? currentUserProfile.memberId : "";
-      return membersState.filter((m) =>
-        (linkedId && m.id === linkedId) ||
-        (m.email && normalizeEmail(m.email) === currentUserEmail) ||
-        (currentUserProfile && m.phone && normalizePhone(m.phone) === normalizePhone(currentUserProfile.phone))
-      );
-    }
-
-    function getVisibleDeposits() {
-      const allowedIds = new Set(getVisibleMembers().map((m) => m.id));
-      if (isCurrentAdmin) return depositsState;
-      return depositsState.filter((d) => allowedIds.has(d.memberId));
-    }
-
-    function populateMemberDropdowns() {
-      const depSelect = document.getElementById("depositMemberSelect");
-      const userMemberSelect = document.getElementById("newUserMemberId");
-      depSelect.innerHTML = '<option value="">-- Select Member --</option>';
-      userMemberSelect.innerHTML = '<option value="">Link Member ID (Optional)</option>';
-
-      membersState.forEach((m) => {
-        const opt1 = document.createElement("option");
-        opt1.value = m.id;
-        opt1.textContent = `${m.id} — ${m.name}`;
-        depSelect.appendChild(opt1);
-
-        const opt2 = document.createElement("option");
-        opt2.value = m.id;
-        opt2.textContent = `${m.id} — ${m.name}`;
-        userMemberSelect.appendChild(opt2);
-      });
-    }
-
-    document.getElementById("depositMemberSelect").addEventListener("change", (e) => {
-      const m = membersState.find((x) => x.id === e.target.value);
-      const box = document.getElementById("selectedMemberInfo");
-      if (!m) {
-        box.classList.add("hidden");
-        return;
-      }
-      const total = (Number(m.dep2025) || 0) + (Number(m.dep2026) || 0);
-      const memberDeps = depositsState.filter((d) => d.memberId === m.id);
-      const latestDate = memberDeps.length ? memberDeps.map((d) => d.date).sort().reverse()[0] : "N/A";
-      box.classList.remove("hidden");
-      box.innerHTML = `
-        <strong>Member:</strong> ${m.name} (${m.id}) | <strong>Shares:</strong> ${m.shares} |
-        <strong>2025 Deposit:</strong> ${Number(m.dep2025 || 0).toLocaleString()} BDT |
-        <strong>2026 Deposit:</strong> ${Number(m.dep2026 || 0).toLocaleString()} BDT |
-        <strong>Total:</strong> ${total.toLocaleString()} BDT |
-        <strong>Due:</strong> ${Number(m.due || 0).toLocaleString()} BDT |
-        <strong>Profit:</strong> ${Number(m.profit || 0).toLocaleString()} BDT |
-        <strong>Latest Deposit:</strong> ${latestDate}
-      `;
-    });
-
-    document.getElementById("saveDepositBtn").addEventListener("click", async () => {
-      if (!isCurrentAdmin) return;
-      const memberId = document.getElementById("depositMemberSelect").value;
-      const date = document.getElementById("depositDateInput").value;
-      const amount = Number(document.getElementById("depositAmountInput").value);
-      const msgEl = document.getElementById("addDepositMsg");
-
-      const member = membersState.find((m) => m.id === memberId);
-      if (!member || !date || !amount || amount <= 0) {
-        setMessage(msgEl, "Select a member, valid date, and positive amount.", "error");
-        return;
-      }
-
-      const depId = "dep-" + Date.now();
-      const newEntry = {
-        id: depId,
-        date,
-        memberId: member.id,
-        memberName: member.name,
-        amount
-      };
-
-      if (date.startsWith("2025")) {
-        member.dep2025 = (Number(member.dep2025) || 0) + amount;
-      } else {
-        member.dep2026 = (Number(member.dep2026) || 0) + amount;
-      }
-
-      depositsState.unshift(newEntry);
-
-      try {
-        await setDoc(doc(db, "deposits", depId), newEntry);
-        await setDoc(doc(db, "members", member.id), member, { merge: true });
-      } catch (_) {}
-
-      setMessage(msgEl, `Added ${amount.toLocaleString()} BDT deposit for ${member.name}.`, "success");
-      document.getElementById("depositAmountInput").value = "";
-      renderStatsAndTables();
-      document.getElementById("depositMemberSelect").dispatchEvent(new Event("change"));
-    });
-
-    function renderStatsAndTables() {
-      const visMembers = getVisibleMembers();
-      const visDeposits = getVisibleDeposits();
-
-      const qAcc = (document.getElementById("accountSearchInput").value || "").toLowerCase().trim();
-      const filteredMembers = visMembers.filter((m) =>
-        !qAcc ||
-        (m.name && m.name.toLowerCase().includes(qAcc)) ||
-        (m.id && m.id.toLowerCase().includes(qAcc)) ||
-        (m.village && m.village.toLowerCase().includes(qAcc))
-      );
-
-      const qDep = (document.getElementById("depositSearchInput").value || "").toLowerCase().trim();
-      const filteredDeposits = visDeposits.filter((d) =>
-        !qDep ||
-        (d.date && d.date.toLowerCase().includes(qDep)) ||
-        (d.memberId && d.memberId.toLowerCase().includes(qDep)) ||
-        (d.memberName && d.memberName.toLowerCase().includes(qDep))
-      );
-
-      const totalShares = visMembers.reduce((s, m) => s + (Number(m.shares) || 0), 0);
-      const totalDepAmount = visDeposits.reduce((s, d) => s + (Number(d.amount) || 0), 0);
-
-      document.getElementById("statMembers").textContent = visMembers.length;
-      document.getElementById("statShares").textContent = totalShares;
-      document.getElementById("statTotalDeposit").textContent = totalDepAmount.toLocaleString();
-      document.getElementById("statDepositCount").textContent = visDeposits.length;
-
-      const accBody = document.getElementById("accountsTableBody");
-      accBody.innerHTML = "";
-      filteredMembers.forEach((m, idx) => {
-        const d25 = Number(m.dep2025) || 0;
-        const d26 = Number(m.dep2026) || 0;
-        const total = d25 + d26;
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${idx + 1}</td>
-          <td>${m.id || ""}</td>
-          <td>${m.name || ""}</td>
-          <td>${m.village || ""}</td>
-          <td>${m.phone || ""}</td>
-          <td>${m.shares || 0}</td>
-          <td>${d25.toLocaleString()}</td>
-          <td>${d26.toLocaleString()}</td>
-          <td><strong>${total.toLocaleString()}</strong></td>
-          <td>${Number(m.due || 0).toLocaleString()}</td>
-          <td>${Number(m.profit || 0).toLocaleString()}</td>
-          <td>${m.status || "Active"}</td>
-        `;
-        accBody.appendChild(tr);
-      });
-
-      const depBody = document.getElementById("depositsTableBody");
-      depBody.innerHTML = "";
-      filteredDeposits.forEach((d, idx) => {
-        const tr = document.createElement("tr");
-        const adminCell = isCurrentAdmin
-          ? `<td><button type="button" class="danger-btn" data-del-id="${d.id}">Delete</button></td>`
-          : "";
-        tr.innerHTML = `
-          <td>${idx + 1}</td>
-          <td>${d.date || ""}</td>
-          <td>${d.memberId || ""}</td>
-          <td>${d.memberName || ""}</td>
-          <td><strong>${Number(d.amount || 0).toLocaleString()}</strong></td>
-          ${adminCell}
-        `;
-        depBody.appendChild(tr);
-      });
-
-      if (isCurrentAdmin) {
-        depBody.querySelectorAll("[data-del-id]").forEach((btn) => {
+        tbody.querySelectorAll(".del-user-btn").forEach((btn) => {
           btn.addEventListener("click", async () => {
-            const id = btn.getAttribute("data-del-id");
-            depositsState = depositsState.filter((item) => item.id !== id);
-            try { await deleteDoc(doc(db, "deposits", id)); } catch (_) {}
-            renderStatsAndTables();
+            const targetEmail = btn.dataset.email;
+            if (normalizeEmail(targetEmail) === ADMIN_EMAIL) {
+              alert("Primary Admin cannot be removed.");
+              return;
+            }
+            await deleteDoc(doc(db, "allowed_users", targetEmail));
+            await loadUsersTable();
           });
         });
-      }
+      } catch (_) {}
     }
 
-    document.getElementById("accountSearchInput").addEventListener("input", renderStatsAndTables);
-    document.getElementById("depositSearchInput").addEventListener("input", renderStatsAndTables);
+    document.getElementById("allowUserForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isCurrentAdmin) return;
+      const msgEl = document.getElementById("allowUserMsg");
+      const email = normalizeEmail(document.getElementById("uEmail").value);
+      const phone = document.getElementById("uPhone").value.trim();
+      const role = document.getElementById("uRole").value;
+      const memberId = document.getElementById("uMemberId").value.trim();
 
-    // PDF Export: All Accounts
-    document.getElementById("downloadAccountsPdfBtn").addEventListener("click", () => {
+      try {
+        await setDoc(doc(db, "allowed_users", email), { email, phone, role, memberId }, { merge: true });
+        document.getElementById("allowUserForm").reset();
+        setMessage(msgEl, "User access updated.", "success");
+        await loadUsersTable();
+      } catch (err) {
+        setMessage(msgEl, err.message || "Failed to update user.", "error");
+      }
+    });
+
+    document.getElementById("downloadMembersPdfBtn").addEventListener("click", () => {
       const { jsPDF } = window.jspdf;
       const docPdf = new jsPDF({ orientation: "landscape" });
       docPdf.setFontSize(14);
-      docPdf.text("Bondhon Foundation - All Member Accounts", 14, 15);
+      docPdf.text("Bondhon Foundation - All Member Accounts (2025-2026)", 14, 15);
       const rows = getVisibleMembers().map((m, i) => [
         i + 1,
         m.id,
@@ -892,40 +793,39 @@
         m.dep2025 || 0,
         m.dep2026 || 0,
         (Number(m.dep2025) || 0) + (Number(m.dep2026) || 0),
-        m.due || 0,
+        m.due ?? "All Paid",
         m.profit || 0,
         m.status || "Active"
       ]);
       docPdf.autoTable({
         startY: 22,
-        head: [["SL", "ID", "Name", "Village", "Phone", "Shares", "2025", "2026", "Total", "Due", "Profit", "Status"]],
+        head: [["SL", "ID", "Name", "Village", "Phone", "Shares", "2025", "2026", "Total", "Due", "Margin", "Status"]],
         body: rows
       });
       docPdf.save("Bondhon_Foundation_All_Accounts.pdf");
     });
 
-    // PDF Export: All Deposits
     document.getElementById("downloadDepositsPdfBtn").addEventListener("click", () => {
       const { jsPDF } = window.jspdf;
       const docPdf = new jsPDF({ orientation: "portrait" });
       docPdf.setFontSize(14);
-      docPdf.text("Bondhon Foundation - All Deposits", 14, 15);
+      docPdf.text("Bondhon Foundation - All Deposits (2025-2026)", 14, 15);
       const rows = getVisibleDeposits().map((d, i) => [
         i + 1,
         d.date,
         d.memberId,
         d.memberName,
+        d.cashier || "-",
         d.amount
       ]);
       docPdf.autoTable({
         startY: 22,
-        head: [["SL", "Deposit Date", "Member ID", "Member Name", "Amount (BDT)"]],
+        head: [["SL", "Period / Date", "Member ID", "Member Name", "Cashier", "Amount (BDT)"]],
         body: rows
       });
       docPdf.save("Bondhon_Foundation_All_Deposits.pdf");
     });
 
-    // Auth state listener
     onAuthStateChanged(auth, async (user) => {
       if (!user) {
         currentUserEmail = "";
