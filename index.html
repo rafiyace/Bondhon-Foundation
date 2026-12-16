@@ -3,896 +3,486 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>বন্ধন ফাউন্ডেশন — সদস্য ও কিস্তি ব্যবস্থাপনা</title>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0f4c81" />
+  <meta name="description" content="Bondhon Foundation সদস্য ও অ্যাডমিন পোর্টাল" />
+  <title>Bondhon Foundation — পোর্টাল লগ ইন</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+  <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-light: #ccfbf1;
-      --accent: #0284c7;
-      --text: #0f172a;
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
-      --success: #15803d;
-      --success-bg: #dcfce7;
-      --warning: #b45309;
-      --warning-bg: #fef3c7;
       --danger: #b91c1c;
-      --danger-bg: #fee2e2;
-      --radius: 12px;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --success: #15803d;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Hind Siliguri', sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      margin: 0;
+      padding: 24px 16px;
+      line-height: 1.6;
     }
-
-    /* Header */
-    header {
-      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
-      color: #fff;
-      padding: 18px 24px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-    .header-inner {
-      max-width: 1360px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .brand h1 {
-      font-size: 1.65rem;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-
-    /* Navigation Tabs */
-    .nav-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .tab-btn {
-      background: rgba(255,255,255,0.16);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.25);
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .tab-btn:hover { background: rgba(255,255,255,0.28); }
-    .tab-btn.active {
-      background: #ffffff;
-      color: var(--primary-dark);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-    }
-
-    /* Container */
     .container {
-      max-width: 1360px;
-      margin: 24px auto;
-      padding: 0 18px 40px;
+      max-width: 780px;
+      margin: 0 auto;
     }
-    .tab-content { display: none; animation: fadeIn 0.25s ease; }
-    .tab-content.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* KPI Cards */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
+    .header {
+      text-align: center;
       margin-bottom: 24px;
     }
-    .kpi-card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-      border-left: 4px solid var(--primary);
+    .logo-img {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 4px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+      margin: 0 auto 12px;
+      display: block;
     }
-    .kpi-card.blue { border-left-color: #0284c7; }
-    .kpi-card.amber { border-left-color: #d97706; }
-    .kpi-card.emerald { border-left-color: #16a34a; }
-    .kpi-card.rose { border-left-color: #e11d48; }
-    .kpi-label { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
-    .kpi-val { font-size: 1.55rem; font-weight: 700; margin-top: 4px; color: var(--text); }
-    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
-
-    /* Card & Form */
+    .header h1 {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: 1.75rem;
+    }
+    .header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
     .card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-    .card-header {
+    .card h2, .card h3, .card h4 {
+      margin-top: 0;
+      color: var(--primary-dark);
+    }
+    .form-row {
       display: flex;
       flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    input {
+      flex: 1 1 200px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    button {
+      padding: 10px 16px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover {
+      background: var(--primary-dark);
+    }
+    button.secondary {
+      background: #475569;
+    }
+    button.secondary:hover {
+      background: #334155;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .msg {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+    .msg.error { color: var(--danger); }
+    .msg.success { color: var(--success); }
+    .topbar {
+      display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .card-title { font-size: 1.2rem; font-weight: 700; color: var(--primary-dark); }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      align-items: end;
-    }
-    .form-group label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: var(--text);
-    }
-    input, select {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      background: #fff;
-      color: var(--text);
-    }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
-    }
-
-    .btn {
-      padding: 10px 18px;
-      border: none;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: 0.2s;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-outline { background: #fff; color: var(--primary-dark); border: 1px solid var(--primary); }
-    .btn-outline:hover { background: var(--primary-light); }
-
-    /* Filters Bar */
-    .filter-bar {
-      display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
       margin-bottom: 16px;
-      align-items: center;
     }
-    .filter-bar input, .filter-bar select { max-width: 240px; }
-
-    /* Table */
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+    .brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 50%;
     }
     table {
       width: 100%;
       border-collapse: collapse;
+      margin-top: 12px;
       font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
       text-align: left;
+      word-break: break-word;
     }
-    thead th {
+    th {
       background: #f8fafc;
-      color: #334155;
-      font-weight: 700;
-      padding: 12px 14px;
-      border-bottom: 2px solid var(--border);
-      white-space: nowrap;
+      color: var(--primary-dark);
     }
-    tbody td {
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.88rem;
     }
-    tbody tr:hover { background: #f1f5f9; }
-    tfoot td {
-      background: #f8fafc;
-      font-weight: 700;
-      padding: 12px 14px;
-      border-top: 2px solid #cbd5e1;
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
     }
-    .num { text-align: right; font-variant-numeric: tabular-nums; }
-    .center { text-align: center; }
-
-    /* Badges */
-    .badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-    .badge-active { background: var(--success-bg); color: var(--success); }
-    .badge-deprived { background: var(--warning-bg); color: var(--warning); }
-    .badge-forfeited { background: var(--danger-bg); color: var(--danger); }
-    .badge-paid { background: #e0f2fe; color: #0369a1; }
-
-    /* Two-column dashboard bottom */
-    .dash-split {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 20px;
-    }
-    @media (max-width: 960px) {
-      .dash-split { grid-template-columns: 1fr; }
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #0f172a;
-      color: #fff;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-      display: none;
-      z-index: 999;
+    footer a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
-
-<header>
-  <div class="header-inner">
-    <div class="brand">
-      <h1>বন্ধন ফাউন্ডেশন — সদস্য ও কিস্তি ব্যবস্থাপনা</h1>
+  <div class="container">
+    <div class="header">
+      <img src="./logo.png" alt="Bondhon Foundation লোগো" class="logo-img" />
+      <h1>Bondhon Foundation</h1>
+      <p>অনুমোদিত সদস্য ও অ্যাডমিন অ্যাক্সেস পোর্টাল</p>
     </div>
-    <nav class="nav-tabs">
-      <button class="tab-btn active" onclick="switchTab('dashboard', this)">ড্যাশবোর্ড</button>
-      <button class="tab-btn" onclick="switchTab('all-accounts', this)">সবার হিসাব</button>
-      <button class="tab-btn" onclick="switchTab('all-deposits', this)">সবার জমা</button>
-      <button class="tab-btn" onclick="switchTab('members-list', this)">সদস্য তালিকা</button>
-    </nav>
+
+    <!-- ১. লগ ইন কার্ড -->
+    <div id="loginCard" class="card">
+      <h2>লগ ইন করুন</h2>
+      <div class="form-row">
+        <input type="email" id="loginEmail" placeholder="ইমেইল ঠিকানা লিখুন" autocomplete="email" required />
+        <input type="password" id="loginPassword" placeholder="পাসওয়ার্ড লিখুন" autocomplete="current-password" required />
+        <button id="loginBtn" type="button">লগ ইন</button>
+      </div>
+      <p style="margin-bottom:0;">
+        প্রথমবার পাসওয়ার্ড সেট করবেন?
+        <a href="#" id="showSetupLink" style="color:var(--primary); font-weight:600;">ইমেইল ও ফোন নাম্বার যাচাই করে পাসওয়ার্ড সেট করুন</a>
+      </p>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+
+    <!-- ২. প্রথমবার ইমেইল ও ফোন নাম্বার মিলিয়ে পাসওয়ার্ড সেট -->
+    <div id="setupCard" class="card hidden">
+      <h2>পাসওয়ার্ড সেট করুন</h2>
+      <p style="color:var(--muted); font-size:0.92rem;">
+        অ্যাডমিনের যুক্ত করা আপনার ইমেইল ও ফোন নাম্বার মিললে নতুন পাসওয়ার্ড সেট করতে পারবেন।
+      </p>
+      <div class="form-row">
+        <input type="email" id="setupEmail" placeholder="যুক্ত করা ইমেইল" autocomplete="email" required />
+        <input type="tel" id="setupPhone" placeholder="ফোন নাম্বার (যেমন: 017XXXXXXXX)" autocomplete="tel" required />
+        <input type="password" id="setupPassword" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="new-password" required />
+        <button id="setPasswordBtn" type="button">পাসওয়ার্ড সেট করুন</button>
+      </div>
+      <p style="margin-bottom:0;">
+        <a href="#" id="showLoginLink" style="color:var(--primary); font-weight:600;">← লগ ইন পেজে ফিরে যান</a>
+      </p>
+      <div id="setupMsg" class="msg"></div>
+    </div>
+
+    <!-- ৩. ড্যাশবোর্ড -->
+    <div id="dashboardCard" class="card hidden">
+      <div class="topbar">
+        <div class="brand-badge">
+          <img src="./logo.png" alt="Bondhon Foundation লোগো" />
+          <h2 id="welcomeTitle" style="margin:0;">স্বাগতম</h2>
+        </div>
+        <button id="logoutBtn" class="secondary" type="button">লগ আউট</button>
+      </div>
+
+      <!-- সাধারণ ইউজারের অ্যাকাউন্ট তথ্য -->
+      <div id="userAccountSection" class="hidden">
+        <h3>আমার অ্যাকাউন্টের তথ্য</h3>
+        <p><strong>ইমেইল:</strong> <span id="accEmail"></span></p>
+        <p><strong>ফোন নাম্বার:</strong> <span id="accPhone"></span></p>
+        <p><strong>রোল:</strong> <span id="accRole"></span></p>
+      </div>
+
+      <!-- অ্যাডমিন প্যানেল -->
+      <div id="adminSection" class="hidden">
+        <h3>অ্যাডমিন প্যানেল — নতুন ইউজার যুক্ত করুন</h3>
+        <div class="form-row">
+          <input type="email" id="newUserEmail" placeholder="ইউজারের ইমেইল" />
+          <input type="tel" id="newUserPhone" placeholder="ইউজারের ফোন নাম্বার" />
+          <button id="addUserBtn" type="button">ইমেইল যুক্ত করুন</button>
+        </div>
+        <div id="adminMsg" class="msg"></div>
+
+        <h3 style="margin-top:22px;">অনুমোদিত ইউজারদের তালিকা</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>ইমেইল</th>
+              <th>ফোন নাম্বার</th>
+              <th>রোল</th>
+              <th>পাসওয়ার্ড সেট?</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        <a href="./privacy.html">গোপনীয়তা নীতি (Privacy Policy)</a> • Bondhon Foundation
+      </p>
+    </footer>
   </div>
-</header>
 
-<main class="container">
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      collection,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  <!-- ==================== 1. ড্যাশবোর্ড ট্যাব ==================== -->
-  <section id="dashboard" class="tab-content active">
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label">মোট কিস্তি জমা</div>
-        <div class="kpi-val" id="kpiTotalInstallment">৳ ৮,৪৯,৬৮০</div>
-        <div class="kpi-sub">২০২৫: ৳ ৪,৪১,০০০ | ২০২৬: ৳ ৪,০৮,৬৮০</div>
-      </div>
-      <div class="kpi-card emerald">
-        <div class="kpi-label">মোট প্রফিট (লভ্যাংশ)</div>
-        <div class="kpi-val" id="kpiTotalProfit">৳ ১০,২৪০</div>
-        <div class="kpi-sub">সক্রিয় শেয়ার প্রতি প্রফিট: ৳ ৩২০</div>
-      </div>
-      <div class="kpi-card blue">
-        <div class="kpi-label">মোট স্থিতি (Balance)</div>
-        <div class="kpi-val" id="kpiNetBalance">৳ ৮,৭২,৯৩১</div>
-        <div class="kpi-sub">রেজি: ৳ ১৮,০০০ | বিলম্ব ফি: ৳ ১,৫০০ | খরচ: ৳ ৬,৪৮৯</div>
-      </div>
-      <div class="kpi-card amber">
-        <div class="kpi-label">মোট বকেয়া (Due)</div>
-        <div class="kpi-val" id="kpiTotalDue">৳ ১,৫৩,৮২০</div>
-        <div class="kpi-sub">সদস্য: ৩৬ জন | মোট শেয়ার: ৩৭টি</div>
-      </div>
-    </div>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDwhOH0L9zXsvwPOrULyzKOSkfjfshkSRY",
+      authDomain: "bondhon-foundation2025.firebaseapp.com",
+      projectId: "bondhon-foundation2025",
+      messagingSenderId: "259677464879",
+      appId: "1:259677464879:web:15b105513b73527aefd9da"
+    };
 
-    <!-- নতুন জমা ফর্ম (ড্যাশবোর্ডে) -->
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title">+ নতুন জমা যুক্ত করুন</div>
-      </div>
-      <form id="newDepositForm" class="form-grid">
-        <div class="form-group">
-          <label for="depMember">সদস্য নির্বাচন করুন</label>
-          <select id="depMember" required></select>
-        </div>
-        <div class="form-group">
-          <label for="depDate">জমার তারিখ</label>
-          <input type="date" id="depDate" required />
-        </div>
-        <div class="form-group">
-          <label for="depMonth">মাস (Month)</label>
-          <select id="depMonth" required>
-            <option value="Jan-26">Jan-26</option>
-            <option value="Feb-26">Feb-26</option>
-            <option value="Mar-26">Mar-26</option>
-            <option value="Apr-26">Apr-26</option>
-            <option value="May-26">May-26</option>
-            <option value="Jun-26">Jun-26</option>
-            <option value="Jul-26">Jul-26</option>
-            <option value="Aug-26">Aug-26</option>
-            <option value="Sep-26">Sep-26</option>
-            <option value="Oct-26">Oct-26</option>
-            <option value="Nov-26" selected>Nov-26</option>
-            <option value="Dec-26">Dec-26</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="depMethod">জমার মাধ্যম</label>
-          <select id="depMethod" required>
-            <option value="Bank">Bank</option>
-            <option value="Udoy">Udoy</option>
-            <option value="Rubel Vai">Rubel Vai</option>
-            <option value="Tanmoy">Tanmoy</option>
-            <option value="Pear Vai">Pear Vai</option>
-            <option value="Cash">Cash</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="depAmount">টাকার পরিমাণ (৳)</label>
-          <input type="number" id="depAmount" value="1500" min="1" required />
-        </div>
-        <div class="form-group">
-          <button type="submit" class="btn btn-primary" style="width: 100%;">জমা সংরক্ষণ করুন</button>
-        </div>
-      </form>
-    </div>
+    const ADMIN_EMAIL = "engr.rayhanurrahman@gmail.com";
 
-    <!-- সাম্প্রতিক জমা ও প্রফিট সারসংক্ষেপ -->
-    <div class="dash-split">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">সর্বশেষ জমাকৃত লেনদেন</div>
-          <button class="btn btn-outline" onclick="switchTab('all-deposits', document.querySelectorAll('.tab-btn')[2])">সব জমা দেখুন</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>তারিখ</th>
-                <th>সদস্যের নাম ও আইডি</th>
-                <th>মাস</th>
-                <th>মাধ্যম</th>
-                <th class="num">পরিমাণ (৳)</th>
-              </tr>
-            </thead>
-            <tbody id="recentDepositsBody"></tbody>
-          </table>
-        </div>
-      </div>
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">মাধ্যম ও খাতভিত্তিক স্থিতি</div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>খাত / মাধ্যম</th>
-                <th class="num">পরিমাণ (৳)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>কিস্তি আদায় (Installment)</td><td class="num" id="sumInstallmentCell">৮,৪৯,৬৮০</td></tr>
-              <tr><td>রেজিস্ট্রেশন ফি (Registration)</td><td class="num">১৮,০০০</td></tr>
-              <tr><td>বিলম্ব ফি (Late Fee)</td><td class="num">১,৫০০</td></tr>
-              <tr><td>বিনিয়োগ থেকে প্রফিট (Profit)</td><td class="num" id="sumProfitCell">১০,২৪০</td></tr>
-              <tr><td>মোট খরচ (Expenses)</td><td class="num" style="color:var(--danger);">- ৬,৪৮৯</td></tr>
-              <tr><td><strong>নিট তহবিল স্থিতি (Net Balance)</strong></td><td class="num"><strong id="sumNetCell">৮,৭২,৯৩১</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
+    const normalizeEmail = (e) => (e || "").trim().toLowerCase();
+    const normalizePhone = (p) => (p || "").replace(/[\s\-()]/g, "").trim();
 
-  <!-- ==================== 2. সবার হিসাব ট্যাব (প্রফিট ও বকেয়াসহ) ==================== -->
-  <section id="all-accounts" class="tab-content">
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title">সবার হিসাব (জমা, বকেয়া ও কার কত প্রফিট)</div>
-        <button class="btn btn-outline" onclick="exportAccountsCSV()">CSV ডাউনলোড</button>
-      </div>
+    const loginCard = document.getElementById("loginCard");
+    const setupCard = document.getElementById("setupCard");
+    const dashboardCard = document.getElementById("dashboardCard");
 
-      <div class="filter-bar">
-        <input type="text" id="accSearch" placeholder="নাম, আইডি বা গ্রাম দিয়ে খুঁজুন..." oninput="renderAccountsTable()" />
-        <select id="accStatusFilter" onchange="renderAccountsTable()">
-          <option value="ALL">সব স্ট্যাটাস (৩৬ জন)</option>
-          <option value="সক্রিয় সদস্য">সক্রিয় সদস্য</option>
-          <option value="বঞ্চিত সদস্য">বঞ্চিত সদস্য</option>
-          <option value="শেয়ার বাজেয়াপ্ত">শেয়ার বাজেয়াপ্ত</option>
-        </select>
-      </div>
+    function setMessage(el, text, type = "") {
+      el.textContent = text;
+      el.className = type ? `msg ${type}` : "msg";
+    }
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ক্রমিক</th>
-              <th>আইডি</th>
-              <th>সদস্যের নাম</th>
-              <th class="center">শেয়ার</th>
-              <th>গ্রাম</th>
-              <th class="num">২০২৫ জমা</th>
-              <th class="num">২০২৬ জমা</th>
-              <th class="num">মোট জমা (৳)</th>
-              <th class="center">কিস্তি</th>
-              <th class="num">বকেয়া (Due)</th>
-              <th class="num">প্রফিট %</th>
-              <th class="num">প্রফিট (৳)</th>
-              <th>অবস্থা</th>
-            </tr>
-          </thead>
-          <tbody id="accountsTableBody"></tbody>
-          <tfoot id="accountsTableFoot"></tfoot>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 3. সবার জমা ট্যাব (তারিখ অনুযায়ী) ==================== -->
-  <section id="all-deposits" class="tab-content">
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title">সবার জমা (তারিখ অনুযায়ী জমার বিবরণ)</div>
-        <button class="btn btn-outline" onclick="exportDepositsCSV()">CSV ডাউনলোড</button>
-      </div>
-
-      <div class="filter-bar">
-        <input type="text" id="depSearch" placeholder="সদস্যের নাম বা আইডি খুঁজুন..." oninput="renderDepositsTable()" />
-        <input type="date" id="depDateFilter" onchange="renderDepositsTable()" title="নির্দিষ্ট তারিখ অনুযায়ী ফিল্টার" />
-        <select id="depMonthFilter" onchange="renderDepositsTable()">
-          <option value="ALL">সব মাস</option>
-          <option value="Dec-26">Dec-26</option>
-          <option value="Nov-26">Nov-26</option>
-          <option value="Oct-26">Oct-26</option>
-          <option value="Sep-26">Sep-26</option>
-          <option value="Aug-26">Aug-26</option>
-          <option value="Jul-26">Jul-26</option>
-          <option value="Jun-26">Jun-26</option>
-          <option value="May-26">May-26</option>
-          <option value="Apr-26">Apr-26</option>
-          <option value="Mar-26">Mar-26</option>
-          <option value="Feb-26">Feb-26</option>
-          <option value="Jan-26">Jan-26</option>
-        </select>
-        <select id="depMethodFilter" onchange="renderDepositsTable()">
-          <option value="ALL">সব মাধ্যম</option>
-          <option value="Bank">Bank</option>
-          <option value="Udoy">Udoy</option>
-          <option value="Rubel Vai">Rubel Vai</option>
-          <option value="Tanmoy">Tanmoy</option>
-          <option value="Pear Vai">Pear Vai</option>
-        </select>
-        <button class="btn btn-outline" onclick="resetDepositFilters()">ফিল্টার রিসেট</button>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ক্রমিক</th>
-              <th>জমার তারিখ</th>
-              <th>আইডি</th>
-              <th>সদস্যের নাম</th>
-              <th>মাস</th>
-              <th>মাধ্যম</th>
-              <th class="num">জমার পরিমাণ (৳)</th>
-            </tr>
-          </thead>
-          <tbody id="depositsTableBody"></tbody>
-          <tfoot id="depositsTableFoot"></tfoot>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 4. সদস্য তালিকা ট্যাব ==================== -->
-  <section id="members-list" class="tab-content">
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title">সদস্যদের পূর্ণাঙ্গ তথ্য তালিকা (৩৬ জন)</div>
-      </div>
-      <div class="filter-bar">
-        <input type="text" id="memSearch" placeholder="নাম, আইডি, গ্রাম বা মোবাইল খুঁজুন..." oninput="renderMembersTable()" />
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ক্রমিক</th>
-              <th>আইডি</th>
-              <th>কোড নাম</th>
-              <th>নাম</th>
-              <th class="center">শেয়ার</th>
-              <th>গ্রাম</th>
-              <th>মোবাইল নম্বর</th>
-              <th>এনআইডি (NID)</th>
-            </tr>
-          </thead>
-          <tbody id="membersTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<div class="toast" id="toastMsg"></div>
-
-<script>
-  // আপলোড করা Bandhan Foundation.xlsm ও Installment 2026.xlsx থেকে প্রাপ্ত হুবহু তথ্য
-  const membersData = [
-    { id: "2714/1", codeName: "Abdullah Al Noman-2714/1", name: "Abdullah Al Noman", share: 1, village: "Morichpuran", contact: "01733-415130", nid: "7310522714", y2025: 9000, y2026: 0, total: 9000, installCount: 9, due: 19500, status: "শেয়ার বাজেয়াপ্ত", profitPct: 0, profitAmt: 0 },
-    { id: "8885/1", codeName: "Afzal Hossain-8885/1", name: "Afzal Hossain", share: 1, village: "Gotengra", contact: "+6737438019", nid: "1500718885", y2025: 12000, y2026: 10500, total: 22500, installCount: 19, due: 4500, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "7896/1", codeName: "Alamin Hossain-7896/1", name: "Alamin Hossain", share: 1, village: "Morichpuran", contact: "01744-819865", nid: "7798607896", y2025: 12000, y2026: 12000, total: 24000, installCount: 20, due: 3000, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "1237/1", codeName: "Alomgir Hossain-1237/1", name: "Alomgir Hossain", share: 1, village: "Paikorhati", contact: "01712-121801", nid: "7768851237", y2025: 12000, y2026: 13500, total: 25500, installCount: 21, due: 1500, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "3417/1", codeName: "Ariful Islam-3417/1", name: "Ariful Islam", share: 1, village: "Morichpuran", contact: "01742-560074", nid: "4156883417", y2025: 12000, y2026: 12000, total: 24000, installCount: 20, due: 3000, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "5216/1", codeName: "Ashiquzzaman Udoy-5216/1", name: "Ashiquzzaman Udoy", share: 1, village: "Morichpuran", contact: "01719-505956", nid: "2851625216", y2025: 12000, y2026: 15000, total: 27000, installCount: 22, due: 0, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "4827/1", codeName: "Azad Pramanik-4827/1", name: "Azad Pramanik", share: 1, village: "Morichpuran", contact: "01728-315130", nid: "2390234827", y2025: 12000, y2026: 1000, total: 13000, installCount: 12.67, due: 14000, status: "শেয়ার বাজেয়াপ্ত", profitPct: 0, profitAmt: 0 },
-    { id: "6059/1", codeName: "Bahadur Hossain-6059/1", name: "Bahadur Hossain", share: 1, village: "Morichpuran", contact: "01738-226046", nid: "4211466059", y2025: 12000, y2026: 6000, total: 18000, installCount: 16, due: 9000, status: "বঞ্চিত সদস্য", profitPct: 0, profitAmt: 320 },
-    { id: "9663/1", codeName: "Bipul Raihan-9663/1", name: "Bipul Raihan", share: 1, village: "Tangbari", contact: "01740-322832", nid: "7802469663", y2025: 12000, y2026: 15000, total: 27000, installCount: 22, due: 0, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "8412/1", codeName: "Chanchal Kumar-8412/1", name: "Chanchal Kumar", share: 1, village: "Tangbari", contact: "01798-223814", nid: "5102438412", y2025: 12000, y2026: 6000, total: 18000, installCount: 16, due: 9000, status: "বঞ্চিত সদস্য", profitPct: 0, profitAmt: 320 },
-    { id: "7133/1", codeName: "Eman Ali-7133/1", name: "Eman Ali", share: 1, village: "Noyabari", contact: "01795-865176", nid: "5563867133", y2025: 12000, y2026: 15000, total: 27000, installCount: 22, due: 0, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "8985/1", codeName: "Faruk Ahmed-8985/1", name: "Faruk Ahmed", share: 1, village: "Korial", contact: "01734-969356", nid: "1021218985", y2025: 12000, y2026: 18000, total: 30000, installCount: 24, due: 0, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "1805/1", codeName: "Mahidul Islam-1805/1", name: "Mahidul Islam", share: 1, village: "Morichpuran", contact: "01760-895354", nid: "8652741805", y2025: 12000, y2026: 8500, total: 20500, installCount: 17.67, due: 6500, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "8424/2", codeName: "Masud Rana-8424/2", name: "Masud Rana", share: 2, village: "Tangbari", contact: "01737-629952", nid: "3262248424", y2025: 24000, y2026: 22000, total: 46000, installCount: 19.33, due: 8000, status: "সক্রিয় সদস্য", profitPct: 6.45, profitAmt: 640 },
-    { id: "1992/1", codeName: "Mehedi Hasan-1992/1", name: "Mehedi Hasan", share: 1, village: "Paikorhati", contact: "01725-918541", nid: "8254531992", y2025: 12000, y2026: 14500, total: 26500, installCount: 21.67, due: 500, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "6742/1", codeName: "Monirul Islam-6742/1", name: "Monirul Islam", share: 1, village: "Kashinathpur", contact: "01733-415132", nid: "2404576742", y2025: 12000, y2026: 14500, total: 26500, installCount: 21.67, due: 500, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "7302/1", codeName: "Nahid Hasan Chanchol-7302/1", name: "Nahid Hasan Chanchol", share: 1, village: "Morichpuran", contact: "01997-388639", nid: "8262897302", y2025: 12000, y2026: 12000, total: 24000, installCount: 20, due: 3000, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "9067/1", codeName: "Nazmul Hosen-9067/1", name: "Nazmul Hosen", share: 1, village: "Kashinathpur", contact: "01317-960099", nid: "5533229067", y2025: 12000, y2026: 12000, total: 24000, installCount: 20, due: 3000, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 0 },
-    { id: "3635/1", codeName: "Nazmul Hossin Dubai-3635/1", name: "Nazmul Hossin Dubai", share: 1, village: "Kashinathpur", contact: "971569867496", nid: "4651683635", y2025: 12000, y2026: 14180, total: 26180, installCount: 21.45, due: 820, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "5906/1", codeName: "Nurul Alom-5906/1", name: "Nurul Alom", share: 1, village: "Ahammadpur", contact: "01718-789377", nid: "7618317275906", y2025: 12000, y2026: 7500, total: 19500, installCount: 17, due: 7500, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 0 },
-    { id: "7042/1", codeName: "Omor Faruk-7042/1", name: "Omor Faruk", share: 1, village: "Charkolagchi", contact: "01795-443747", nid: "3306757042", y2025: 12000, y2026: 10500, total: 22500, installCount: 19, due: 4500, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "1472/1", codeName: "Ontor Kumar Sotrodhor-1472/1", name: "Ontor Kumar Sotrodhor", share: 1, village: "Horidebpur", contact: "01792-929286", nid: "8713811472", y2025: 12000, y2026: 13500, total: 25500, installCount: 21, due: 1500, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "1070/1", codeName: "Peare Hossain-1070/1", name: "Peare Hossain", share: 1, village: "Morichpuran", contact: "01751-486237", nid: "6420511070", y2025: 12000, y2026: 9000, total: 21000, installCount: 18, due: 6000, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "3599/1", codeName: "Rafiqul Islam Tutul-3599/1", name: "Rafiqul Islam Tutul", share: 1, village: "Morichpuran", contact: "01625-833995", nid: "6011473599", y2025: 12000, y2026: 15000, total: 27000, installCount: 22, due: 0, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "8832/1", codeName: "Raj Raihan-8832/1", name: "Raj Raihan", share: 1, village: "Tangbari", contact: "01958-692787", nid: "7611642088832", y2025: 12000, y2026: 15000, total: 27000, installCount: 22, due: 0, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "1175/1", codeName: "Rakib Hasan Siddiqi-1175/1", name: "Rakib Hasan Siddiqi", share: 1, village: "Morichpuran", contact: "01755-805786", nid: "5554551175", y2025: 12000, y2026: 5500, total: 17500, installCount: 15.67, due: 9500, status: "বঞ্চিত সদস্য", profitPct: 0, profitAmt: 320 },
-    { id: "5133/1", codeName: "Rasel Khan-5133/1", name: "Rasel Khan", share: 1, village: "Tangbari", contact: "01758-512615", nid: "7331955133", y2025: 12000, y2026: 10500, total: 22500, installCount: 19, due: 4500, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "4791/1", codeName: "Rayhan Tanmoy-4791/1", name: "Rayhan Tanmoy", share: 1, village: "Kashinathpur", contact: "01783-476254", nid: "1504534791", y2025: 12000, y2026: 15000, total: 27000, installCount: 22, due: 0, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "6253/1", codeName: "Rezaul Karim-6253/1", name: "Rezaul Karim", share: 1, village: "Kashinathpur", contact: "01779-290830", nid: "6456076253", y2025: 12000, y2026: 13500, total: 25500, installCount: 21, due: 1500, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "2701/1", codeName: "Robiul Islam-2701/1", name: "Robiul Islam", share: 1, village: "Kashinathpur", contact: "01793-366555", nid: "1016322701", y2025: 12000, y2026: 15000, total: 27000, installCount: 22, due: 0, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "7507/1", codeName: "Sajib Sutradhar-7507/1", name: "Sajib Sutradhar", share: 1, village: "Horidebpur", contact: "01742-657473", nid: "7804557507", y2025: 12000, y2026: 10500, total: 22500, installCount: 19, due: 4500, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "0668/1", codeName: "Sakhawat Hossain-0668/1", name: "Sakhawat Hossain", share: 1, village: "Kashinathpur", contact: "01990-857546", nid: "3716770668", y2025: 12000, y2026: 15000, total: 27000, installCount: 22, due: 0, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "7928/1", codeName: "Shakib Hasan Siddique-7928/1", name: "Shakib Hasan Siddique", share: 1, village: "Kashinathpur", contact: "01681-463464", nid: "8241977928", y2025: 12000, y2026: 12000, total: 24000, installCount: 20, due: 3000, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "5498/1", codeName: "Shakil Ahmed-5498/1", name: "Shakil Ahmed", share: 1, village: "Morichpuran", contact: "01776-925586", nid: "8251645498", y2025: 12000, y2026: 0, total: 12000, installCount: 12, due: 15000, status: "শেয়ার বাজেয়াপ্ত", profitPct: 0, profitAmt: 0 },
-    { id: "0386/1", codeName: "Shoriful Islam-0386/1", name: "Shoriful Islam", share: 1, village: "Morichpuran", contact: "01764-568400", nid: "6004560386", y2025: 12000, y2026: 7500, total: 19500, installCount: 17, due: 7500, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 },
-    { id: "9825/1", codeName: "Tushar Munsi-9825/1", name: "Tushar Munsi", share: 1, village: "Paikorhati", contact: "01763-121179", nid: "6454519825", y2025: 12000, y2026: 12000, total: 24000, installCount: 20, due: 3000, status: "সক্রিয় সদস্য", profitPct: 3.23, profitAmt: 320 }
-  ];
-
-  // তারিখ অনুযায়ী জমার রেকর্ড (Receipt_Accounts ও Installment 2026 থেকে)
-  let depositsData = [
-    { date: "2026-12-13", id: "8985/1", name: "Faruk Ahmed", month: "Dec-26", method: "Bank", amount: 1500 },
-    { date: "2026-11-13", id: "8985/1", name: "Faruk Ahmed", month: "Nov-26", method: "Bank", amount: 1500 },
-    { date: "2026-10-15", id: "8832/1", name: "Raj Raihan", month: "Oct-26", method: "Pear Vai", amount: 1500 },
-    { date: "2026-10-15", id: "9663/1", name: "Bipul Raihan", month: "Oct-26", method: "Pear Vai", amount: 1500 },
-    { date: "2026-10-15", id: "4791/1", name: "Rayhan Tanmoy", month: "Oct-26", method: "Tanmoy", amount: 1500 },
-    { date: "2026-10-15", id: "5216/1", name: "Ashiquzzaman Udoy", month: "Oct-26", method: "Udoy", amount: 1500 },
-    { date: "2026-10-15", id: "2701/1", name: "Robiul Islam", month: "Oct-26", method: "Rubel Vai", amount: 1500 },
-    { date: "2026-10-15", id: "1992/1", name: "Mehedi Hasan", month: "Oct-26", method: "Udoy", amount: 1500 },
-    { date: "2026-10-13", id: "8985/1", name: "Faruk Ahmed", month: "Oct-26", method: "Bank", amount: 1500 },
-    { date: "2026-10-09", id: "0668/1", name: "Sakhawat Hossain", month: "Oct-26", method: "Bank", amount: 1500 },
-    { date: "2026-10-08", id: "3599/1", name: "Rafiqul Islam Tutul", month: "Oct-26", method: "Bank", amount: 1500 },
-    { date: "2026-10-05", id: "3635/1", name: "Nazmul Hossin Dubai", month: "Oct-26", method: "Rubel Vai", amount: 680 },
-    { date: "2026-10-02", id: "7133/1", name: "Eman Ali", month: "Oct-26", method: "Udoy", amount: 1500 },
-    { date: "2026-09-16", id: "0668/1", name: "Sakhawat Hossain", month: "Sep-26", method: "Bank", amount: 1500 },
-    { date: "2026-09-15", id: "1472/1", name: "Ontor Kumar Sotrodhor", month: "Sep-26", method: "Udoy", amount: 1500 },
-    { date: "2026-09-15", id: "5216/1", name: "Ashiquzzaman Udoy", month: "Sep-26", method: "Udoy", amount: 1500 },
-    { date: "2026-09-15", id: "1237/1", name: "Alomgir Hossain", month: "Sep-26", method: "Udoy", amount: 1500 },
-    { date: "2026-09-15", id: "8832/1", name: "Raj Raihan", month: "Sep-26", method: "Udoy", amount: 1500 },
-    { date: "2026-09-13", id: "8985/1", name: "Faruk Ahmed", month: "Sep-26", method: "Bank", amount: 1500 },
-    { date: "2026-09-12", id: "4791/1", name: "Rayhan Tanmoy", month: "Sep-26", method: "Tanmoy", amount: 1500 },
-    { date: "2026-09-11", id: "6742/1", name: "Monirul Islam", month: "Sep-26", method: "Udoy", amount: 1500 },
-    { date: "2026-09-10", id: "9663/1", name: "Bipul Raihan", month: "Sep-26", method: "Udoy", amount: 1500 },
-    { date: "2026-09-09", id: "1992/1", name: "Mehedi Hasan", month: "Sep-26", method: "Udoy", amount: 1500 },
-    { date: "2026-09-08", id: "6253/1", name: "Rezaul Karim", month: "Sep-26", method: "Udoy", amount: 1500 },
-    { date: "2026-09-07", id: "3635/1", name: "Nazmul Hossin Dubai", month: "Sep-26", method: "Rubel Vai", amount: 1500 },
-    { date: "2026-09-06", id: "3599/1", name: "Rafiqul Islam Tutul", month: "Sep-26", method: "Bank", amount: 1500 },
-    { date: "2026-09-02", id: "2701/1", name: "Robiul Islam", month: "Sep-26", method: "Rubel Vai", amount: 1500 },
-    { date: "2026-09-02", id: "7133/1", name: "Eman Ali", month: "Sep-26", method: "Udoy", amount: 1500 },
-    { date: "2026-08-16", id: "0668/1", name: "Sakhawat Hossain", month: "Aug-26", method: "Bank", amount: 1500 },
-    { date: "2026-08-15", id: "7928/1", name: "Shakib Hasan Siddique", month: "Aug-26", method: "Pear Vai", amount: 1500 },
-    { date: "2026-08-15", id: "8424/2", name: "Masud Rana", month: "Aug-26", method: "Pear Vai", amount: 3000 },
-    { date: "2026-08-15", id: "5216/1", name: "Ashiquzzaman Udoy", month: "Aug-26", method: "Udoy", amount: 1500 },
-    { date: "2026-08-15", id: "8832/1", name: "Raj Raihan", month: "Aug-26", method: "Rubel Vai", amount: 1500 },
-    { date: "2026-08-15", id: "1237/1", name: "Alomgir Hossain", month: "Aug-26", method: "Udoy", amount: 1500 },
-    { date: "2026-08-14", id: "7896/1", name: "Alamin Hossain", month: "Aug-26", method: "Rubel Vai", amount: 1500 },
-    { date: "2026-08-13", id: "8985/1", name: "Faruk Ahmed", month: "Aug-26", method: "Bank", amount: 1500 },
-    { date: "2026-08-13", id: "3417/1", name: "Ariful Islam", month: "Aug-26", method: "Rubel Vai", amount: 1500 },
-    { date: "2026-08-12", id: "4791/1", name: "Rayhan Tanmoy", month: "Aug-26", method: "Tanmoy", amount: 1500 },
-    { date: "2026-08-11", id: "6742/1", name: "Monirul Islam", month: "Aug-26", method: "Udoy", amount: 1500 },
-    { date: "2026-08-10", id: "9663/1", name: "Bipul Raihan", month: "Aug-26", method: "Rubel Vai", amount: 1500 },
-    { date: "2026-08-09", id: "1992/1", name: "Mehedi Hasan", month: "Aug-26", method: "Udoy", amount: 1500 },
-    { date: "2026-08-08", id: "1472/1", name: "Ontor Kumar Sotrodhor", month: "Aug-26", method: "Udoy", amount: 1500 },
-    { date: "2026-08-08", id: "6253/1", name: "Rezaul Karim", month: "Aug-26", method: "Udoy", amount: 1500 },
-    { date: "2026-08-06", id: "7302/1", name: "Nahid Hasan Chanchol", month: "Aug-26", method: "Bank", amount: 1500 },
-    { date: "2026-08-06", id: "3599/1", name: "Rafiqul Islam Tutul", month: "Aug-26", method: "Bank", amount: 1500 },
-    { date: "2026-08-05", id: "9825/1", name: "Tushar Munsi", month: "Aug-26", method: "Udoy", amount: 1500 },
-    { date: "2026-08-03", id: "9067/1", name: "Nazmul Hosen", month: "Aug-26", method: "Rubel Vai", amount: 1500 }
-  ];
-
-  // বাংলা সংখ্যা ফরম্যাট
-  function toBnNum(num) {
-    if (num === null || num === undefined) return "০";
-    return Number(num).toLocaleString('bn-BD');
-  }
-
-  function showToast(msg) {
-    const t = document.getElementById('toastMsg');
-    t.textContent = msg;
-    t.style.display = 'block';
-    setTimeout(() => { t.style.display = 'none'; }, 3000);
-  }
-
-  // ট্যাব পরিবর্তন
-  function switchTab(tabId, btnEl) {
-    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-    document.getElementById(tabId).classList.add('active');
-    if (btnEl) btnEl.classList.add('active');
-  }
-
-  // ড্যাশবোর্ডের নতুন জমা ড্রপডাউন পূরণ
-  function populateMemberDropdown() {
-    const sel = document.getElementById('depMember');
-    sel.innerHTML = membersData.map(m => `<option value="${m.id}">${m.codeName} (${m.village})</option>`).join('');
-    document.getElementById('depDate').valueAsDate = new Date();
-  }
-
-  // ড্যাশবোর্ডের সামারি ও সাম্প্রতিক জমা আপডেট
-  function updateDashboard() {
-    const totalInst = membersData.reduce((acc, m) => acc + m.total, 0);
-    const totalProfit = membersData.reduce((acc, m) => acc + m.profitAmt, 0);
-    const totalDue = membersData.reduce((acc, m) => acc + m.due, 0);
-    const netBalance = totalInst + 18000 + 1500 + totalProfit - 6489;
-
-    document.getElementById('kpiTotalInstallment').textContent = `৳ ${toBnNum(totalInst)}`;
-    document.getElementById('kpiTotalProfit').textContent = `৳ ${toBnNum(totalProfit)}`;
-    document.getElementById('kpiNetBalance').textContent = `৳ ${toBnNum(netBalance)}`;
-    document.getElementById('kpiTotalDue').textContent = `৳ ${toBnNum(totalDue)}`;
-
-    document.getElementById('sumInstallmentCell').textContent = toBnNum(totalInst);
-    document.getElementById('sumProfitCell').textContent = toBnNum(totalProfit);
-    document.getElementById('sumNetCell').textContent = toBnNum(netBalance);
-
-    // সাম্প্রতিক ৮টি জমা
-    const sorted = [...depositsData].sort((a, b) => b.date.localeCompare(a.date));
-    const recent = sorted.slice(0, 8);
-    document.getElementById('recentDepositsBody').innerHTML = recent.map(d => `
-      <tr>
-        <td>${d.date}</td>
-        <td><strong>${d.name}</strong> <span style="color:var(--muted)">(${d.id})</span></td>
-        <td>${d.month}</td>
-        <td>${d.method}</td>
-        <td class="num"><strong>${toBnNum(d.amount)}</strong></td>
-      </tr>
-    `).join('');
-  }
-
-  // নতুন জমা সাবমিট হ্যান্ডলার
-  document.getElementById('newDepositForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const memId = document.getElementById('depMember').value;
-    const date = document.getElementById('depDate').value;
-    const month = document.getElementById('depMonth').value;
-    const method = document.getElementById('depMethod').value;
-    const amount = parseFloat(document.getElementById('depAmount').value);
-
-    const member = membersData.find(m => m.id === memId);
-    if (!member || isNaN(amount) || amount <= 0) return;
-
-    // লেনদেন তালিকায় যোগ
-    depositsData.unshift({
-      date,
-      id: member.id,
-      name: member.name,
-      month,
-      method,
-      amount
+    document.getElementById("showSetupLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      loginCard.classList.add("hidden");
+      setupCard.classList.remove("hidden");
     });
 
-    // সদস্যের হিসাবে আপডেট
-    member.y2026 += amount;
-    member.total += amount;
-    member.installCount = +(member.installCount + (amount / (1500 * member.share))).toFixed(2);
-    member.due = Math.max(0, member.due - amount);
-
-    updateDashboard();
-    renderAccountsTable();
-    renderDepositsTable();
-    showToast(`${member.name}-এর ৳${toBnNum(amount)} নতুন জমা সংরক্ষিত হয়েছে!`);
-  });
-
-  // সবার হিসাব রেন্ডার (প্রফিটসহ)
-  function renderAccountsTable() {
-    const q = document.getElementById('accSearch').value.toLowerCase();
-    const st = document.getElementById('accStatusFilter').value;
-
-    const filtered = membersData.filter(m => {
-      const matchText = m.name.toLowerCase().includes(q) || m.id.toLowerCase().includes(q) || m.village.toLowerCase().includes(q);
-      const matchStatus = (st === 'ALL') || (m.status === st);
-      return matchText && matchStatus;
+    document.getElementById("showLoginLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      setupCard.classList.add("hidden");
+      loginCard.classList.remove("hidden");
     });
 
-    let sum25 = 0, sum26 = 0, sumTot = 0, sumDue = 0, sumProfit = 0, sumShare = 0;
+    // ইমেইল ও ফোন নাম্বার মিলিয়ে পাসওয়ার্ড সেট
+    document.getElementById("setPasswordBtn").addEventListener("click", async () => {
+      const email = normalizeEmail(document.getElementById("setupEmail").value);
+      const phone = normalizePhone(document.getElementById("setupPhone").value);
+      const password = document.getElementById("setupPassword").value;
+      const setupMsg = document.getElementById("setupMsg");
 
-    document.getElementById('accountsTableBody').innerHTML = filtered.map((m, idx) => {
-      sum25 += m.y2025;
-      sum26 += m.y2026;
-      sumTot += m.total;
-      sumDue += m.due;
-      sumProfit += m.profitAmt;
-      sumShare += m.share;
+      if (!email || !phone || password.length < 6) {
+        setMessage(setupMsg, "সঠিক ইমেইল, ফোন নাম্বার এবং অন্তত ৬ অক্ষরের পাসওয়ার্ড দিন।", "error");
+        return;
+      }
 
-      let badgeCls = 'badge-active';
-      if (m.status === 'বঞ্চিত সদস্য') badgeCls = 'badge-deprived';
-      if (m.status === 'শেয়ার বাজেয়াপ্ত') badgeCls = 'badge-forfeited';
+      try {
+        const userRef = doc(db, "allowed_users", email);
+        const snap = await getDoc(userRef);
 
-      const dueHtml = m.due === 0
-        ? `<span class="badge badge-paid">All Paid</span>`
-        : `<span style="color:var(--danger);font-weight:600;">${toBnNum(m.due)}</span>`;
+        if (!snap.exists()) {
+          setMessage(setupMsg, "এই ইমেইলটি এখনো অ্যাডমিন কর্তৃক যুক্ত করা হয়নি।", "error");
+          return;
+        }
 
-      return `
-        <tr>
-          <td>${toBnNum(idx + 1)}</td>
-          <td><strong>${m.id}</strong></td>
-          <td>${m.name}</td>
-          <td class="center">${toBnNum(m.share)}</td>
-          <td>${m.village}</td>
-          <td class="num">${toBnNum(m.y2025)}</td>
-          <td class="num">${toBnNum(m.y2026)}</td>
-          <td class="num"><strong>${toBnNum(m.total)}</strong></td>
-          <td class="center">${toBnNum(m.installCount)}</td>
-          <td class="num">${dueHtml}</td>
-          <td class="num">${m.profitPct ? m.profitPct + '%' : '০%'}</td>
-          <td class="num" style="color:var(--success);font-weight:700;">৳ ${toBnNum(m.profitAmt)}</td>
-          <td><span class="badge ${badgeCls}">${m.status}</span></td>
-        </tr>
-      `;
-    }).join('');
+        const data = snap.data();
+        if (normalizePhone(data.phone) !== phone) {
+          setMessage(setupMsg, "ইমেইলের সাথে ফোন নাম্বার মিলছে না।", "error");
+          return;
+        }
 
-    document.getElementById('accountsTableFoot').innerHTML = `
-      <tr>
-        <td colspan="3">মোট (${toBnNum(filtered.length)} জন সদস্য)</td>
-        <td class="center">${toBnNum(sumShare)}</td>
-        <td>—</td>
-        <td class="num">${toBnNum(sum25)}</td>
-        <td class="num">${toBnNum(sum26)}</td>
-        <td class="num">${toBnNum(sumTot)}</td>
-        <td class="center">—</td>
-        <td class="num">${toBnNum(sumDue)}</td>
-        <td class="num">—</td>
-        <td class="num" style="color:var(--success);">৳ ${toBnNum(sumProfit)}</td>
-        <td>—</td>
-      </tr>
-    `;
-  }
+        if (data.passwordSet) {
+          setMessage(setupMsg, "এই অ্যাকাউন্টের পাসওয়ার্ড আগেই সেট করা হয়েছে। অনুগ্রহ করে লগ ইন করুন।", "error");
+          return;
+        }
 
-  // সবার জমা রেন্ডার (তারিখ অনুযায়ী)
-  function renderDepositsTable() {
-    const q = document.getElementById('depSearch').value.toLowerCase();
-    const dt = document.getElementById('depDateFilter').value;
-    const mon = document.getElementById('depMonthFilter').value;
-    const meth = document.getElementById('depMethodFilter').value;
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
 
-    const filtered = depositsData
-      .filter(d => {
-        const matchQ = d.name.toLowerCase().includes(q) || d.id.toLowerCase().includes(q);
-        const matchDate = !dt || d.date === dt;
-        const matchMon = mon === 'ALL' || d.month === mon;
-        const matchMeth = meth === 'ALL' || d.method === meth;
-        return matchQ && matchDate && matchMon && matchMeth;
-      })
-      .sort((a, b) => b.date.localeCompare(a.date));
+        await setDoc(userRef, {
+          ...data,
+          email,
+          phone,
+          passwordSet: true,
+          uid: cred.user.uid
+        }, { merge: true });
 
-    let totalAmt = 0;
-    document.getElementById('depositsTableBody').innerHTML = filtered.map((d, idx) => {
-      totalAmt += d.amount;
-      return `
-        <tr>
-          <td>${toBnNum(idx + 1)}</td>
-          <td><strong>${d.date}</strong></td>
-          <td>${d.id}</td>
-          <td>${d.name}</td>
-          <td>${d.month}</td>
-          <td>${d.method}</td>
-          <td class="num"><strong>${toBnNum(d.amount)}</strong></td>
-        </tr>
-      `;
-    }).join('');
+        setMessage(setupMsg, "পাসওয়ার্ড সফলভাবে সেট হয়েছে! এখন লগ ইন করতে পারবেন।", "success");
+      } catch (err) {
+        setMessage(setupMsg, "সমস্যা হয়েছে: " + err.message, "error");
+      }
+    });
 
-    document.getElementById('depositsTableFoot').innerHTML = `
-      <tr>
-        <td colspan="6">মোট আদায় (${toBnNum(filtered.length)}টি লেনদেন)</td>
-        <td class="num">৳ ${toBnNum(totalAmt)}</td>
-      </tr>
-    `;
-  }
+    // লগ ইন
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      const email = normalizeEmail(document.getElementById("loginEmail").value);
+      const password = document.getElementById("loginPassword").value;
+      const loginMsg = document.getElementById("loginMsg");
 
-  function resetDepositFilters() {
-    document.getElementById('depSearch').value = '';
-    document.getElementById('depDateFilter').value = '';
-    document.getElementById('depMonthFilter').value = 'ALL';
-    document.getElementById('depMethodFilter').value = 'ALL';
-    renderDepositsTable();
-  }
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        setMessage(loginMsg, "");
+      } catch (err) {
+        setMessage(loginMsg, "লগ ইন ব্যর্থ হয়েছে: " + err.message, "error");
+      }
+    });
 
-  // সদস্য তালিকা রেন্ডার
-  function renderMembersTable() {
-    const q = document.getElementById('memSearch').value.toLowerCase();
-    const filtered = membersData.filter(m =>
-      m.name.toLowerCase().includes(q) ||
-      m.id.toLowerCase().includes(q) ||
-      m.village.toLowerCase().includes(q) ||
-      m.contact.toLowerCase().includes(q)
-    );
+    // লগ আউট
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+    });
 
-    document.getElementById('membersTableBody').innerHTML = filtered.map((m, idx) => `
-      <tr>
-        <td>${toBnNum(idx + 1)}</td>
-        <td><strong>${m.id}</strong></td>
-        <td>${m.codeName}</td>
-        <td>${m.name}</td>
-        <td class="center">${toBnNum(m.share)}</td>
-        <td>${m.village}</td>
-        <td>${m.contact}</td>
-        <td>${m.nid}</td>
-      </tr>
-    `).join('');
-  }
+    // অ্যাডমিন নতুন ইউজার যুক্ত করবে
+    document.getElementById("addUserBtn").addEventListener("click", async () => {
+      const email = normalizeEmail(document.getElementById("newUserEmail").value);
+      const phone = normalizePhone(document.getElementById("newUserPhone").value);
+      const adminMsg = document.getElementById("adminMsg");
 
-  // CSV এক্সপোর্ট ফাংশন
-  function downloadCSV(filename, rows) {
-    const csvContent = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = filename;
-    link.click();
-  }
+      if (!email || !phone) {
+        setMessage(adminMsg, "ইমেইল এবং ফোন নাম্বার দুটোই দিন।", "error");
+        return;
+      }
 
-  function exportAccountsCSV() {
-    const headers = ["ID", "Name", "Share", "Village", "2025", "2026", "Total", "Installment", "Due", "Profit %", "Profit (BDT)", "Status"];
-    const rows = [headers, ...membersData.map(m => [m.id, m.name, m.share, m.village, m.y2025, m.y2026, m.total, m.installCount, m.due, m.profitPct, m.profitAmt, m.status])];
-    downloadCSV("Sobar_Hisab_Profit.csv", rows);
-  }
+      try {
+        await setDoc(doc(db, "allowed_users", email), {
+          email,
+          phone,
+          role: email === ADMIN_EMAIL ? "admin" : "user",
+          passwordSet: false,
+          uid: null
+        }, { merge: true });
 
-  function exportDepositsCSV() {
-    const headers = ["Date", "ID", "Name", "Month", "Method", "Amount"];
-    const rows = [headers, ...depositsData.map(d => [d.date, d.id, d.name, d.month, d.method, d.amount])];
-    downloadCSV("Sobar_Joma_Datewise.csv", rows);
-  }
+        setMessage(adminMsg, "ইউজারের তথ্য সফলভাবে যুক্ত হয়েছে।", "success");
+        document.getElementById("newUserEmail").value = "";
+        document.getElementById("newUserPhone").value = "";
+        loadUsersTable();
+      } catch (err) {
+        setMessage(adminMsg, "যুক্ত করা যায়নি: " + err.message, "error");
+      }
+    });
 
-  // ইনিশিয়ালাইজেশন
-  populateMemberDropdown();
-  updateDashboard();
-  renderAccountsTable();
-  renderDepositsTable();
-  renderMembersTable();
-</script>
+    async function loadUsersTable() {
+      const tbody = document.getElementById("usersTableBody");
+      tbody.innerHTML = "";
+      const querySnapshot = await getDocs(collection(db, "allowed_users"));
+      querySnapshot.forEach((d) => {
+        const u = d.data();
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${u.email || ""}</td>
+          <td>${u.phone || ""}</td>
+          <td>${u.role === "admin" ? "Admin" : "User"}</td>
+          <td>${u.passwordSet ? "হ্যাঁ" : "না"}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
 
+    // অথেনটিকেশন স্টেট ও ইউজার প্রোফাইল যাচাই
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        dashboardCard.classList.add("hidden");
+        loginCard.classList.remove("hidden");
+        return;
+      }
+
+      const email = normalizeEmail(user.email);
+      const userSnap = await getDoc(doc(db, "allowed_users", email));
+
+      if (!userSnap.exists()) {
+        alert("আপনার ইমেইলটি সিস্টেমে অনুমোদিত নয়।");
+        await signOut(auth);
+        return;
+      }
+
+      const profile = userSnap.data();
+      if (!profile.email || !profile.phone || normalizeEmail(profile.email) !== email) {
+        alert("অ্যাকাউন্টের ইমেইল বা ফোন নাম্বার যাচাই করা যায়নি।");
+        await signOut(auth);
+        return;
+      }
+
+      loginCard.classList.add("hidden");
+      setupCard.classList.add("hidden");
+      dashboardCard.classList.remove("hidden");
+
+      const isAdmin = email === ADMIN_EMAIL || profile.role === "admin";
+      document.getElementById("welcomeTitle").textContent =
+        isAdmin ? `স্বাগতম অ্যাডমিন (${email})` : `স্বাগতম (${email})`;
+
+      if (isAdmin) {
+        document.getElementById("adminSection").classList.remove("hidden");
+        document.getElementById("userAccountSection").classList.add("hidden");
+        loadUsersTable();
+      } else {
+        document.getElementById("adminSection").classList.add("hidden");
+        document.getElementById("userAccountSection").classList.remove("hidden");
+        document.getElementById("accEmail").textContent = profile.email;
+        document.getElementById("accPhone").textContent = profile.phone;
+        document.getElementById("accRole").textContent = "সাধারণ ইউজার";
+      }
+    });
+
+    // Service Worker রেজিস্ট্রেশন
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.error("Service Worker registration failed:", err);
+        });
+      });
+    }
+  </script>
 </body>
 </html>
