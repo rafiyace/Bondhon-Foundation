@@ -1,630 +1,363 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>সদস্য জমা হিসাব ও এক্সেল ভিউ (২০২৫–২০২৬)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<style>
-  :root {
-    --primary: #5A1226;
-    --primary-dark: #3E0B1A;
-    --primary-light: #F9EEF1;
-    --accent: #C59B27;
-    --dark: #1E242B;
-    --muted: #5F6B76;
-    --bg: #F3F5F7;
-    --card: #FFFFFF;
-    --border: #DCE2E8;
-    --success: #16794C;
-    --success-bg: #E8F6EF;
-    --danger: #B42318;
-    --danger-bg: #FEF3F2;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  body {
-    font-family: 'Hind Siliguri', sans-serif;
-    background-color: var(--bg);
-    color: var(--dark);
-    line-height: 1.5;
-    padding-bottom: 56px;
-  }
-
-  /* Header & Year Totals Ribbon */
-  .app-header {
-    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #7A1A36 100%);
-    color: #fff;
-    padding: 18px 22px;
-    border-bottom: 3px solid var(--accent);
-    box-shadow: 0 4px 16px rgba(30, 36, 43, 0.14);
-  }
-
-  .header-inner {
-    max-width: 1440px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .brand-title {
-    font-size: 1.4rem;
-    font-weight: 700;
-  }
-
-  .brand-sub {
-    font-size: 0.88rem;
-    opacity: 0.9;
-  }
-
-  .year-header-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-  }
-
-  .yr-pill {
-    background: rgba(255, 255, 255, 0.13);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 10px;
-    padding: 7px 13px;
-    min-width: 135px;
-  }
-
-  .yr-pill.gold-pill {
-    background: rgba(197, 155, 39, 0.22);
-    border-color: var(--accent);
-  }
-
-  .yr-pill-label {
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-    opacity: 0.88;
-    display: block;
-  }
-
-  .yr-pill-val {
-    font-size: 1.08rem;
-    font-weight: 700;
-    color: #fff;
-  }
-
-  .header-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 9px 14px;
-    border: none;
-    border-radius: 8px;
-    font-family: 'Hind Siliguri', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.12s, background-color 0.2s, opacity 0.2s;
-  }
-
-  .btn:active { transform: scale(0.98); }
-
-  .btn-accent {
-    background: var(--accent);
-    color: #1A1405;
-  }
-
-  .btn-accent:hover { filter: brightness(0.95); }
-
-  .btn-outline {
-    background: rgba(255, 255, 255, 0.14);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-  }
-
-  .btn-outline:hover { background: rgba(255, 255, 255, 0.24); }
-
-  .btn-primary {
-    background: var(--primary);
-    color: #fff;
-  }
-
-  .btn-primary:hover { background: var(--primary-dark); }
-
-  .btn-secondary {
-    background: #EAEEF3;
-    color: var(--dark);
-  }
-
-  .btn-secondary:hover { background: #DCE3EC; }
-
-  .btn-sm {
-    padding: 5px 10px;
-    font-size: 0.8rem;
-    border-radius: 6px;
-  }
-
-  .container {
-    max-width: 1440px;
-    margin: 18px auto 0;
-    padding: 0 14px;
-  }
-
-  /* Navigation Tabs */
-  .nav-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 16px;
-    background: var(--card);
-    padding: 8px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-  }
-
-  .tab-btn {
-    padding: 9px 16px;
-    border-radius: 8px;
-    border: none;
-    background: transparent;
-    font-family: 'Hind Siliguri', sans-serif;
-    font-size: 0.94rem;
-    font-weight: 600;
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.18s;
-  }
-
-  .tab-btn.active {
-    background: var(--primary);
-    color: #fff;
-    box-shadow: 0 2px 8px rgba(90, 18, 38, 0.22);
-  }
-
-  .tab-panel {
-    display: none;
-  }
-
-  .tab-panel.active {
-    display: block;
-  }
-
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
-    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
-    margin-bottom: 18px;
-  }
-
-  .card-title {
-    font-size: 1.08rem;
-    font-weight: 700;
-    color: var(--primary);
-    margin-bottom: 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-
-  /* Excel Master Sheet Table */
-  .sheet-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-
-  .search-filter-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
-
-  input, select {
-    padding: 8px 11px;
-    border: 1px solid #C8D1DB;
-    border-radius: 8px;
-    font-family: 'Hind Siliguri', sans-serif;
-    font-size: 0.92rem;
-    background: #fff;
-    color: var(--dark);
-  }
-
-  input:focus, select:focus {
-    outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(90, 18, 38, 0.11);
-  }
-
-  .excel-scroll-wrap {
-    overflow-x: auto;
-    border: 1px solid #C6CFD8;
-    border-radius: 10px;
-    max-height: 72vh;
-  }
-
-  table.excel-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.83rem;
-    white-space: nowrap;
-  }
-
-  table.excel-table thead th {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    background: var(--primary-dark);
-    color: #fff;
-    border: 1px solid #4A1424;
-    padding: 7px 8px;
-    text-align: center;
-    font-weight: 700;
-  }
-
-  table.excel-table thead th.sticky-col-1 {
-    left: 0;
-    z-index: 8;
-    min-width: 64px;
-  }
-
-  table.excel-table thead th.sticky-col-2 {
-    left: 64px;
-    z-index: 8;
-    min-width: 195px;
-    text-align: left;
-  }
-
-  table.excel-table tbody td {
-    border: 1px solid #D8DFE6;
-    padding: 5px 7px;
-    vertical-align: top;
-    text-align: right;
-  }
-
-  table.excel-table tbody td.sticky-col-1 {
-    position: sticky;
-    left: 0;
-    z-index: 3;
-    background: #FAFBFD;
-    text-align: center;
-    font-weight: 600;
-  }
-
-  table.excel-table tbody td.sticky-col-2 {
-    position: sticky;
-    left: 64px;
-    z-index: 3;
-    background: #FAFBFD;
-    text-align: left;
-  }
-
-  table.excel-table tbody tr:hover td,
-  table.excel-table tbody tr:hover td.sticky-col-1,
-  table.excel-table tbody tr:hover td.sticky-col-2 {
-    background: #FDF7F9;
-  }
-
-  .cell-amt {
-    font-weight: 700;
-    color: var(--success);
-    font-size: 0.86rem;
-    display: block;
-  }
-
-  .cell-amt.zero {
-    color: #9AA5B1;
-    font-weight: 400;
-  }
-
-  .cell-date {
-    display: block;
-    font-size: 0.72rem;
-    color: #334E68;
-    background: #F0F4F8;
-    border-radius: 4px;
-    padding: 1px 4px;
-    margin-top: 2px;
-    text-align: center;
-  }
-
-  .cell-collector {
-    display: block;
-    font-size: 0.69rem;
-    color: var(--muted);
-    margin-top: 1px;
-    text-align: center;
-  }
-
-  .member-sub-meta {
-    display: block;
-    font-size: 0.72rem;
-    color: var(--muted);
-    font-weight: 400;
-  }
-
-  .status-badge {
-    display: inline-block;
-    padding: 2px 7px;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 700;
-  }
-
-  .status-active { background: var(--success-bg); color: var(--success); }
-  .status-warn { background: #FFF8E6; color: #9A6700; }
-  .status-bad { background: var(--danger-bg); color: var(--danger); }
-
-  table.excel-table tfoot td {
-    position: sticky;
-    bottom: 0;
-    z-index: 6;
-    background: #F1F5F9;
-    border: 1px solid #BAC4CE;
-    padding: 7px 8px;
-    font-weight: 700;
-    text-align: right;
-    color: var(--dark);
-  }
-
-  table.excel-table tfoot td.sticky-col-1,
-  table.excel-table tfoot td.sticky-col-2 {
-    z-index: 9;
-    background: #E2E8F0;
-    text-align: left;
-  }
-
-  /* Two-column layout for Entry & Member Ledger */
-  .two-col {
-    display: grid;
-    grid-template-columns: 1fr 1.45fr;
-    gap: 18px;
-    align-items: start;
-  }
-
-  @media (max-width: 920px) {
-    .two-col { grid-template-columns: 1fr; }
-  }
-
-  .form-group { margin-bottom: 12px; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
-
-  label {
-    display: block;
-    font-size: 0.88rem;
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-
-  .summary-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin: 12px 0 16px;
-  }
-
-  @media (max-width: 720px) {
-    .summary-strip { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  .mini-box {
-    background: var(--primary-light);
-    border: 1px solid #E5C2CC;
-    border-radius: 9px;
-    padding: 10px 12px;
-  }
-
-  .mini-label { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
-  .mini-val { font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-top: 2px; }
-  .mini-val.green { color: var(--success); }
-
-  table.simple-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9rem;
-  }
-
-  table.simple-table th, table.simple-table td {
-    padding: 9px 10px;
-    border-bottom: 1px solid var(--border);
-    text-align: left;
-  }
-
-  table.simple-table th {
-    background: #F8FAFC;
-    color: var(--muted);
-    font-size: 0.83rem;
-  }
-
-  .toast {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background: var(--dark);
-    color: #fff;
-    padding: 11px 17px;
-    border-radius: 10px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.24);
-    opacity: 0;
-    transform: translateY(12px);
-    pointer-events: none;
-    transition: all 0.25s ease;
-    z-index: 9999;
-  }
-
-  .toast.show { opacity: 1; transform: translateY(0); }
-
-  /* Print / Native Browser PDF Styles (Guaranteed non-blank on Windows/Mac PC) */
-  @media print {
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বন্ধন ফাউন্ডেশন — সদস্য জমা ও কিস্তি হিসাব (২০২৫–২০২৬)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --maroon: #5a1226;
+      --maroon-dark: #3d0918;
+      --gold: #c59b27;
+      --gold-soft: #fdf6e3;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --bad-bg: #fee2e2;
+      --bad-text: #991b1b;
+    }
+    * { box-sizing: border-box; }
     body {
-      background: #fff !important;
-      color: #000 !important;
-      padding: 0 !important;
-      font-size: 10pt !important;
+      margin: 0;
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
     }
-    .no-print, .nav-tabs, .header-actions, .sheet-toolbar, .toast, button {
-      display: none !important;
+    header {
+      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+      color: #fff;
+      padding: 20px 24px;
+      border-bottom: 4px solid var(--gold);
     }
-    .app-header {
-      background: #5A1226 !important;
-      color: #fff !important;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-      padding: 12px !important;
-      box-shadow: none !important;
+    .wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 12px;
     }
-    .container {
-      max-width: 100% !important;
-      margin: 0 !important;
-      padding: 0 6px !important;
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
-    .card {
-      box-shadow: none !important;
-      border: 1px solid #999 !important;
-      padding: 10px !important;
-      margin-bottom: 10px !important;
-      break-inside: avoid;
+    .brand-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
     }
-    .excel-scroll-wrap {
-      max-height: none !important;
-      overflow: visible !important;
-      border: 1px solid #666 !important;
+    .brand-sub {
+      margin: 4px 0 0;
+      color: #f8e7b8;
+      font-size: 0.92rem;
     }
-    table.excel-table {
-      font-size: 7.2pt !important;
-      white-space: normal !important;
+    .badge-gold {
+      background: var(--gold);
+      color: #1f1404;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
     }
-    table.excel-table thead th,
-    table.excel-table tbody td,
-    table.excel-table tfoot td {
-      position: static !important;
-      padding: 3px 4px !important;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
+      margin: 20px auto;
     }
-    @page {
-      size: A4 landscape;
-      margin: 8mm;
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--maroon);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
-  }
-</style>
+    .stat-card.gold { border-left-color: var(--gold); }
+    .stat-card.ok { border-left-color: #16a34a; }
+    .stat-card.bad { border-left-color: #dc2626; }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text);
+    }
+    .stat-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--maroon);
+    }
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      margin-bottom: 28px;
+    }
+    .panel.active { display: block; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+    input, select {
+      font-family: inherit;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+    }
+    input[type="search"] { min-width: 220px; }
+    .btn {
+      font-family: inherit;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--maroon);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--maroon-dark);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    tr:hover td { background: #fdfaf2; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .center { text-align: center; }
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .pill-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .m-cell-paid {
+      background: #f0fdf4;
+      color: #15803d;
+      font-weight: 600;
+    }
+    .m-sub {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      background: var(--gold-soft);
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 14px 0 26px;
+    }
+    @media print {
+      .tabs, .toolbar, .no-print { display: none !important; }
+      .panel { display: block !important; border: none; box-shadow: none; }
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <div class="wrap brand-row">
+      <div>
+        <h1 class="brand-title">বন্ধন ফাউন্ডেশন — সদস্য জমা ও কিস্তি হিসাব</h1>
+        <p class="brand-sub">সম্পূর্ণ ৩৬ জন সদস্যের তথ্য ও ২০২৫–২০২৬ মাসিক কিস্তি লেজার (Installment 2026 &amp; Bandhan Foundation)</p>
+      </div>
+      <div class="badge-gold">মোট ৩৬ জন সদস্য • ৩৭ শেয়ার</div>
+    </div>
+  </header>
 
-<header class="app-header">
-  <div class="header-inner">
-    <div>
-      <div class="brand-title">সদস্য জমা হিসাব ও এক্সেল ভিউ (২০২৫–২০২৬)</div>
-      <div class="brand-sub">সকল সদস্যের মাসিক জমা, জমার তারিখ ও সংগ্রহকারীর পূর্ণাঙ্গ হিসাব</div>
+  <main class="wrap">
+    <section class="stats-grid" id="stats-grid"></section>
+
+    <div class="tabs no-print">
+      <button class="tab-btn active" data-tab="overview">সদস্য ও জমা তালিকা (৩৬ জন)</button>
+      <button class="tab-btn" data-tab="monthly">মাসিক কিস্তি ম্যাট্রিক্স (Jan–Dec ২৬)</button>
+      <button class="tab-btn" data-tab="ledger">সাম্প্রতিক রসিদ ও খরচ হিসাব</button>
     </div>
 
-    <!-- Header Year Totals -->
-    <div class="year-header-badges" id="header-year-totals">
-      <div class="yr-pill">
-        <span class="yr-pill-label">২০২৫ মোট জমা</span>
-        <span class="yr-pill-val" id="hdr-y2025">৳ ০</span>
-      </div>
-      <div class="yr-pill">
-        <span class="yr-pill-label">২০২৬ মোট জমা</span>
-        <span class="yr-pill-val" id="hdr-y2026">৳ ০</span>
-      </div>
-      <div class="yr-pill gold-pill">
-        <span class="yr-pill-label">সর্বমোট জমা (২০২৫+২০২৬)</span>
-        <span class="yr-pill-val" id="hdr-grand">৳ ০</span>
-      </div>
-      <div class="yr-pill">
-        <span class="yr-pill-label">মোট বকেয়া (Due)</span>
-        <span class="yr-pill-val" id="hdr-due">৳ ০</span>
-      </div>
-    </div>
-
-    <div class="header-actions no-print">
-      <button type="button" class="btn btn-accent" onclick="saveAsPDF('all-excel')">🖨️ PC-তে PDF সেভ (সবার শিট)</button>
-      <button type="button" class="btn btn-outline" onclick="saveAsPDF('selected-member')">📄 নির্বাচিত সদস্যের PDF</button>
-      <button type="button" class="btn btn-outline" onclick="exportCSV()">📊 CSV এক্সপোর্ট</button>
-    </div>
-  </div>
-</header>
-
-<div class="container">
-  <div class="nav-tabs no-print">
-    <button type="button" class="tab-btn active" data-tab="tab-excel" onclick="switchTab('tab-excel')">📋 এক্সেল শিট (সবার জমা ও তারিখ)</button>
-    <button type="button" class="tab-btn" data-tab="tab-member" onclick="switchTab('tab-member')">👤 সদস্যভিত্তিক লেজার ও জমা এন্ট্রি</button>
-    <button type="button" class="tab-btn" data-tab="tab-summary" onclick="switchTab('tab-summary')">📈 বছর ও মাসভিত্তিক সারসংক্ষেপ</button>
-  </div>
-
-  <!-- TAB 1: Full Excel Sheet View (All 36 Members + Months + Dates + Collectors) -->
-  <section id="tab-excel" class="tab-panel active">
-    <div class="card">
-      <div class="card-title">
-        <span>সকল সদস্যের সম্পূর্ণ জমা শিট (এক্সেলের হুবহু তথ্য)</span>
-        <span style="font-size:0.86rem; color:var(--muted);" id="excel-visible-count">মোট ৩৬ জন সদস্য</span>
-      </div>
-
-      <div class="sheet-toolbar no-print">
-        <div class="search-filter-group">
-          <input type="text" id="search-input" placeholder="নাম, আইডি বা গ্রাম দিয়ে খুঁজুন..." oninput="renderExcelSheet()" style="min-width:220px;">
-          <select id="activity-filter" onchange="renderExcelSheet()">
-            <option value="ALL">সকল স্ট্যাটাস</option>
+    <section class="panel active" id="tab-overview">
+      <div class="toolbar">
+        <div class="filters">
+          <input type="search" id="search-input" placeholder="নাম, আইডি, গ্রাম বা ফোন দিয়ে খুঁজুন..." />
+          <select id="village-filter">
+            <option value="">সব গ্রাম</option>
+          </select>
+          <select id="activity-filter">
+            <option value="">সব অবস্থা (Activity)</option>
             <option value="সক্রিয় সদস্য">সক্রিয় সদস্য</option>
             <option value="ভোট/লাভ বঞ্চিত">ভোট/লাভ বঞ্চিত</option>
             <option value="শেয়ার বাজেয়াপ্ত">শেয়ার বাজেয়াপ্ত</option>
           </select>
-          <select id="due-filter" onchange="renderExcelSheet()">
-            <option value="ALL">সকল বকেয়া অবস্থা</option>
-            <option value="ALL_PAID">All Paid (বকেয়া নেই)</option>
-            <option value="HAS_DUE">বকেয়া আছে</option>
+          <select id="due-filter">
+            <option value="">সব বকেয়া অবস্থা</option>
+            <option value="paid">All Paid (বকেয়া নেই)</option>
+            <option value="due">বকেয়া আছে</option>
           </select>
-          <label style="display:inline-flex; align-items:center; gap:5px; margin:0; cursor:pointer; font-size:0.86rem;">
-            <input type="checkbox" id="toggle-dates" checked onchange="renderExcelSheet()" style="width:auto;">
-            জমার তারিখ ও সংগ্রহকারী দেখান
-          </label>
         </div>
-
-        <div class="search-filter-group">
-          <button type="button" class="btn btn-primary btn-sm" onclick="saveAsPDF('all-excel')">🖨️ সম্পূর্ণ শিট PDF সেভ / প্রিন্ট</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="resetFilters()">রিসেট</button>
+        <div class="no-print">
+          <button class="btn" id="reset-btn">রিসেট</button>
+          <button class="btn btn-primary" onclick="window.print()">প্রিন্ট / PDF</button>
         </div>
       </div>
 
-      <div class="excel-scroll-wrap" id="excel-print-area">
-        <table class="excel-table" id="master-excel-table">
+      <div class="table-wrap">
+        <table>
           <thead>
             <tr>
-              <th class="sticky-col-1">ID</th>
-              <th class="sticky-col-2">সদস্যের নাম ও ঠিকানা</th>
-              <th>Share</th>
-              <th>২০২৫ জমা</th>
-              <th>২০২৬ জমা</th>
+              <th class="center">#</th>
+              <th>আইডি</th>
+              <th>সদস্যের কোড নাম</th>
+              <th class="center">শেয়ার</th>
+              <th>গ্রাম</th>
+              <th>যোগাযোগ</th>
+              <th class="num">২০২৫ (৳)</th>
+              <th class="num">২০২৬ (৳)</th>
+              <th class="num">মোট জমা (৳)</th>
+              <th class="num">বকেয়া (৳)</th>
+              <th>অবস্থা</th>
+              <th class="center no-print">বিস্তারিত</th>
+            </tr>
+          </thead>
+          <tbody id="overview-body"></tbody>
+          <tfoot id="overview-foot"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-monthly">
+      <div class="toolbar">
+        <div>
+          <strong>২০২৬ সালের মাসিক কিস্তি (Jan-26 থেকে Dec-26)</strong> — কিস্তির পরিমাণ, তারিখ ও আদায়কারী
+        </div>
+        <input type="search" id="monthly-search" placeholder="সদস্যের নাম বা আইডি খুঁজুন..." />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>আইডি</th>
+              <th>সদস্য</th>
+              <th class="num">২০২৬ মোট</th>
               <th>Jan-26</th>
               <th>Feb-26</th>
               <th>Mar-26</th>
@@ -637,696 +370,319 @@
               <th>Oct-26</th>
               <th>Nov-26</th>
               <th>Dec-26</th>
-              <th>মোট জমা</th>
-              <th>Month</th>
-              <th>Penalty</th>
-              <th>Due (বকেয়া)</th>
-              <th>স্ট্যাটাস</th>
             </tr>
           </thead>
-          <tbody id="master-excel-tbody"></tbody>
-          <tfoot id="master-excel-tfoot"></tfoot>
+          <tbody id="monthly-body"></tbody>
         </table>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- TAB 2: Individual Member Ledger + Add Deposit + Add Member -->
-  <section id="tab-member" class="tab-panel">
-    <div class="two-col">
-      <div class="no-print">
-        <div class="card">
-          <div class="card-title"><span>নতুন জমা যুক্ত করুন</span></div>
-          <form id="deposit-form" onsubmit="handleAddDeposit(event)">
-            <div class="form-group">
-              <label for="entry-member-select">সদস্য নির্বাচন করুন *</label>
-              <select id="entry-member-select" required onchange="selectMemberForLedger(this.value)"></select>
-            </div>
-            <div class="form-group">
-              <label for="entry-month-select">মাস / খাত *</label>
-              <select id="entry-month-select" required>
-                <option value="Jan-26">Jan-26 (জানুয়ারি ২০২৬)</option>
-                <option value="Feb-26">Feb-26 (ফেব্রুয়ারি ২০২৬)</option>
-                <option value="Mar-26">Mar-26 (মার্চ ২০২৬)</option>
-                <option value="Apr-26">Apr-26 (এপ্রিল ২০২৬)</option>
-                <option value="May-26">May-26 (মে ২০২৬)</option>
-                <option value="Jun-26">Jun-26 (জুন ২০২৬)</option>
-                <option value="Jul-26">Jul-26 (জুলাই ২০২৬)</option>
-                <option value="Aug-26">Aug-26 (আগস্ট ২০২৬)</option>
-                <option value="Sep-26">Sep-26 (সেপ্টেম্বর ২০২৬)</option>
-                <option value="Oct-26">Oct-26 (অক্টোবর ২০২৬)</option>
-                <option value="Nov-26">Nov-26 (নভেম্বর ২০২৬)</option>
-                <option value="Dec-26">Dec-26 (ডিসেম্বর ২০২৬)</option>
-              </select>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="entry-date">জমার তারিখ *</label>
-                <input type="date" id="entry-date" required>
-              </div>
-              <div class="form-group">
-                <label for="entry-amount">পরিমাণ (টাকা) *</label>
-                <input type="number" id="entry-amount" min="1" step="any" placeholder="যেমন: ১৫০০" required>
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="entry-collector">সংগ্রহকারী (ঐচ্ছিক)</label>
-              <input type="text" id="entry-collector" placeholder="সংগ্রহকারীর নাম">
-            </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">জমা সংরক্ষণ ও শিটে আপডেট করুন</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><span>নতুন সদস্য যুক্ত করুন</span></div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="new-mem-id">সদস্য ID *</label>
-              <input type="text" id="new-mem-id" placeholder="যেমন: 9999/1">
-            </div>
-            <div class="form-group">
-              <label for="new-mem-share">শেয়ার সংখ্যা</label>
-              <input type="number" id="new-mem-share" value="1" min="1">
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="new-mem-name">সদস্যের পূর্ণ নাম *</label>
-            <input type="text" id="new-mem-name" placeholder="যেমন: Karim Uddin-9999/1">
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="new-mem-village">গ্রাম / ঠিকানা</label>
-              <input type="text" id="new-mem-village" placeholder="গ্রামের নাম">
-            </div>
-            <div class="form-group">
-              <label for="new-mem-contact">মোবাইল নম্বর</label>
-              <input type="text" id="new-mem-contact" placeholder="017XXXXXXXX">
-            </div>
-          </div>
-          <button type="button" class="btn btn-secondary" style="width:100%;" onclick="handleAddNewMember()">+ নতুন সদস্য যুক্ত করুন</button>
-        </div>
-      </div>
-
-      <div id="member-ledger-print-area">
-        <div class="card">
-          <div class="card-title">
-            <span>সদস্যের জমা বিবরণী ও তারিখ তালিকা</span>
-            <div style="display:flex; gap:8px; align-items:center;" class="no-print">
-              <select id="ledger-member-select" onchange="selectMemberForLedger(this.value)"></select>
-              <button type="button" class="btn btn-accent btn-sm" onclick="saveAsPDF('selected-member')">📄 সদস্যের PDF</button>
-            </div>
-          </div>
-
-          <div id="member-ledger-profile"></div>
-
-          <div class="table-wrap" style="margin-top:12px;">
-            <table class="simple-table">
-              <thead>
-                <tr>
-                  <th>খাত / মাস</th>
-                  <th>জমার পরিমাণ</th>
-                  <th>এক্সেল তারিখ</th>
-                  <th>সংগ্রহকারী</th>
-                </tr>
-              </thead>
-              <tbody id="member-ledger-rows"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 3: Yearly & Monthly Summary -->
-  <section id="tab-summary" class="tab-panel">
-    <div class="card">
-      <div class="card-title">
-        <span>বছর ও মাসভিত্তিক জমা সারসংক্ষেপ</span>
-        <button type="button" class="btn btn-primary btn-sm no-print" onclick="saveAsPDF('all-excel')">🖨️ সারসংক্ষেপ PDF</button>
-      </div>
-      <div class="summary-strip" id="summary-cards-grid"></div>
-      <div class="table-wrap">
-        <table class="simple-table" id="monthly-summary-table">
+    <section class="panel" id="tab-ledger">
+      <h3 style="margin-top:0;color:var(--maroon-dark)">সাম্প্রতিক প্রাপ্তি / রসিদ (Receipt Accounts)</h3>
+      <div class="table-wrap" style="margin-bottom:22px;max-height:360px">
+        <table>
           <thead>
             <tr>
-              <th>মাস (২০২৬)</th>
-              <th>মোট জমা (টাকা)</th>
-              <th>জমা প্রদানকারী সদস্য</th>
+              <th class="center">SI</th>
+              <th>তারিখ</th>
+              <th>বার</th>
+              <th>খাত</th>
+              <th>মাধ্যম</th>
+              <th>সদস্য</th>
+              <th>মাস</th>
+              <th class="num">পরিমাণ (৳)</th>
             </tr>
           </thead>
-          <tbody id="monthly-summary-tbody"></tbody>
+          <tbody id="receipts-body"></tbody>
         </table>
       </div>
+
+      <h3 style="margin-top:0;color:var(--maroon-dark)">খরচের হিসাব (Payment Accounts)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="center">SI</th>
+              <th>তারিখ</th>
+              <th>বার</th>
+              <th>খাত</th>
+              <th>মাধ্যম</th>
+              <th>মন্তব্য</th>
+              <th class="num">পরিমাণ (৳)</th>
+            </tr>
+          </thead>
+          <tbody id="expenses-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      তথ্যসূত্র: Installment 2026.xlsx ও Bandhan Foundation.xlsm • সম্পূর্ণ অফলাইন প্রস্তুতকৃত HTML লেজার
     </div>
-  </section>
-</div>
+  </main>
 
-<div id="toast" class="toast"></div>
-
-<script>
-  const STORAGE_KEY = 'member_deposit_unified_2025_2026_v1';
-  const MONTHS = ['Jan-26', 'Feb-26', 'Mar-26', 'Apr-26', 'May-26', 'Jun-26', 'Jul-26', 'Aug-26', 'Sep-26', 'Oct-26', 'Nov-26', 'Dec-26'];
-  const MONTH_NAMES_BN = {
-    'Jan-26': 'জানুয়ারি ২০২৬', 'Feb-26': 'ফেব্রুয়ারি ২০২৬', 'Mar-26': 'মার্চ ২০২৬',
-    'Apr-26': 'এপ্রিল ২০২৬', 'May-26': 'মে ২০২৬', 'Jun-26': 'জুন ২০২৬',
-    'Jul-26': 'জুলাই ২০২৬', 'Aug-26': 'আগস্ট ২০২৬', 'Sep-26': 'সেপ্টেম্বর ২০২৬',
-    'Oct-26': 'অক্টোবর ২০২৬', 'Nov-26': 'নভেম্বর ২০২৬', 'Dec-26': 'ডিসেম্বর ২০২৬'
-  };
-
-  const EXCEL_META = {"title": "Installment 2026 - সদস্য জমা ও কিস্তি হিসাব", "totalMembers": 36, "totalShare": 37, "total2025": 441000, "total2026": 408680, "grandTotal": 849680, "totalDue": 153820, "monthTotals": {"Jan-26": 52000, "Feb-26": 51000, "Mar-26": 51000, "Apr-26": 50500, "May-26": 43500, "Jun-26": 44500, "Jul-26": 40500, "Aug-26": 34500, "Sep-26": 22500, "Oct-26": 15680, "Nov-26": 1500, "Dec-26": 1500}};
-  const INITIAL_RECORDS = [{"id": "2714/1", "name": "Abdullah Al Noman-2714/1", "village": "Morichpuran", "contact": "01733-415130", "share": 1, "y2025": 9000, "y2026": 0, "months": {"Jan-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Feb-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Mar-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Apr-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "May-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Jun-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Jul-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Aug-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 9000, "monthCount": 9, "penalty": 0, "due": 19500, "activity": "শেয়ার বাজেয়াপ্ত", "marginPct": 0, "marginTk": 0, "remark": "0"}, {"id": "8885/1", "name": "Afzal Hossain-8885/1", "village": "Gotengra", "contact": "+6737438019", "share": 1, "y2025": 12000, "y2026": 10500, "months": {"Jan-26": {"amt": 1500, "dateRaw": "15-Jan-26", "dateIso": "2026-01-15", "collector": "Afzal"}, "Feb-26": {"amt": 1500, "dateRaw": "06-Feb-26", "dateIso": "2026-02-06", "collector": "Afzal"}, "Mar-26": {"amt": 1500, "dateRaw": "04-Mar-26", "dateIso": "2026-03-04", "collector": "Afzal"}, "Apr-26": {"amt": 1500, "dateRaw": "12-Apr-26", "dateIso": "2026-04-12", "collector": "Afzal"}, "May-26": {"amt": 1500, "dateRaw": "04-May-26", "dateIso": "2026-05-04", "collector": "Afzal"}, "Jun-26": {"amt": 1500, "dateRaw": "04-Jun-26", "dateIso": "2026-06-04", "collector": "Afzal"}, "Jul-26": {"amt": 1500, "dateRaw": "04-Jul-26", "dateIso": "2026-07-04", "collector": "Afzal"}, "Aug-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 22500, "monthCount": 19, "penalty": 0, "due": 4500, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": "320"}, {"id": "7896/1", "name": "Alamin Hossain-7896/1", "village": "Morichpuran", "contact": "01744-819865", "share": 1, "y2025": 12000, "y2026": 12000, "months": {"Jan-26": {"amt": 1500, "dateRaw": "15-Jan-26", "dateIso": "2026-01-15", "collector": "Alamin"}, "Feb-26": {"amt": 1500, "dateRaw": "12-Feb-26", "dateIso": "2026-02-12", "collector": "Alamin"}, "Mar-26": {"amt": 1500, "dateRaw": "10-Mar-26", "dateIso": "2026-03-10", "collector": "Alamin"}, "Apr-26": {"amt": 1500, "dateRaw": "15-Apr-26", "dateIso": "2026-04-15", "collector": "Alamin"}, "May-26": {"amt": 1500, "dateRaw": "14-May-26", "dateIso": "2026-05-14", "collector": "Alamin"}, "Jun-26": {"amt": 1500, "dateRaw": "14-Jun-26", "dateIso": "2026-06-14", "collector": "Alamin"}, "Jul-26": {"amt": 1500, "dateRaw": "14-Jul-26", "dateIso": "2026-07-14", "collector": "Alamin"}, "Aug-26": {"amt": 1500, "dateRaw": "14-Aug-26", "dateIso": "2026-08-14", "collector": "Alamin"}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 24000, "monthCount": 20, "penalty": 0, "due": 3000, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": "0"}, {"id": "1237/1", "name": "Alomgir Hossain-1237/1", "village": "Paikorhati", "contact": "01712-121801", "share": 1, "y2025": 12000, "y2026": 13500, "months": {"Jan-26": {"amt": 1500, "dateRaw": "10-Jan-26", "dateIso": "2026-01-10", "collector": "Alomgir"}, "Feb-26": {"amt": 1500, "dateRaw": "09-Feb-26", "dateIso": "2026-02-09", "collector": "Alomgir"}, "Mar-26": {"amt": 1500, "dateRaw": "13-Mar-26", "dateIso": "2026-03-13", "collector": "Alomgir"}, "Apr-26": {"amt": 1500, "dateRaw": "13-Apr-26", "dateIso": "2026-04-13", "collector": "Alomgir"}, "May-26": {"amt": 1500, "dateRaw": "11-May-26", "dateIso": "2026-05-11", "collector": "Alomgir"}, "Jun-26": {"amt": 1500, "dateRaw": "15-Jun-26", "dateIso": "2026-06-15", "collector": "Alomgir"}, "Jul-26": {"amt": 1500, "dateRaw": "15-Jul-26", "dateIso": "2026-07-15", "collector": "Alomgir"}, "Aug-26": {"amt": 1500, "dateRaw": "15-Aug-26", "dateIso": "2026-08-15", "collector": "Alomgir"}, "Sep-26": {"amt": 1500, "dateRaw": "15-Sep-26", "dateIso": "2026-09-15", "collector": "Alomgir"}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 25500, "monthCount": 21, "penalty": 0, "due": 1500, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": "320"}, {"id": "3417/1", "name": "Ariful Islam-3417/1", "village": "Morichpuran", "contact": "01742-560074", "share": 1, "y2025": 12000, "y2026": 12000, "months": {"Jan-26": {"amt": 1500, "dateRaw": "12-Jan-26", "dateIso": "2026-01-12", "collector": "Ariful"}, "Feb-26": {"amt": 1500, "dateRaw": "11-Feb-26", "dateIso": "2026-02-11", "collector": "Ariful"}, "Mar-26": {"amt": 1500, "dateRaw": "13-Mar-26", "dateIso": "2026-03-13", "collector": "Ariful"}, "Apr-26": {"amt": 1500, "dateRaw": "14-Apr-26", "dateIso": "2026-04-14", "collector": "Ariful"}, "May-26": {"amt": 1500, "dateRaw": "13-May-26", "dateIso": "2026-05-13", "collector": "Ariful"}, "Jun-26": {"amt": 1500, "dateRaw": "13-Jun-26", "dateIso": "2026-06-13", "collector": "Ariful"}, "Jul-26": {"amt": 1500, "dateRaw": "13-Jul-26", "dateIso": "2026-07-13", "collector": "Ariful"}, "Aug-26": {"amt": 1500, "dateRaw": "13-Aug-26", "dateIso": "2026-08-13", "collector": "Ariful"}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 24000, "monthCount": 20, "penalty": 0, "due": 3000, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": "320"}, {"id": "5216/1", "name": "Ashiquzzaman Udoy-5216/1", "village": "Morichpuran", "contact": "01719-505956", "share": 1, "y2025": 12000, "y2026": 15000, "months": {"Jan-26": {"amt": 1500, "dateRaw": "10-Jan-26", "dateIso": "2026-01-10", "collector": "Ashiquzzaman"}, "Feb-26": {"amt": 1500, "dateRaw": "04-Feb-26", "dateIso": "2026-02-04", "collector": "Ashiquzzaman"}, "Mar-26": {"amt": 1500, "dateRaw": "15-Mar-26", "dateIso": "2026-03-15", "collector": "Ashiquzzaman"}, "Apr-26": {"amt": 1500, "dateRaw": "15-Apr-26", "dateIso": "2026-04-15", "collector": "Ashiquzzaman"}, "May-26": {"amt": 1500, "dateRaw": "15-May-26", "dateIso": "2026-05-15", "collector": "Ashiquzzaman"}, "Jun-26": {"amt": 1500, "dateRaw": "15-Jun-26", "dateIso": "2026-06-15", "collector": "Ashiquzzaman"}, "Jul-26": {"amt": 1500, "dateRaw": "15-Jul-26", "dateIso": "2026-07-15", "collector": "Ashiquzzaman"}, "Aug-26": {"amt": 1500, "dateRaw": "15-Aug-26", "dateIso": "2026-08-15", "collector": "Ashiquzzaman"}, "Sep-26": {"amt": 1500, "dateRaw": "15-Sep-26", "dateIso": "2026-09-15", "collector": "Ashiquzzaman"}, "Oct-26": {"amt": 1500, "dateRaw": "15-Oct-26", "dateIso": "2026-10-15", "collector": "Ashiquzzaman"}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 27000, "monthCount": 22, "penalty": 0, "due": "All Paid", "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": "640"}, {"id": "4827/1", "name": "Azad Pramanik-4827/1", "village": "Morichpuran", "contact": "01728-315130", "share": 1, "y2025": 12000, "y2026": 1000, "months": {"Jan-26": {"amt": 1000, "dateRaw": "03-Jan-26", "dateIso": "2026-01-03", "collector": "Azad"}, "Feb-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Mar-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Apr-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "May-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Jun-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Jul-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Aug-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 13000, "monthCount": 12.67, "penalty": 0, "due": 14000, "activity": "শেয়ার বাজেয়াপ্ত", "marginPct": 0, "marginTk": 0, "remark": "320"}, {"id": "6059/1", "name": "Bahadur Hossain-6059/1", "village": "Morichpuran", "contact": "01738-226046", "share": 1, "y2025": 12000, "y2026": 6000, "months": {"Jan-26": {"amt": 1500, "dateRaw": "08-Jan-26", "dateIso": "2026-01-08", "collector": "Bahadur"}, "Feb-26": {"amt": 1500, "dateRaw": "07-Feb-26", "dateIso": "2026-02-07", "collector": "Bahadur"}, "Mar-26": {"amt": 1500, "dateRaw": "15-Mar-26", "dateIso": "2026-03-15", "collector": "Bahadur"}, "Apr-26": {"amt": 1500, "dateRaw": "10-Apr-26", "dateIso": "2026-04-10", "collector": "Bahadur"}, "May-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Jun-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Jul-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Aug-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 18000, "monthCount": 16, "penalty": 0, "due": 9000, "activity": "ভোট/লাভ বঞ্চিত", "marginPct": 0, "marginTk": 320, "remark": "0"}, {"id": "9663/1", "name": "Bipul Raihan-9663/1", "village": "Tangbari", "contact": "01740-322832", "share": 1, "y2025": 12000, "y2026": 15000, "months": {"Jan-26": {"amt": 1500, "dateRaw": "13-Jan-26", "dateIso": "2026-01-13", "collector": "Bipul"}, "Feb-26": {"amt": 1500, "dateRaw": "14-Feb-26", "dateIso": "2026-02-14", "collector": "Bipul"}, "Mar-26": {"amt": 1500, "dateRaw": "10-Mar-26", "dateIso": "2026-03-10", "collector": "Bipul"}, "Apr-26": {"amt": 1500, "dateRaw": "10-Apr-26", "dateIso": "2026-04-10", "collector": "Bipul"}, "May-26": {"amt": 1500, "dateRaw": "13-May-26", "dateIso": "2026-05-13", "collector": "Bipul"}, "Jun-26": {"amt": 1500, "dateRaw": "10-Jun-26", "dateIso": "2026-06-10", "collector": "Bipul"}, "Jul-26": {"amt": 1500, "dateRaw": "10-Jul-26", "dateIso": "2026-07-10", "collector": "Bipul"}, "Aug-26": {"amt": 1500, "dateRaw": "10-Aug-26", "dateIso": "2026-08-10", "collector": "Bipul"}, "Sep-26": {"amt": 1500, "dateRaw": "10-Sep-26", "dateIso": "2026-09-10", "collector": "Bipul"}, "Oct-26": {"amt": 1500, "dateRaw": "15-Oct-26", "dateIso": "2026-10-15", "collector": "Bipul"}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 27000, "monthCount": 22, "penalty": 0, "due": "All Paid", "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": "320"}, {"id": "8412/1", "name": "Chanchal Kumar-8412/1", "village": "Tangbari", "contact": "01798-223814", "share": 1, "y2025": 12000, "y2026": 6000, "months": {"Jan-26": {"amt": 1500, "dateRaw": "06-Jan-26", "dateIso": "2026-01-06", "collector": "Chanchal"}, "Feb-26": {"amt": 1500, "dateRaw": "04-Feb-26", "dateIso": "2026-02-04", "collector": "Chanchal"}, "Mar-26": {"amt": 1500, "dateRaw": "15-Mar-26", "dateIso": "2026-03-15", "collector": "Chanchal"}, "Apr-26": {"amt": 1500, "dateRaw": "06-Apr-26", "dateIso": "2026-04-06", "collector": "Chanchal"}, "May-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Jun-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Jul-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Aug-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 18000, "monthCount": 16, "penalty": 0, "due": 9000, "activity": "ভোট/লাভ বঞ্চিত", "marginPct": 0, "marginTk": 320, "remark": "320"}, {"id": "7133/1", "name": "Eman Ali-7133/1", "village": "Noyabari", "contact": "01795-865176", "share": 1, "y2025": 12000, "y2026": 15000, "months": {"Jan-26": {"amt": 1500, "dateRaw": "03-Jan-26", "dateIso": "2026-01-03", "collector": "Eman"}, "Feb-26": {"amt": 1500, "dateRaw": "02-Feb-26", "dateIso": "2026-02-02", "collector": "Eman"}, "Mar-26": {"amt": 1500, "dateRaw": "04-Mar-26", "dateIso": "2026-03-04", "collector": "Eman"}, "Apr-26": {"amt": 1500, "dateRaw": "12-Apr-26", "dateIso": "2026-04-12", "collector": "Eman"}, "May-26": {"amt": 1500, "dateRaw": "12-May-26", "dateIso": "2026-05-12", "collector": "Eman"}, "Jun-26": {"amt": 1500, "dateRaw": "02-Jun-26", "dateIso": "2026-06-02", "collector": "Eman"}, "Jul-26": {"amt": 1500, "dateRaw": "02-Jul-26", "dateIso": "2026-07-02", "collector": "Eman"}, "Aug-26": {"amt": 1500, "dateRaw": "02-Aug-26", "dateIso": "2026-08-02", "collector": "Eman"}, "Sep-26": {"amt": 1500, "dateRaw": "02-Sep-26", "dateIso": "2026-09-02", "collector": "Eman"}, "Oct-26": {"amt": 1500, "dateRaw": "02-Oct-26", "dateIso": "2026-10-02", "collector": "Eman"}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 27000, "monthCount": 22, "penalty": 0, "due": "All Paid", "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": "320"}, {"id": "8985/1", "name": "Faruk Ahmed-8985/1", "village": "Korial", "contact": "01734-969356", "share": 1, "y2025": 12000, "y2026": 18000, "months": {"Jan-26": {"amt": 1500, "dateRaw": "10-Jan-26", "dateIso": "2026-01-10", "collector": "Faruk"}, "Feb-26": {"amt": 1500, "dateRaw": "11-Feb-26", "dateIso": "2026-02-11", "collector": "Faruk"}, "Mar-26": {"amt": 1500, "dateRaw": "12-Mar-26", "dateIso": "2026-03-12", "collector": "Faruk"}, "Apr-26": {"amt": 1500, "dateRaw": "13-Apr-26", "dateIso": "2026-04-13", "collector": "Faruk"}, "May-26": {"amt": 1500, "dateRaw": "13-May-26", "dateIso": "2026-05-13", "collector": "Faruk"}, "Jun-26": {"amt": 1500, "dateRaw": "13-Jun-26", "dateIso": "2026-06-13", "collector": "Faruk"}, "Jul-26": {"amt": 1500, "dateRaw": "13-Jul-26", "dateIso": "2026-07-13", "collector": "Faruk"}, "Aug-26": {"amt": 1500, "dateRaw": "13-Aug-26", "dateIso": "2026-08-13", "collector": "Faruk"}, "Sep-26": {"amt": 1500, "dateRaw": "13-Sep-26", "dateIso": "2026-09-13", "collector": "Faruk"}, "Oct-26": {"amt": 1500, "dateRaw": "13-Oct-26", "dateIso": "2026-10-13", "collector": "Faruk"}, "Nov-26": {"amt": 1500, "dateRaw": "13-Nov-26", "dateIso": "2026-11-13", "collector": "Faruk"}, "Dec-26": {"amt": 1500, "dateRaw": "13-Dec-26", "dateIso": "2026-12-13", "collector": "Faruk"}}, "installmentTotal": 30000, "monthCount": 24, "penalty": 0, "due": "All Paid", "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": "320"}, {"id": "1805/1", "name": "Mahidul Islam-1805/1", "village": "Morichpuran", "contact": "01760-895354", "share": 1, "y2025": 12000, "y2026": 8500, "months": {"Jan-26": {"amt": 1500, "dateRaw": "12-Jan-26", "dateIso": "2026-01-12", "collector": "Mahidul"}, "Feb-26": {"amt": 1500, "dateRaw": "08-Feb-26", "dateIso": "2026-02-08", "collector": "Mahidul"}, "Mar-26": {"amt": 1500, "dateRaw": "10-Mar-26", "dateIso": "2026-03-10", "collector": "Mahidul"}, "Apr-26": {"amt": 1500, "dateRaw": "15-Apr-26", "dateIso": "2026-04-15", "collector": "Mahidul"}, "May-26": {"amt": 1000, "dateRaw": "15-May-26", "dateIso": "2026-05-15", "collector": "Mahidul"}, "Jun-26": {"amt": 1500, "dateRaw": "15-Jun-26", "dateIso": "2026-06-15", "collector": "Mahidul"}, "Jul-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Aug-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 20500, "monthCount": 17.67, "penalty": 0, "due": 6500, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": "10240"}, {"id": "8424/2", "name": "Masud Rana-8424/2", "village": "Tangbari", "contact": "01737-629952", "share": 2, "y2025": 24000, "y2026": 22000, "months": {"Jan-26": {"amt": 3000, "dateRaw": "15-Jan-26", "dateIso": "2026-01-15", "collector": "Masud"}, "Feb-26": {"amt": 3000, "dateRaw": "09-Feb-26", "dateIso": "2026-02-09", "collector": "Masud"}, "Mar-26": {"amt": 3000, "dateRaw": "16-Mar-26", "dateIso": "2026-03-16", "collector": "Masud"}, "Apr-26": {"amt": 3000, "dateRaw": "17-Apr-26", "dateIso": "2026-04-17", "collector": "Masud"}, "May-26": {"amt": 1000, "dateRaw": "18-May-26", "dateIso": "2026-05-18", "collector": "Masud"}, "Jun-26": {"amt": 3000, "dateRaw": "15-Jun-26", "dateIso": "2026-06-15", "collector": "Masud"}, "Jul-26": {"amt": 3000, "dateRaw": "15-Jul-26", "dateIso": "2026-07-15", "collector": "Masud"}, "Aug-26": {"amt": 3000, "dateRaw": "15-Aug-26", "dateIso": "2026-08-15", "collector": "Masud"}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 46000, "monthCount": 19.33, "penalty": 0, "due": 8000, "activity": "সক্রিয় সদস্য", "marginPct": 0.06, "marginTk": 640, "remark": ""}, {"id": "1992/1", "name": "Mehedi Hasan-1992/1", "village": "Paikorhati", "contact": "01725-918541", "share": 1, "y2025": 12000, "y2026": 14500, "months": {"Jan-26": {"amt": 1500, "dateRaw": "15-Jan-26", "dateIso": "2026-01-15", "collector": "Mehedi"}, "Feb-26": {"amt": 1500, "dateRaw": "13-Feb-26", "dateIso": "2026-02-13", "collector": "Mehedi"}, "Mar-26": {"amt": 1500, "dateRaw": "08-Mar-26", "dateIso": "2026-03-08", "collector": "Mehedi"}, "Apr-26": {"amt": 1500, "dateRaw": "11-Apr-26", "dateIso": "2026-04-11", "collector": "Mehedi"}, "May-26": {"amt": 1500, "dateRaw": "11-May-26", "dateIso": "2026-05-11", "collector": "Mehedi"}, "Jun-26": {"amt": 1000, "dateRaw": "09-Jun-26", "dateIso": "2026-06-09", "collector": "Mehedi"}, "Jul-26": {"amt": 1500, "dateRaw": "09-Jul-26", "dateIso": "2026-07-09", "collector": "Mehedi"}, "Aug-26": {"amt": 1500, "dateRaw": "09-Aug-26", "dateIso": "2026-08-09", "collector": "Mehedi"}, "Sep-26": {"amt": 1500, "dateRaw": "09-Sep-26", "dateIso": "2026-09-09", "collector": "Mehedi"}, "Oct-26": {"amt": 1500, "dateRaw": "15-Oct-26", "dateIso": "2026-10-15", "collector": "Mehedi"}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 26500, "monthCount": 21.67, "penalty": 0, "due": 500, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": ""}, {"id": "6742/1", "name": "Monirul Islam-6742/1", "village": "Kashinathpur", "contact": "01733-415132", "share": 1, "y2025": 12000, "y2026": 14500, "months": {"Jan-26": {"amt": 1500, "dateRaw": "04-Jan-26", "dateIso": "2026-01-04", "collector": "Monirul"}, "Feb-26": {"amt": 1500, "dateRaw": "03-Feb-26", "dateIso": "2026-02-03", "collector": "Monirul"}, "Mar-26": {"amt": 1500, "dateRaw": "13-Mar-26", "dateIso": "2026-03-13", "collector": "Monirul"}, "Apr-26": {"amt": 1500, "dateRaw": "13-Apr-26", "dateIso": "2026-04-13", "collector": "Monirul"}, "May-26": {"amt": 1500, "dateRaw": "11-May-26", "dateIso": "2026-05-11", "collector": "Monirul"}, "Jun-26": {"amt": 2500, "dateRaw": "11-Jun-26, 10-Jun-26", "dateIso": "2026-06-11", "collector": "Monirul"}, "Jul-26": {"amt": 1500, "dateRaw": "11-Jul-26", "dateIso": "2026-07-11", "collector": "Monirul"}, "Aug-26": {"amt": 1500, "dateRaw": "11-Aug-26", "dateIso": "2026-08-11", "collector": "Monirul"}, "Sep-26": {"amt": 1500, "dateRaw": "11-Sep-26", "dateIso": "2026-09-11", "collector": "Monirul"}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 26500, "monthCount": 21.67, "penalty": 0, "due": 500, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": ""}, {"id": "7302/1", "name": "Nahid Hasan Chanchol-7302/1", "village": "Morichpuran", "contact": "01997-388639", "share": 1, "y2025": 12000, "y2026": 12000, "months": {"Jan-26": {"amt": 1500, "dateRaw": "11-Jan-26", "dateIso": "2026-01-11", "collector": "Nahid"}, "Feb-26": {"amt": 1500, "dateRaw": "12-Feb-26", "dateIso": "2026-02-12", "collector": "Nahid"}, "Mar-26": {"amt": 1500, "dateRaw": "12-Mar-26", "dateIso": "2026-03-12", "collector": "Nahid"}, "Apr-26": {"amt": 1500, "dateRaw": "06-Apr-26", "dateIso": "2026-04-06", "collector": "Nahid"}, "May-26": {"amt": 1500, "dateRaw": "06-May-26", "dateIso": "2026-05-06", "collector": "Nahid"}, "Jun-26": {"amt": 1500, "dateRaw": "06-Jun-26", "dateIso": "2026-06-06", "collector": "Nahid"}, "Jul-26": {"amt": 1500, "dateRaw": "06-Jul-26", "dateIso": "2026-07-06", "collector": "Nahid"}, "Aug-26": {"amt": 1500, "dateRaw": "06-Aug-26", "dateIso": "2026-08-06", "collector": "Nahid"}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 24000, "monthCount": 20, "penalty": 0, "due": 3000, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": ""}, {"id": "9067/1", "name": "Nazmul Hosen-9067/1", "village": "Kashinathpur", "contact": "01317-960099", "share": 1, "y2025": 12000, "y2026": 12000, "months": {"Jan-26": {"amt": 1500, "dateRaw": "15-Jan-26", "dateIso": "2026-01-15", "collector": "Nazmul"}, "Feb-26": {"amt": 1500, "dateRaw": "02-Feb-26", "dateIso": "2026-02-02", "collector": "Nazmul"}, "Mar-26": {"amt": 1500, "dateRaw": "01-Mar-26", "dateIso": "2026-03-01", "collector": "Nazmul"}, "Apr-26": {"amt": 1500, "dateRaw": "04-Apr-26", "dateIso": "2026-04-04", "collector": "Nazmul"}, "May-26": {"amt": 1500, "dateRaw": "04-May-26", "dateIso": "2026-05-04", "collector": "Nazmul"}, "Jun-26": {"amt": 1500, "dateRaw": "02-Jun-26", "dateIso": "2026-06-02", "collector": "Nazmul"}, "Jul-26": {"amt": 1500, "dateRaw": "08-Jul-26", "dateIso": "2026-07-08", "collector": "Nazmul"}, "Aug-26": {"amt": 1500, "dateRaw": "03-Aug-26", "dateIso": "2026-08-03", "collector": "Nazmul"}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 24000, "monthCount": 20, "penalty": 0, "due": 3000, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 0, "remark": ""}, {"id": "3635/1", "name": "Nazmul Hossin Dubai-3635/1", "village": "Kashinathpur", "contact": "971569867496", "share": 1, "y2025": 12000, "y2026": 14180, "months": {"Jan-26": {"amt": 1500, "dateRaw": "03-Jan-26", "dateIso": "2026-01-03", "collector": "Nazmul"}, "Feb-26": {"amt": 1500, "dateRaw": "09-Feb-26", "dateIso": "2026-02-09", "collector": "Nazmul"}, "Mar-26": {"amt": 1500, "dateRaw": "02-Mar-26", "dateIso": "2026-03-02", "collector": "Nazmul"}, "Apr-26": {"amt": 1500, "dateRaw": "13-Apr-26", "dateIso": "2026-04-13", "collector": "Nazmul"}, "May-26": {"amt": 1500, "dateRaw": "11-May-26", "dateIso": "2026-05-11", "collector": "Nazmul"}, "Jun-26": {"amt": 1500, "dateRaw": "02-Jun-26", "dateIso": "2026-06-02", "collector": "Nazmul"}, "Jul-26": {"amt": 1500, "dateRaw": "06-Jul-26", "dateIso": "2026-07-06", "collector": "Nazmul"}, "Aug-26": {"amt": 1500, "dateRaw": "03-Aug-26", "dateIso": "2026-08-03", "collector": "Nazmul"}, "Sep-26": {"amt": 1500, "dateRaw": "07-Sep-26", "dateIso": "2026-09-07", "collector": "Nazmul"}, "Oct-26": {"amt": 680, "dateRaw": "05-Oct-26", "dateIso": "2026-10-05", "collector": "Nazmul"}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 26180, "monthCount": 21.45, "penalty": 0, "due": 820, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": ""}, {"id": "5906/1", "name": "Nurul Alom-5906/1", "village": "Ahammadpur", "contact": "01718-789377", "share": 1, "y2025": 12000, "y2026": 7500, "months": {"Jan-26": {"amt": 1500, "dateRaw": "05-Jan-26", "dateIso": "2026-01-05", "collector": "Nurul"}, "Feb-26": {"amt": 1500, "dateRaw": "03-Feb-26", "dateIso": "2026-02-03", "collector": "Nurul"}, "Mar-26": {"amt": 1500, "dateRaw": "10-Mar-26", "dateIso": "2026-03-10", "collector": "Nurul"}, "Apr-26": {"amt": 1500, "dateRaw": "06-Apr-26", "dateIso": "2026-04-06", "collector": "Nurul"}, "May-26": {"amt": 1500, "dateRaw": "06-May-26", "dateIso": "2026-05-06", "collector": "Nurul"}, "Jun-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Jul-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Aug-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 19500, "monthCount": 17, "penalty": 0, "due": 7500, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 0, "remark": ""}, {"id": "7042/1", "name": "Omor Faruk-7042/1", "village": "Charkolagchi", "contact": "01795-443747", "share": 1, "y2025": 12000, "y2026": 10500, "months": {"Jan-26": {"amt": 1500, "dateRaw": "11-Jan-26", "dateIso": "2026-01-11", "collector": "Omor"}, "Feb-26": {"amt": 1500, "dateRaw": "02-Feb-26", "dateIso": "2026-02-02", "collector": "Omor"}, "Mar-26": {"amt": 1500, "dateRaw": "15-Mar-26", "dateIso": "2026-03-15", "collector": "Omor"}, "Apr-26": {"amt": 1500, "dateRaw": "15-Apr-26", "dateIso": "2026-04-15", "collector": "Omor"}, "May-26": {"amt": 1500, "dateRaw": "05-May-26", "dateIso": "2026-05-05", "collector": "Omor"}, "Jun-26": {"amt": 1500, "dateRaw": "05-Jun-26", "dateIso": "2026-06-05", "collector": "Omor"}, "Jul-26": {"amt": 1500, "dateRaw": "15-Jul-26", "dateIso": "2026-07-15", "collector": "Omor"}, "Aug-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 22500, "monthCount": 19, "penalty": 0, "due": 4500, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": ""}, {"id": "1472/1", "name": "Ontor Kumar Sotrodhor-1472/1", "village": "Horidebpur", "contact": "01792-929286", "share": 1, "y2025": 12000, "y2026": 13500, "months": {"Jan-26": {"amt": 1500, "dateRaw": "10-Jan-26", "dateIso": "2026-01-10", "collector": "Ontor"}, "Feb-26": {"amt": 1500, "dateRaw": "14-Feb-26", "dateIso": "2026-02-14", "collector": "Ontor"}, "Mar-26": {"amt": 1500, "dateRaw": "15-Mar-26", "dateIso": "2026-03-15", "collector": "Ontor"}, "Apr-26": {"amt": 1500, "dateRaw": "13-Apr-26", "dateIso": "2026-04-13", "collector": "Ontor"}, "May-26": {"amt": 1500, "dateRaw": "05-May-26", "dateIso": "2026-05-05", "collector": "Ontor"}, "Jun-26": {"amt": 1500, "dateRaw": "08-Jun-26", "dateIso": "2026-06-08", "collector": "Ontor"}, "Jul-26": {"amt": 1500, "dateRaw": "08-Jul-26", "dateIso": "2026-07-08", "collector": "Ontor"}, "Aug-26": {"amt": 1500, "dateRaw": "08-Aug-26", "dateIso": "2026-08-08", "collector": "Ontor"}, "Sep-26": {"amt": 1500, "dateRaw": "15-Sep-26", "dateIso": "2026-09-15", "collector": "Ontor"}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 25500, "monthCount": 21, "penalty": 0, "due": 1500, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": ""}, {"id": "1070/1", "name": "Peare Hossain-1070/1", "village": "Morichpuran", "contact": "01751-486237", "share": 1, "y2025": 12000, "y2026": 9000, "months": {"Jan-26": {"amt": 1500, "dateRaw": "10-Jan-26", "dateIso": "2026-01-10", "collector": "Peare"}, "Feb-26": {"amt": 1500, "dateRaw": "03-Feb-26", "dateIso": "2026-02-03", "collector": "Peare"}, "Mar-26": {"amt": 1500, "dateRaw": "15-Mar-26", "dateIso": "2026-03-15", "collector": "Peare"}, "Apr-26": {"amt": 1500, "dateRaw": "15-Apr-26", "dateIso": "2026-04-15", "collector": "Peare"}, "May-26": {"amt": 1500, "dateRaw": "05-May-26", "dateIso": "2026-05-05", "collector": "Peare"}, "Jun-26": {"amt": 1500, "dateRaw": "05-Jun-26", "dateIso": "2026-06-05", "collector": "Peare"}, "Jul-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Aug-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 21000, "monthCount": 18, "penalty": 0, "due": 6000, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": ""}, {"id": "3599/1", "name": "Rafiqul Islam Tutul-3599/1", "village": "Morichpuran", "contact": "01625-833995", "share": 1, "y2025": 12000, "y2026": 15000, "months": {"Jan-26": {"amt": 1500, "dateRaw": "08-Jan-26", "dateIso": "2026-01-08", "collector": "Rafiqul"}, "Feb-26": {"amt": 1500, "dateRaw": "15-Feb-26", "dateIso": "2026-02-15", "collector": "Rafiqul"}, "Mar-26": {"amt": 1500, "dateRaw": "25-Mar-26", "dateIso": "2026-03-25", "collector": "Rafiqul"}, "Apr-26": {"amt": 1500, "dateRaw": "01-Apr-26", "dateIso": "2026-04-01", "collector": "Rafiqul"}, "May-26": {"amt": 1500, "dateRaw": "11-May-26", "dateIso": "2026-05-11", "collector": "Rafiqul"}, "Jun-26": {"amt": 1500, "dateRaw": "06-Jun-26", "dateIso": "2026-06-06", "collector": "Rafiqul"}, "Jul-26": {"amt": 1500, "dateRaw": "06-Jul-26", "dateIso": "2026-07-06", "collector": "Rafiqul"}, "Aug-26": {"amt": 1500, "dateRaw": "06-Aug-26", "dateIso": "2026-08-06", "collector": "Rafiqul"}, "Sep-26": {"amt": 1500, "dateRaw": "06-Sep-26", "dateIso": "2026-09-06", "collector": "Rafiqul"}, "Oct-26": {"amt": 1500, "dateRaw": "08-Oct-26", "dateIso": "2026-10-08", "collector": "Rafiqul"}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 27000, "monthCount": 22, "penalty": 0, "due": "All Paid", "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": ""}, {"id": "8832/1", "name": "Raj Raihan-8832/1", "village": "Tangbari", "contact": "01958-692787", "share": 1, "y2025": 12000, "y2026": 15000, "months": {"Jan-26": {"amt": 1500, "dateRaw": "13-Jan-26", "dateIso": "2026-01-13", "collector": "Raj"}, "Feb-26": {"amt": 1500, "dateRaw": "04-Feb-26", "dateIso": "2026-02-04", "collector": "Raj"}, "Mar-26": {"amt": 1500, "dateRaw": "10-Mar-26", "dateIso": "2026-03-10", "collector": "Raj"}, "Apr-26": {"amt": 1500, "dateRaw": "10-Apr-26", "dateIso": "2026-04-10", "collector": "Raj"}, "May-26": {"amt": 1000, "dateRaw": "13-May-26", "dateIso": "2026-05-13", "collector": "Raj"}, "Jun-26": {"amt": 2000, "dateRaw": "15-Jun-26", "dateIso": "2026-06-15", "collector": "Raj"}, "Jul-26": {"amt": 1500, "dateRaw": "15-Jul-26", "dateIso": "2026-07-15", "collector": "Raj"}, "Aug-26": {"amt": 1500, "dateRaw": "15-Aug-26", "dateIso": "2026-08-15", "collector": "Raj"}, "Sep-26": {"amt": 1500, "dateRaw": "15-Sep-26", "dateIso": "2026-09-15", "collector": "Raj"}, "Oct-26": {"amt": 1500, "dateRaw": "15-Oct-26", "dateIso": "2026-10-15", "collector": "Raj"}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 27000, "monthCount": 22, "penalty": 0, "due": "All Paid", "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": ""}, {"id": "1175/1", "name": "Rakib Hasan Siddiqi-1175/1", "village": "Morichpuran", "contact": "01755-805786", "share": 1, "y2025": 12000, "y2026": 5500, "months": {"Jan-26": {"amt": 1500, "dateRaw": "15-Jan-26", "dateIso": "2026-01-15", "collector": "Rakib"}, "Feb-26": {"amt": 1500, "dateRaw": "15-Feb-26", "dateIso": "2026-02-15", "collector": "Rakib"}, "Mar-26": {"amt": 1500, "dateRaw": "15-Mar-26", "dateIso": "2026-03-15", "collector": "Rakib"}, "Apr-26": {"amt": 1000, "dateRaw": "15-Apr-26", "dateIso": "2026-04-15", "collector": "Rakib"}, "May-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Jun-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Jul-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Aug-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 17500, "monthCount": 15.67, "penalty": 0, "due": 9500, "activity": "ভোট/লাভ বঞ্চিত", "marginPct": 0, "marginTk": 320, "remark": ""}, {"id": "5133/1", "name": "Rasel Khan-5133/1", "village": "Tangbari", "contact": "01758-512615", "share": 1, "y2025": 12000, "y2026": 10500, "months": {"Jan-26": {"amt": 1500, "dateRaw": "13-Jan-26", "dateIso": "2026-01-13", "collector": "Rasel"}, "Feb-26": {"amt": 1500, "dateRaw": "07-Feb-26", "dateIso": "2026-02-07", "collector": "Rasel"}, "Mar-26": {"amt": 1500, "dateRaw": "11-Mar-26", "dateIso": "2026-03-11", "collector": "Rasel"}, "Apr-26": {"amt": 1500, "dateRaw": "04-Apr-26", "dateIso": "2026-04-04", "collector": "Rasel"}, "May-26": {"amt": 1500, "dateRaw": "11-May-26", "dateIso": "2026-05-11", "collector": "Rasel"}, "Jun-26": {"amt": 1500, "dateRaw": "11-Jun-26", "dateIso": "2026-06-11", "collector": "Rasel"}, "Jul-26": {"amt": 1500, "dateRaw": "11-Jul-26", "dateIso": "2026-07-11", "collector": "Rasel"}, "Aug-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 22500, "monthCount": 19, "penalty": 0, "due": 4500, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": ""}, {"id": "4791/1", "name": "Rayhan Tanmoy-4791/1", "village": "Kashinathpur", "contact": "01783-476254", "share": 1, "y2025": 12000, "y2026": 15000, "months": {"Jan-26": {"amt": 1500, "dateRaw": "13-Jan-26", "dateIso": "2026-01-13", "collector": "Rayhan"}, "Feb-26": {"amt": 1500, "dateRaw": "04-Feb-26", "dateIso": "2026-02-04", "collector": "Rayhan"}, "Mar-26": {"amt": 1500, "dateRaw": "11-Mar-26", "dateIso": "2026-03-11", "collector": "Rayhan"}, "Apr-26": {"amt": 1500, "dateRaw": "15-Apr-26", "dateIso": "2026-04-15", "collector": "Rayhan"}, "May-26": {"amt": 1500, "dateRaw": "12-May-26", "dateIso": "2026-05-12", "collector": "Rayhan"}, "Jun-26": {"amt": 1500, "dateRaw": "12-Jun-26", "dateIso": "2026-06-12", "collector": "Rayhan"}, "Jul-26": {"amt": 1500, "dateRaw": "12-Jul-26", "dateIso": "2026-07-12", "collector": "Rayhan"}, "Aug-26": {"amt": 1500, "dateRaw": "12-Aug-26", "dateIso": "2026-08-12", "collector": "Rayhan"}, "Sep-26": {"amt": 1500, "dateRaw": "12-Sep-26", "dateIso": "2026-09-12", "collector": "Rayhan"}, "Oct-26": {"amt": 1500, "dateRaw": "15-Oct-26", "dateIso": "2026-10-15", "collector": "Rayhan"}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 27000, "monthCount": 22, "penalty": 0, "due": "All Paid", "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": ""}, {"id": "6253/1", "name": "Rezaul Karim-6253/1", "village": "Kashinathpur", "contact": "01779-290830", "share": 1, "y2025": 12000, "y2026": 13500, "months": {"Jan-26": {"amt": 1500, "dateRaw": "09-Jan-26", "dateIso": "2026-01-09", "collector": "Rezaul"}, "Feb-26": {"amt": 1500, "dateRaw": "10-Feb-26", "dateIso": "2026-02-10", "collector": "Rezaul"}, "Mar-26": {"amt": 1500, "dateRaw": "13-Mar-26", "dateIso": "2026-03-13", "collector": "Rezaul"}, "Apr-26": {"amt": 1500, "dateRaw": "13-Apr-26", "dateIso": "2026-04-13", "collector": "Rezaul"}, "May-26": {"amt": 1500, "dateRaw": "11-May-26", "dateIso": "2026-05-11", "collector": "Rezaul"}, "Jun-26": {"amt": 1500, "dateRaw": "08-Jun-26", "dateIso": "2026-06-08", "collector": "Rezaul"}, "Jul-26": {"amt": 1500, "dateRaw": "08-Jul-26", "dateIso": "2026-07-08", "collector": "Rezaul"}, "Aug-26": {"amt": 1500, "dateRaw": "08-Aug-26", "dateIso": "2026-08-08", "collector": "Rezaul"}, "Sep-26": {"amt": 1500, "dateRaw": "08-Sep-26", "dateIso": "2026-09-08", "collector": "Rezaul"}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 25500, "monthCount": 21, "penalty": 0, "due": 1500, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": ""}, {"id": "2701/1", "name": "Robiul Islam-2701/1", "village": "Kashinathpur", "contact": "01793-366555", "share": 1, "y2025": 12000, "y2026": 15000, "months": {"Jan-26": {"amt": 1500, "dateRaw": "09-Jan-26", "dateIso": "2026-01-09", "collector": "Robiul"}, "Feb-26": {"amt": 1500, "dateRaw": "08-Feb-26", "dateIso": "2026-02-08", "collector": "Robiul"}, "Mar-26": {"amt": 1500, "dateRaw": "13-Mar-26", "dateIso": "2026-03-13", "collector": "Robiul"}, "Apr-26": {"amt": 1500, "dateRaw": "13-Apr-26", "dateIso": "2026-04-13", "collector": "Robiul"}, "May-26": {"amt": 1500, "dateRaw": "15-May-26", "dateIso": "2026-05-15", "collector": "Robiul"}, "Jun-26": {"amt": 1500, "dateRaw": "02-Jun-26", "dateIso": "2026-06-02", "collector": "Robiul"}, "Jul-26": {"amt": 1500, "dateRaw": "02-Jul-26", "dateIso": "2026-07-02", "collector": "Robiul"}, "Aug-26": {"amt": 1500, "dateRaw": "02-Aug-26", "dateIso": "2026-08-02", "collector": "Robiul"}, "Sep-26": {"amt": 1500, "dateRaw": "02-Sep-26", "dateIso": "2026-09-02", "collector": "Robiul"}, "Oct-26": {"amt": 1500, "dateRaw": "15-Oct-26", "dateIso": "2026-10-15", "collector": "Robiul"}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 27000, "monthCount": 22, "penalty": 0, "due": "All Paid", "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": ""}, {"id": "7507/1", "name": "Sajib Sutradhar-7507/1", "village": "Horidebpur", "contact": "01742-657473", "share": 1, "y2025": 12000, "y2026": 10500, "months": {"Jan-26": {"amt": 1500, "dateRaw": "05-Jan-26", "dateIso": "2026-01-05", "collector": "Sajib"}, "Feb-26": {"amt": 1500, "dateRaw": "13-Feb-26", "dateIso": "2026-02-13", "collector": "Sajib"}, "Mar-26": {"amt": 1500, "dateRaw": "15-Mar-26", "dateIso": "2026-03-15", "collector": "Sajib"}, "Apr-26": {"amt": 1500, "dateRaw": "07-Apr-26", "dateIso": "2026-04-07", "collector": "Sajib"}, "May-26": {"amt": 1500, "dateRaw": "07-May-26", "dateIso": "2026-05-07", "collector": "Sajib"}, "Jun-26": {"amt": 1500, "dateRaw": "07-Jun-26", "dateIso": "2026-06-07", "collector": "Sajib"}, "Jul-26": {"amt": 1500, "dateRaw": "07-Jul-26", "dateIso": "2026-07-07", "collector": "Sajib"}, "Aug-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 22500, "monthCount": 19, "penalty": 0, "due": 4500, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": ""}, {"id": "0668/1", "name": "Sakhawat Hossain-0668/1", "village": "Kashinathpur", "contact": "01990-857546", "share": 1, "y2025": 12000, "y2026": 15000, "months": {"Jan-26": {"amt": 1500, "dateRaw": "14-Jan-26", "dateIso": "2026-01-14", "collector": "Sakhawat"}, "Feb-26": {"amt": 1500, "dateRaw": "15-Feb-26", "dateIso": "2026-02-15", "collector": "Sakhawat"}, "Mar-26": {"amt": 1500, "dateRaw": "10-Mar-26", "dateIso": "2026-03-10", "collector": "Sakhawat"}, "Apr-26": {"amt": 1500, "dateRaw": "10-Apr-26", "dateIso": "2026-04-10", "collector": "Sakhawat"}, "May-26": {"amt": 1500, "dateRaw": "13-May-26", "dateIso": "2026-05-13", "collector": "Sakhawat"}, "Jun-26": {"amt": 1500, "dateRaw": "16-Jun-26", "dateIso": "2026-06-16", "collector": "Sakhawat"}, "Jul-26": {"amt": 1500, "dateRaw": "16-Jul-26", "dateIso": "2026-07-16", "collector": "Sakhawat"}, "Aug-26": {"amt": 1500, "dateRaw": "16-Aug-26", "dateIso": "2026-08-16", "collector": "Sakhawat"}, "Sep-26": {"amt": 1500, "dateRaw": "16-Sep-26", "dateIso": "2026-09-16", "collector": "Sakhawat"}, "Oct-26": {"amt": 1500, "dateRaw": "09-Oct-26", "dateIso": "2026-10-09", "collector": "Sakhawat"}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 27000, "monthCount": 22, "penalty": 0, "due": "All Paid", "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": ""}, {"id": "7928/1", "name": "Shakib Hasan Siddique-7928/1", "village": "Kashinathpur", "contact": "01681-463464", "share": 1, "y2025": 12000, "y2026": 12000, "months": {"Jan-26": {"amt": 1500, "dateRaw": "15-Jan-26", "dateIso": "2026-01-15", "collector": "Shakib"}, "Feb-26": {"amt": 1500, "dateRaw": "10-Feb-26", "dateIso": "2026-02-10", "collector": "Shakib"}, "Mar-26": {"amt": 1500, "dateRaw": "20-Mar-26", "dateIso": "2026-03-20", "collector": "Shakib"}, "Apr-26": {"amt": 1500, "dateRaw": "19-Apr-26", "dateIso": "2026-04-19", "collector": "Shakib"}, "May-26": {"amt": 1500, "dateRaw": "15-May-26", "dateIso": "2026-05-15", "collector": "Shakib"}, "Jun-26": {"amt": 1500, "dateRaw": "15-Jun-26", "dateIso": "2026-06-15", "collector": "Shakib"}, "Jul-26": {"amt": 1500, "dateRaw": "15-Jul-26", "dateIso": "2026-07-15", "collector": "Shakib"}, "Aug-26": {"amt": 1500, "dateRaw": "15-Aug-26", "dateIso": "2026-08-15", "collector": "Shakib"}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 24000, "monthCount": 20, "penalty": 0, "due": 3000, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": ""}, {"id": "5498/1", "name": "Shakil Ahmed-5498/1", "village": "Morichpuran", "contact": "01776-925586", "share": 1, "y2025": 12000, "y2026": 0, "months": {"Jan-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Feb-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Mar-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Apr-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "May-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Jun-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Jul-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Aug-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 12000, "monthCount": 12, "penalty": 0, "due": 15000, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 0, "remark": ""}, {"id": "0386/1", "name": "Shoriful Islam-0386/1", "village": "Morichpuran", "contact": "01764-568400", "share": 1, "y2025": 12000, "y2026": 7500, "months": {"Jan-26": {"amt": 1500, "dateRaw": "15-Jan-26", "dateIso": "2026-01-15", "collector": "Shoriful"}, "Feb-26": {"amt": 1500, "dateRaw": "05-Feb-26", "dateIso": "2026-02-05", "collector": "Shoriful"}, "Mar-26": {"amt": 1500, "dateRaw": "14-Mar-26", "dateIso": "2026-03-14", "collector": "Shoriful"}, "Apr-26": {"amt": 1500, "dateRaw": "15-Apr-26", "dateIso": "2026-04-15", "collector": "Shoriful"}, "May-26": {"amt": 1500, "dateRaw": "15-May-26", "dateIso": "2026-05-15", "collector": "Shoriful"}, "Jun-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Jul-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Aug-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 19500, "monthCount": 17, "penalty": 0, "due": 7500, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": ""}, {"id": "9825/1", "name": "Tushar Munsi-9825/1", "village": "Paikorhati", "contact": "01763-121179", "share": 1, "y2025": 12000, "y2026": 12000, "months": {"Jan-26": {"amt": 1500, "dateRaw": "15-Jan-26", "dateIso": "2026-01-15", "collector": "Tushar"}, "Feb-26": {"amt": 1500, "dateRaw": "11-Feb-26", "dateIso": "2026-02-11", "collector": "Tushar"}, "Mar-26": {"amt": 1500, "dateRaw": "13-Mar-26", "dateIso": "2026-03-13", "collector": "Tushar"}, "Apr-26": {"amt": 1500, "dateRaw": "15-Apr-26", "dateIso": "2026-04-15", "collector": "Tushar"}, "May-26": {"amt": 1500, "dateRaw": "05-May-26", "dateIso": "2026-05-05", "collector": "Tushar"}, "Jun-26": {"amt": 1500, "dateRaw": "05-Jun-26", "dateIso": "2026-06-05", "collector": "Tushar"}, "Jul-26": {"amt": 1500, "dateRaw": "05-Jul-26", "dateIso": "2026-07-05", "collector": "Tushar"}, "Aug-26": {"amt": 1500, "dateRaw": "05-Aug-26", "dateIso": "2026-08-05", "collector": "Tushar"}, "Sep-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Oct-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Nov-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}, "Dec-26": {"amt": 0, "dateRaw": "", "dateIso": "", "collector": ""}}, "installmentTotal": 24000, "monthCount": 20, "penalty": 0, "due": 3000, "activity": "সক্রিয় সদস্য", "marginPct": 0.03, "marginTk": 320, "remark": ""}];
-
-  let state = loadState();
-
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) {
-        return {
-          records: structuredClone(INITIAL_RECORDS),
-          selectedMemberId: INITIAL_RECORDS[0] ? INITIAL_RECORDS[0].id : ''
-        };
-      }
-      const parsed = JSON.parse(raw);
-      return {
-        records: Array.isArray(parsed.records) && parsed.records.length ? parsed.records : structuredClone(INITIAL_RECORDS),
-        selectedMemberId: parsed.selectedMemberId || (INITIAL_RECORDS[0] ? INITIAL_RECORDS[0].id : '')
-      };
-    } catch (e) {
-      return {
-        records: structuredClone(INITIAL_RECORDS),
-        selectedMemberId: INITIAL_RECORDS[0] ? INITIAL_RECORDS[0].id : ''
-      };
-    }
-  }
-
-  function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {}
-  }
-
-  function showToast(msg) {
-    const el = document.getElementById('toast');
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(window.__toastTimer);
-    window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
-  }
-
-  function fmtTk(num) {
-    const n = Number(num) || 0;
-    return '৳ ' + n.toLocaleString('en-US');
-  }
-
-  function escapeHtml(str) {
-    return String(str ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  function computeTotals() {
-    let sum2025 = 0;
-    let sum2026 = 0;
-    let sumTotal = 0;
-    let sumDue = 0;
-    const monthSums = {};
-    MONTHS.forEach(m => { monthSums[m] = 0; });
-
-    state.records.forEach(rec => {
-      const y25 = Number(rec.y2025) || 0;
-      let mSum = 0;
-      MONTHS.forEach(m => {
-        const amt = Number(rec.months[m]?.amt) || 0;
-        mSum += amt;
-        monthSums[m] += amt;
-      });
-      const y26 = mSum > 0 ? mSum : (Number(rec.y2026) || 0);
-      const total = y25 + y26;
-      const dueNum = typeof rec.due === 'number' ? rec.due : (parseFloat(rec.due) || 0);
-
-      sum2025 += y25;
-      sum2026 += y26;
-      sumTotal += total;
-      sumDue += dueNum;
-    });
-
-    return { sum2025, sum2026, sumTotal, sumDue, monthSums };
-  }
-
-  function renderHeaderTotals() {
-    const t = computeTotals();
-    document.getElementById('hdr-y2025').textContent = fmtTk(t.sum2025);
-    document.getElementById('hdr-y2026').textContent = fmtTk(t.sum2026);
-    document.getElementById('hdr-grand').textContent = fmtTk(t.sumTotal);
-    document.getElementById('hdr-due').textContent = fmtTk(t.sumDue);
-  }
-
-  function getFilteredRecords() {
-    const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
-    const act = document.getElementById('activity-filter')?.value || 'ALL';
-    const dueF = document.getElementById('due-filter')?.value || 'ALL';
-
-    return state.records.filter(rec => {
-      const matchesQ = !q ||
-        String(rec.name).toLowerCase().includes(q) ||
-        String(rec.id).toLowerCase().includes(q) ||
-        String(rec.village).toLowerCase().includes(q);
-
-      const matchesAct = act === 'ALL' || rec.activity === act;
-
-      const dueStr = String(rec.due).trim().toLowerCase();
-      const isAllPaid = dueStr === 'all paid' || dueStr === '0' || dueStr === '';
-      let matchesDue = true;
-      if (dueF === 'ALL_PAID') matchesDue = isAllPaid;
-      if (dueF === 'HAS_DUE') matchesDue = !isAllPaid;
-
-      return matchesQ && matchesAct && matchesDue;
-    });
-  }
-
-  function renderExcelSheet() {
-    const showDates = document.getElementById('toggle-dates')?.checked ?? true;
-    const rows = getFilteredRecords();
-    const tbody = document.getElementById('master-excel-tbody');
-    const tfoot = document.getElementById('master-excel-tfoot');
-    document.getElementById('excel-visible-count').textContent = `দেখানো হচ্ছে: ${rows.length} / ${state.records.length} জন সদস্য`;
-
-    let foot25 = 0, foot26 = 0, footTotal = 0, footDue = 0, footShare = 0;
-    const footMonths = {};
-    MONTHS.forEach(m => { footMonths[m] = 0; });
-
-    tbody.innerHTML = rows.map(rec => {
-      const y25 = Number(rec.y2025) || 0;
-      let mSum = 0;
-      MONTHS.forEach(m => {
-        mSum += Number(rec.months[m]?.amt) || 0;
-      });
-      const y26 = mSum > 0 ? mSum : (Number(rec.y2026) || 0);
-      const total = y25 + y26;
-      const dueNum = typeof rec.due === 'number' ? rec.due : (parseFloat(rec.due) || 0);
-
-      footShare += Number(rec.share) || 0;
-      foot25 += y25;
-      foot26 += y26;
-      footTotal += total;
-      footDue += dueNum;
-
-      const monthCellsHtml = MONTHS.map(m => {
-        const md = rec.months[m] || { amt: 0, dateRaw: '', collector: '' };
-        const amt = Number(md.amt) || 0;
-        footMonths[m] += amt;
-        if (amt <= 0) {
-          return `<td><span class="cell-amt zero">-</span></td>`;
-        }
-        const dateTag = (showDates && md.dateRaw) ? `<span class="cell-date">${escapeHtml(md.dateRaw)}</span>` : '';
-        const collTag = (showDates && md.collector) ? `<span class="cell-collector">${escapeHtml(md.collector)}</span>` : '';
-        return `<td><span class="cell-amt">${amt.toLocaleString('en-US')}</span>${dateTag}${collTag}</td>`;
-      }).join('');
-
-      let badgeClass = 'status-active';
-      if (rec.activity.includes('বঞ্চিত')) badgeClass = 'status-warn';
-      if (rec.activity.includes('বাজেয়াপ্ত')) badgeClass = 'status-bad';
-
-      const dueDisplay = String(rec.due).toLowerCase() === 'all paid'
-        ? '<span style="color:var(--success);font-weight:700;">All Paid</span>'
-        : `<span style="color:var(--danger);font-weight:700;">${Number(rec.due || 0).toLocaleString('en-US')}</span>`;
-
-      return `
-        <tr onclick="openMemberInLedger('${escapeHtml(rec.id)}')" style="cursor:pointer;" title="ক্লিক করে বিস্তারিত জমা দেখুন">
-          <td class="sticky-col-1">${escapeHtml(rec.id)}</td>
-          <td class="sticky-col-2">
-            <strong>${escapeHtml(rec.name)}</strong>
-            <span class="member-sub-meta">${escapeHtml(rec.village)}${rec.contact ? ' • ' + escapeHtml(rec.contact) : ''}</span>
-          </td>
-          <td style="text-align:center;">${escapeHtml(rec.share)}</td>
-          <td><strong>${y25.toLocaleString('en-US')}</strong></td>
-          <td><strong>${y26.toLocaleString('en-US')}</strong></td>
-          ${monthCellsHtml}
-          <td><strong>${total.toLocaleString('en-US')}</strong></td>
-          <td style="text-align:center;">${escapeHtml(rec.monthCount)}</td>
-          <td>${Number(rec.penalty || 0).toLocaleString('en-US')}</td>
-          <td>${dueDisplay}</td>
-          <td style="text-align:center;"><span class="status-badge ${badgeClass}">${escapeHtml(rec.activity || 'সক্রিয় সদস্য')}</span></td>
-        </tr>
-      `;
-    }).join('');
-
-    const footMonthCells = MONTHS.map(m => `<td>${footMonths[m].toLocaleString('en-US')}</td>`).join('');
-
-    tfoot.innerHTML = `
-      <tr>
-        <td class="sticky-col-1">মোট</td>
-        <td class="sticky-col-2">মোট (${rows.length} জন সদস্য)</td>
-        <td style="text-align:center;">${footShare}</td>
-        <td>${foot25.toLocaleString('en-US')}</td>
-        <td>${foot26.toLocaleString('en-US')}</td>
-        ${footMonthCells}
-        <td>${footTotal.toLocaleString('en-US')}</td>
-        <td>-</td>
-        <td>-</td>
-        <td>${footDue.toLocaleString('en-US')}</td>
-        <td>-</td>
-      </tr>
-    `;
-  }
-
-  function resetFilters() {
-    document.getElementById('search-input').value = '';
-    document.getElementById('activity-filter').value = 'ALL';
-    document.getElementById('due-filter').value = 'ALL';
-    document.getElementById('toggle-dates').checked = true;
-    renderExcelSheet();
-  }
-
-  function populateMemberSelects() {
-    const sel1 = document.getElementById('entry-member-select');
-    const sel2 = document.getElementById('ledger-member-select');
-    const opts = state.records.map(r =>
-      `<option value="${escapeHtml(r.id)}" ${r.id === state.selectedMemberId ? 'selected' : ''}>${escapeHtml(r.name)} (${escapeHtml(r.id)})</option>`
-    ).join('');
-    sel1.innerHTML = opts;
-    sel2.innerHTML = opts;
-  }
-
-  function selectMemberForLedger(memId) {
-    state.selectedMemberId = memId;
-    saveState();
-    populateMemberSelects();
-    renderMemberLedger();
-  }
-
-  function openMemberInLedger(memId) {
-    selectMemberForLedger(memId);
-    switchTab('tab-member');
-  }
-
-  function renderMemberLedger() {
-    const rec = state.records.find(r => r.id === state.selectedMemberId) || state.records[0];
-    const profileDiv = document.getElementById('member-ledger-profile');
-    const rowsBody = document.getElementById('member-ledger-rows');
-
-    if (!rec) {
-      profileDiv.innerHTML = '<p>কোনো সদস্য পাওয়া যায়নি।</p>';
-      rowsBody.innerHTML = '';
-      return;
-    }
-
-    const y25 = Number(rec.y2025) || 0;
-    let mSum = 0;
-    MONTHS.forEach(m => { mSum += Number(rec.months[m]?.amt) || 0; });
-    const y26 = mSum > 0 ? mSum : (Number(rec.y2026) || 0);
-    const total = y25 + y26;
-
-    profileDiv.innerHTML = `
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center;">
-        <div>
-          <h3 style="font-size:1.15rem; color:var(--primary-dark);">${escapeHtml(rec.name)}</h3>
-          <div style="font-size:0.86rem; color:var(--muted);">
-            ID: <strong>${escapeHtml(rec.id)}</strong> • গ্রাম: <strong>${escapeHtml(rec.village || '—')}</strong> • মোবাইল: <strong>${escapeHtml(rec.contact || '—')}</strong> • শেয়ার: <strong>${escapeHtml(rec.share)}</strong>
-          </div>
-        </div>
-        <span class="status-badge status-active">${escapeHtml(rec.activity || 'সক্রিয় সদস্য')}</span>
+  <div class="modal-backdrop" id="member-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title" style="margin:0;color:var(--maroon-dark)"></h3>
+        <button class="btn" id="modal-close">বন্ধ করুন ✕</button>
       </div>
+      <div id="modal-content"></div>
+    </div>
+  </div>
 
-      <div class="summary-strip">
-        <div class="mini-box">
-          <div class="mini-label">২০২৫ মোট জমা</div>
-          <div class="mini-val">${fmtTk(y25)}</div>
-        </div>
-        <div class="mini-box">
-          <div class="mini-label">২০২৬ মোট জমা</div>
-          <div class="mini-val green">${fmtTk(y26)}</div>
-        </div>
-        <div class="mini-box">
-          <div class="mini-label">সর্বমোট জমা</div>
-          <div class="mini-val green">${fmtTk(total)}</div>
-        </div>
-        <div class="mini-box">
-          <div class="mini-label">বকেয়া (Due)</div>
-          <div class="mini-val" style="color:var(--danger);">${escapeHtml(rec.due)}</div>
-        </div>
-      </div>
-    `;
+  <script>
+    const DB = {"members": [{"sl": 1, "id": "2714/1", "code": "Abdullah Al Noman-2714/1", "name": "Abdullah Al Noman", "share": 1, "village": "Morichpuran", "contact": "01733-415130", "nid": "7310522714", "y25": 9000.0, "y26": 0.0, "paid": 9000.0, "due": 19500.0, "dueTxt": "19500", "act": "শেয়ার বাজেয়াপ্ত", "months": [{"m": "Jan-26", "a": 0, "d": "", "c": ""}, {"m": "Feb-26", "a": 0, "d": "", "c": ""}, {"m": "Mar-26", "a": 0, "d": "", "c": ""}, {"m": "Apr-26", "a": 0, "d": "", "c": ""}, {"m": "May-26", "a": 0, "d": "", "c": ""}, {"m": "Jun-26", "a": 0, "d": "", "c": ""}, {"m": "Jul-26", "a": 0, "d": "", "c": ""}, {"m": "Aug-26", "a": 0, "d": "", "c": ""}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 2, "id": "8885/1", "code": "Afzal Hossain-8885/1", "name": "Afzal Hossain", "share": 1, "village": "Gotengra", "contact": "+6737438019", "nid": "1500718885", "y25": 12000.0, "y26": 10500.0, "paid": 22500.0, "due": 4500.0, "dueTxt": "4500", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "15-Jan-26", "c": "Afzal"}, {"m": "Feb-26", "a": 1500.0, "d": "06-Feb-26", "c": "Afzal"}, {"m": "Mar-26", "a": 1500.0, "d": "04-Mar-26", "c": "Afzal"}, {"m": "Apr-26", "a": 1500.0, "d": "12-Apr-26", "c": "Afzal"}, {"m": "May-26", "a": 1500.0, "d": "04-May-26", "c": "Afzal"}, {"m": "Jun-26", "a": 1500.0, "d": "04-Jun-26", "c": "Afzal"}, {"m": "Jul-26", "a": 1500.0, "d": "04-Jul-26", "c": "Afzal"}, {"m": "Aug-26", "a": 0, "d": "", "c": ""}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 3, "id": "7896/1", "code": "Alamin Hossain-7896/1", "name": "Alamin Hossain", "share": 1, "village": "Morichpuran", "contact": "01744-819865", "nid": "7798607896", "y25": 12000.0, "y26": 12000.0, "paid": 24000.0, "due": 3000.0, "dueTxt": "3000", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "15-Jan-26", "c": "Alamin"}, {"m": "Feb-26", "a": 1500.0, "d": "12-Feb-26", "c": "Alamin"}, {"m": "Mar-26", "a": 1500.0, "d": "10-Mar-26", "c": "Alamin"}, {"m": "Apr-26", "a": 1500.0, "d": "15-Apr-26", "c": "Alamin"}, {"m": "May-26", "a": 1500.0, "d": "14-May-26", "c": "Alamin"}, {"m": "Jun-26", "a": 1500.0, "d": "14-Jun-26", "c": "Alamin"}, {"m": "Jul-26", "a": 1500.0, "d": "14-Jul-26", "c": "Alamin"}, {"m": "Aug-26", "a": 1500.0, "d": "14-Aug-26", "c": "Alamin"}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 4, "id": "1237/1", "code": "Alomgir Hossain-1237/1", "name": "Alomgir Hossain", "share": 1, "village": "Paikorhati", "contact": "01712-121801", "nid": "7768851237", "y25": 12000.0, "y26": 13500.0, "paid": 25500.0, "due": 1500.0, "dueTxt": "1500", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "10-Jan-26", "c": "Alomgir"}, {"m": "Feb-26", "a": 1500.0, "d": "09-Feb-26", "c": "Alomgir"}, {"m": "Mar-26", "a": 1500.0, "d": "13-Mar-26", "c": "Alomgir"}, {"m": "Apr-26", "a": 1500.0, "d": "13-Apr-26", "c": "Alomgir"}, {"m": "May-26", "a": 1500.0, "d": "11-May-26", "c": "Alomgir"}, {"m": "Jun-26", "a": 1500.0, "d": "15-Jun-26", "c": "Alomgir"}, {"m": "Jul-26", "a": 1500.0, "d": "15-Jul-26", "c": "Alomgir"}, {"m": "Aug-26", "a": 1500.0, "d": "15-Aug-26", "c": "Alomgir"}, {"m": "Sep-26", "a": 1500.0, "d": "15-Sep-26", "c": "Alomgir"}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 5, "id": "3417/1", "code": "Ariful Islam-3417/1", "name": "Ariful Islam", "share": 1, "village": "Morichpuran", "contact": "01742-560074", "nid": "4156883417", "y25": 12000.0, "y26": 12000.0, "paid": 24000.0, "due": 3000.0, "dueTxt": "3000", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "12-Jan-26", "c": "Ariful"}, {"m": "Feb-26", "a": 1500.0, "d": "11-Feb-26", "c": "Ariful"}, {"m": "Mar-26", "a": 1500.0, "d": "13-Mar-26", "c": "Ariful"}, {"m": "Apr-26", "a": 1500.0, "d": "14-Apr-26", "c": "Ariful"}, {"m": "May-26", "a": 1500.0, "d": "13-May-26", "c": "Ariful"}, {"m": "Jun-26", "a": 1500.0, "d": "13-Jun-26", "c": "Ariful"}, {"m": "Jul-26", "a": 1500.0, "d": "13-Jul-26", "c": "Ariful"}, {"m": "Aug-26", "a": 1500.0, "d": "13-Aug-26", "c": "Ariful"}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 6, "id": "5216/1", "code": "Ashiquzzaman Udoy-5216/1", "name": "Ashiquzzaman Udoy", "share": 1, "village": "Morichpuran", "contact": "01719-505956", "nid": "2851625216", "y25": 12000.0, "y26": 15000.0, "paid": 27000.0, "due": 0, "dueTxt": "All Paid", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "10-Jan-26", "c": "Ashiquzzaman"}, {"m": "Feb-26", "a": 1500.0, "d": "04-Feb-26", "c": "Ashiquzzaman"}, {"m": "Mar-26", "a": 1500.0, "d": "15-Mar-26", "c": "Ashiquzzaman"}, {"m": "Apr-26", "a": 1500.0, "d": "15-Apr-26", "c": "Ashiquzzaman"}, {"m": "May-26", "a": 1500.0, "d": "15-May-26", "c": "Ashiquzzaman"}, {"m": "Jun-26", "a": 1500.0, "d": "15-Jun-26", "c": "Ashiquzzaman"}, {"m": "Jul-26", "a": 1500.0, "d": "15-Jul-26", "c": "Ashiquzzaman"}, {"m": "Aug-26", "a": 1500.0, "d": "15-Aug-26", "c": "Ashiquzzaman"}, {"m": "Sep-26", "a": 1500.0, "d": "15-Sep-26", "c": "Ashiquzzaman"}, {"m": "Oct-26", "a": 1500.0, "d": "15-Oct-26", "c": "Ashiquzzaman"}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 7, "id": "4827/1", "code": "Azad Pramanik-4827/1", "name": "Azad Pramanik", "share": 1, "village": "Morichpuran", "contact": "01728-315130", "nid": "2390234827", "y25": 12000.0, "y26": 1000.0, "paid": 13000.0, "due": 14000.0, "dueTxt": "14000", "act": "শেয়ার বাজেয়াপ্ত", "months": [{"m": "Jan-26", "a": 1000.0, "d": "03-Jan-26", "c": "Azad"}, {"m": "Feb-26", "a": 0, "d": "", "c": ""}, {"m": "Mar-26", "a": 0, "d": "", "c": ""}, {"m": "Apr-26", "a": 0, "d": "", "c": ""}, {"m": "May-26", "a": 0, "d": "", "c": ""}, {"m": "Jun-26", "a": 0, "d": "", "c": ""}, {"m": "Jul-26", "a": 0, "d": "", "c": ""}, {"m": "Aug-26", "a": 0, "d": "", "c": ""}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 8, "id": "6059/1", "code": "Bahadur Hossain-6059/1", "name": "Bahadur Hossain", "share": 1, "village": "Morichpuran", "contact": "01738-226046", "nid": "4211466059", "y25": 12000.0, "y26": 6000.0, "paid": 18000.0, "due": 9000.0, "dueTxt": "9000", "act": "ভোট/লাভ বঞ্চিত", "months": [{"m": "Jan-26", "a": 1500.0, "d": "08-Jan-26", "c": "Bahadur"}, {"m": "Feb-26", "a": 1500.0, "d": "07-Feb-26", "c": "Bahadur"}, {"m": "Mar-26", "a": 1500.0, "d": "15-Mar-26", "c": "Bahadur"}, {"m": "Apr-26", "a": 1500.0, "d": "10-Apr-26", "c": "Bahadur"}, {"m": "May-26", "a": 0, "d": "", "c": ""}, {"m": "Jun-26", "a": 0, "d": "", "c": ""}, {"m": "Jul-26", "a": 0, "d": "", "c": ""}, {"m": "Aug-26", "a": 0, "d": "", "c": ""}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 9, "id": "9663/1", "code": "Bipul Raihan-9663/1", "name": "Bipul Raihan", "share": 1, "village": "Tangbari", "contact": "01740-322832", "nid": "7802469663", "y25": 12000.0, "y26": 15000.0, "paid": 27000.0, "due": 0, "dueTxt": "All Paid", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "13-Jan-26", "c": "Bipul"}, {"m": "Feb-26", "a": 1500.0, "d": "14-Feb-26", "c": "Bipul"}, {"m": "Mar-26", "a": 1500.0, "d": "10-Mar-26", "c": "Bipul"}, {"m": "Apr-26", "a": 1500.0, "d": "10-Apr-26", "c": "Bipul"}, {"m": "May-26", "a": 1500.0, "d": "13-May-26", "c": "Bipul"}, {"m": "Jun-26", "a": 1500.0, "d": "10-Jun-26", "c": "Bipul"}, {"m": "Jul-26", "a": 1500.0, "d": "10-Jul-26", "c": "Bipul"}, {"m": "Aug-26", "a": 1500.0, "d": "10-Aug-26", "c": "Bipul"}, {"m": "Sep-26", "a": 1500.0, "d": "10-Sep-26", "c": "Bipul"}, {"m": "Oct-26", "a": 1500.0, "d": "15-Oct-26", "c": "Bipul"}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 10, "id": "8412/1", "code": "Chanchal Kumar-8412/1", "name": "Chanchal Kumar", "share": 1, "village": "Tangbari", "contact": "01798-223814", "nid": "5102438412", "y25": 12000.0, "y26": 6000.0, "paid": 18000.0, "due": 9000.0, "dueTxt": "9000", "act": "ভোট/লাভ বঞ্চিত", "months": [{"m": "Jan-26", "a": 1500.0, "d": "06-Jan-26", "c": "Chanchal"}, {"m": "Feb-26", "a": 1500.0, "d": "04-Feb-26", "c": "Chanchal"}, {"m": "Mar-26", "a": 1500.0, "d": "15-Mar-26", "c": "Chanchal"}, {"m": "Apr-26", "a": 1500.0, "d": "06-Apr-26", "c": "Chanchal"}, {"m": "May-26", "a": 0, "d": "", "c": ""}, {"m": "Jun-26", "a": 0, "d": "", "c": ""}, {"m": "Jul-26", "a": 0, "d": "", "c": ""}, {"m": "Aug-26", "a": 0, "d": "", "c": ""}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 11, "id": "7133/1", "code": "Eman Ali-7133/1", "name": "Eman Ali", "share": 1, "village": "Noyabari", "contact": "01795-865176", "nid": "5563867133", "y25": 12000.0, "y26": 15000.0, "paid": 27000.0, "due": 0, "dueTxt": "All Paid", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "03-Jan-26", "c": "Eman"}, {"m": "Feb-26", "a": 1500.0, "d": "02-Feb-26", "c": "Eman"}, {"m": "Mar-26", "a": 1500.0, "d": "04-Mar-26", "c": "Eman"}, {"m": "Apr-26", "a": 1500.0, "d": "12-Apr-26", "c": "Eman"}, {"m": "May-26", "a": 1500.0, "d": "12-May-26", "c": "Eman"}, {"m": "Jun-26", "a": 1500.0, "d": "02-Jun-26", "c": "Eman"}, {"m": "Jul-26", "a": 1500.0, "d": "02-Jul-26", "c": "Eman"}, {"m": "Aug-26", "a": 1500.0, "d": "02-Aug-26", "c": "Eman"}, {"m": "Sep-26", "a": 1500.0, "d": "02-Sep-26", "c": "Eman"}, {"m": "Oct-26", "a": 1500.0, "d": "02-Oct-26", "c": "Eman"}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 12, "id": "8985/1", "code": "Faruk Ahmed-8985/1", "name": "Faruk Ahmed", "share": 1, "village": "Korial", "contact": "01734-969356", "nid": "1021218985", "y25": 12000.0, "y26": 18000.0, "paid": 30000.0, "due": 0, "dueTxt": "All Paid", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "10-Jan-26", "c": "Faruk"}, {"m": "Feb-26", "a": 1500.0, "d": "11-Feb-26", "c": "Faruk"}, {"m": "Mar-26", "a": 1500.0, "d": "12-Mar-26", "c": "Faruk"}, {"m": "Apr-26", "a": 1500.0, "d": "13-Apr-26", "c": "Faruk"}, {"m": "May-26", "a": 1500.0, "d": "13-May-26", "c": "Faruk"}, {"m": "Jun-26", "a": 1500.0, "d": "13-Jun-26", "c": "Faruk"}, {"m": "Jul-26", "a": 1500.0, "d": "13-Jul-26", "c": "Faruk"}, {"m": "Aug-26", "a": 1500.0, "d": "13-Aug-26", "c": "Faruk"}, {"m": "Sep-26", "a": 1500.0, "d": "13-Sep-26", "c": "Faruk"}, {"m": "Oct-26", "a": 1500.0, "d": "13-Oct-26", "c": "Faruk"}, {"m": "Nov-26", "a": 1500.0, "d": "13-Nov-26", "c": "Faruk"}, {"m": "Dec-26", "a": 1500.0, "d": "13-Dec-26", "c": "Faruk"}]}, {"sl": 13, "id": "1805/1", "code": "Mahidul Islam-1805/1", "name": "Mahidul Islam", "share": 1, "village": "Morichpuran", "contact": "01760-895354", "nid": "8652741805", "y25": 12000.0, "y26": 8500.0, "paid": 20500.0, "due": 6500.0, "dueTxt": "6500", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "12-Jan-26", "c": "Mahidul"}, {"m": "Feb-26", "a": 1500.0, "d": "08-Feb-26", "c": "Mahidul"}, {"m": "Mar-26", "a": 1500.0, "d": "10-Mar-26", "c": "Mahidul"}, {"m": "Apr-26", "a": 1500.0, "d": "15-Apr-26", "c": "Mahidul"}, {"m": "May-26", "a": 1000.0, "d": "15-May-26", "c": "Mahidul"}, {"m": "Jun-26", "a": 1500.0, "d": "15-Jun-26", "c": "Mahidul"}, {"m": "Jul-26", "a": 0, "d": "", "c": ""}, {"m": "Aug-26", "a": 0, "d": "", "c": ""}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 14, "id": "8424/2", "code": "Masud Rana-8424/2", "name": "Masud Rana", "share": 2, "village": "Tangbari", "contact": "01737-629952", "nid": "3262248424", "y25": 24000.0, "y26": 22000.0, "paid": 46000.0, "due": 8000.0, "dueTxt": "8000", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 3000.0, "d": "15-Jan-26", "c": "Masud"}, {"m": "Feb-26", "a": 3000.0, "d": "09-Feb-26", "c": "Masud"}, {"m": "Mar-26", "a": 3000.0, "d": "16-Mar-26", "c": "Masud"}, {"m": "Apr-26", "a": 3000.0, "d": "17-Apr-26", "c": "Masud"}, {"m": "May-26", "a": 1000.0, "d": "18-May-26", "c": "Masud"}, {"m": "Jun-26", "a": 3000.0, "d": "15-Jun-26", "c": "Masud"}, {"m": "Jul-26", "a": 3000.0, "d": "15-Jul-26", "c": "Masud"}, {"m": "Aug-26", "a": 3000.0, "d": "15-Aug-26", "c": "Masud"}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 15, "id": "1992/1", "code": "Mehedi Hasan-1992/1", "name": "Mehedi Hasan", "share": 1, "village": "Paikorhati", "contact": "01725-918541", "nid": "8254531992", "y25": 12000.0, "y26": 14500.0, "paid": 26500.0, "due": 500.0, "dueTxt": "500", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "15-Jan-26", "c": "Mehedi"}, {"m": "Feb-26", "a": 1500.0, "d": "13-Feb-26", "c": "Mehedi"}, {"m": "Mar-26", "a": 1500.0, "d": "08-Mar-26", "c": "Mehedi"}, {"m": "Apr-26", "a": 1500.0, "d": "11-Apr-26", "c": "Mehedi"}, {"m": "May-26", "a": 1500.0, "d": "11-May-26", "c": "Mehedi"}, {"m": "Jun-26", "a": 1000.0, "d": "09-Jun-26", "c": "Mehedi"}, {"m": "Jul-26", "a": 1500.0, "d": "09-Jul-26", "c": "Mehedi"}, {"m": "Aug-26", "a": 1500.0, "d": "09-Aug-26", "c": "Mehedi"}, {"m": "Sep-26", "a": 1500.0, "d": "09-Sep-26", "c": "Mehedi"}, {"m": "Oct-26", "a": 1500.0, "d": "15-Oct-26", "c": "Mehedi"}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 16, "id": "6742/1", "code": "Monirul Islam-6742/1", "name": "Monirul Islam", "share": 1, "village": "Kashinathpur", "contact": "01733-415132", "nid": "2404576742", "y25": 12000.0, "y26": 14500.0, "paid": 26500.0, "due": 500.0, "dueTxt": "500", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "04-Jan-26", "c": "Monirul"}, {"m": "Feb-26", "a": 1500.0, "d": "03-Feb-26", "c": "Monirul"}, {"m": "Mar-26", "a": 1500.0, "d": "13-Mar-26", "c": "Monirul"}, {"m": "Apr-26", "a": 1500.0, "d": "13-Apr-26", "c": "Monirul"}, {"m": "May-26", "a": 1500.0, "d": "11-May-26", "c": "Monirul"}, {"m": "Jun-26", "a": 2500.0, "d": "11-Jun-26, 10-Jun-26", "c": "Monirul"}, {"m": "Jul-26", "a": 1500.0, "d": "11-Jul-26", "c": "Monirul"}, {"m": "Aug-26", "a": 1500.0, "d": "11-Aug-26", "c": "Monirul"}, {"m": "Sep-26", "a": 1500.0, "d": "11-Sep-26", "c": "Monirul"}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 17, "id": "7302/1", "code": "Nahid Hasan Chanchol-7302/1", "name": "Nahid Hasan Chanchol", "share": 1, "village": "Morichpuran", "contact": "01997-388639", "nid": "8262897302", "y25": 12000.0, "y26": 12000.0, "paid": 24000.0, "due": 3000.0, "dueTxt": "3000", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "11-Jan-26", "c": "Nahid"}, {"m": "Feb-26", "a": 1500.0, "d": "12-Feb-26", "c": "Nahid"}, {"m": "Mar-26", "a": 1500.0, "d": "12-Mar-26", "c": "Nahid"}, {"m": "Apr-26", "a": 1500.0, "d": "06-Apr-26", "c": "Nahid"}, {"m": "May-26", "a": 1500.0, "d": "06-May-26", "c": "Nahid"}, {"m": "Jun-26", "a": 1500.0, "d": "06-Jun-26", "c": "Nahid"}, {"m": "Jul-26", "a": 1500.0, "d": "06-Jul-26", "c": "Nahid"}, {"m": "Aug-26", "a": 1500.0, "d": "06-Aug-26", "c": "Nahid"}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 18, "id": "9067/1", "code": "Nazmul Hosen-9067/1", "name": "Nazmul Hosen", "share": 1, "village": "Kashinathpur", "contact": "01317-960099", "nid": "5533229067", "y25": 12000.0, "y26": 12000.0, "paid": 24000.0, "due": 3000.0, "dueTxt": "3000", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "15-Jan-26", "c": "Nazmul"}, {"m": "Feb-26", "a": 1500.0, "d": "02-Feb-26", "c": "Nazmul"}, {"m": "Mar-26", "a": 1500.0, "d": "01-Mar-26", "c": "Nazmul"}, {"m": "Apr-26", "a": 1500.0, "d": "04-Apr-26", "c": "Nazmul"}, {"m": "May-26", "a": 1500.0, "d": "04-May-26", "c": "Nazmul"}, {"m": "Jun-26", "a": 1500.0, "d": "02-Jun-26", "c": "Nazmul"}, {"m": "Jul-26", "a": 1500.0, "d": "08-Jul-26", "c": "Nazmul"}, {"m": "Aug-26", "a": 1500.0, "d": "03-Aug-26", "c": "Nazmul"}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 19, "id": "3635/1", "code": "Nazmul Hossin Dubai-3635/1", "name": "Nazmul Hossin Dubai", "share": 1, "village": "Kashinathpur", "contact": "971569867496", "nid": "4651683635", "y25": 12000.0, "y26": 14180.0, "paid": 26180.0, "due": 820.0, "dueTxt": "820", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "03-Jan-26", "c": "Nazmul"}, {"m": "Feb-26", "a": 1500.0, "d": "09-Feb-26", "c": "Nazmul"}, {"m": "Mar-26", "a": 1500.0, "d": "02-Mar-26", "c": "Nazmul"}, {"m": "Apr-26", "a": 1500.0, "d": "13-Apr-26", "c": "Nazmul"}, {"m": "May-26", "a": 1500.0, "d": "11-May-26", "c": "Nazmul"}, {"m": "Jun-26", "a": 1500.0, "d": "02-Jun-26", "c": "Nazmul"}, {"m": "Jul-26", "a": 1500.0, "d": "06-Jul-26", "c": "Nazmul"}, {"m": "Aug-26", "a": 1500.0, "d": "03-Aug-26", "c": "Nazmul"}, {"m": "Sep-26", "a": 1500.0, "d": "07-Sep-26", "c": "Nazmul"}, {"m": "Oct-26", "a": 680.0, "d": "05-Oct-26", "c": "Nazmul"}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 20, "id": "5906/1", "code": "Nurul Alom-5906/1", "name": "Nurul Alom", "share": 1, "village": "Ahammadpur", "contact": "01718-789377", "nid": "7618317275906", "y25": 12000.0, "y26": 7500.0, "paid": 19500.0, "due": 7500.0, "dueTxt": "7500", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "05-Jan-26", "c": "Nurul"}, {"m": "Feb-26", "a": 1500.0, "d": "03-Feb-26", "c": "Nurul"}, {"m": "Mar-26", "a": 1500.0, "d": "10-Mar-26", "c": "Nurul"}, {"m": "Apr-26", "a": 1500.0, "d": "06-Apr-26", "c": "Nurul"}, {"m": "May-26", "a": 1500.0, "d": "06-May-26", "c": "Nurul"}, {"m": "Jun-26", "a": 0, "d": "", "c": ""}, {"m": "Jul-26", "a": 0, "d": "", "c": ""}, {"m": "Aug-26", "a": 0, "d": "", "c": ""}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 21, "id": "7042/1", "code": "Omor Faruk-7042/1", "name": "Omor Faruk", "share": 1, "village": "Charkolagchi", "contact": "01795-443747", "nid": "3306757042", "y25": 12000.0, "y26": 10500.0, "paid": 22500.0, "due": 4500.0, "dueTxt": "4500", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "11-Jan-26", "c": "Omor"}, {"m": "Feb-26", "a": 1500.0, "d": "02-Feb-26", "c": "Omor"}, {"m": "Mar-26", "a": 1500.0, "d": "15-Mar-26", "c": "Omor"}, {"m": "Apr-26", "a": 1500.0, "d": "15-Apr-26", "c": "Omor"}, {"m": "May-26", "a": 1500.0, "d": "05-May-26", "c": "Omor"}, {"m": "Jun-26", "a": 1500.0, "d": "05-Jun-26", "c": "Omor"}, {"m": "Jul-26", "a": 1500.0, "d": "15-Jul-26", "c": "Omor"}, {"m": "Aug-26", "a": 0, "d": "", "c": ""}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 22, "id": "1472/1", "code": "Ontor Kumar Sotrodhor-1472/1", "name": "Ontor Kumar Sotrodhor", "share": 1, "village": "Horidebpur", "contact": "01792-929286", "nid": "8713811472", "y25": 12000.0, "y26": 13500.0, "paid": 25500.0, "due": 1500.0, "dueTxt": "1500", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "10-Jan-26", "c": "Ontor"}, {"m": "Feb-26", "a": 1500.0, "d": "14-Feb-26", "c": "Ontor"}, {"m": "Mar-26", "a": 1500.0, "d": "15-Mar-26", "c": "Ontor"}, {"m": "Apr-26", "a": 1500.0, "d": "13-Apr-26", "c": "Ontor"}, {"m": "May-26", "a": 1500.0, "d": "05-May-26", "c": "Ontor"}, {"m": "Jun-26", "a": 1500.0, "d": "08-Jun-26", "c": "Ontor"}, {"m": "Jul-26", "a": 1500.0, "d": "08-Jul-26", "c": "Ontor"}, {"m": "Aug-26", "a": 1500.0, "d": "08-Aug-26", "c": "Ontor"}, {"m": "Sep-26", "a": 1500.0, "d": "15-Sep-26", "c": "Ontor"}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 23, "id": "1070/1", "code": "Peare Hossain-1070/1", "name": "Peare Hossain", "share": 1, "village": "Morichpuran", "contact": "01751-486237", "nid": "6420511070", "y25": 12000.0, "y26": 9000.0, "paid": 21000.0, "due": 6000.0, "dueTxt": "6000", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "10-Jan-26", "c": "Peare"}, {"m": "Feb-26", "a": 1500.0, "d": "03-Feb-26", "c": "Peare"}, {"m": "Mar-26", "a": 1500.0, "d": "15-Mar-26", "c": "Peare"}, {"m": "Apr-26", "a": 1500.0, "d": "15-Apr-26", "c": "Peare"}, {"m": "May-26", "a": 1500.0, "d": "05-May-26", "c": "Peare"}, {"m": "Jun-26", "a": 1500.0, "d": "05-Jun-26", "c": "Peare"}, {"m": "Jul-26", "a": 0, "d": "", "c": ""}, {"m": "Aug-26", "a": 0, "d": "", "c": ""}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 24, "id": "3599/1", "code": "Rafiqul Islam Tutul-3599/1", "name": "Rafiqul Islam Tutul", "share": 1, "village": "Morichpuran", "contact": "01625-833995", "nid": "6011473599", "y25": 12000.0, "y26": 15000.0, "paid": 27000.0, "due": 0, "dueTxt": "All Paid", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "08-Jan-26", "c": "Rafiqul"}, {"m": "Feb-26", "a": 1500.0, "d": "15-Feb-26", "c": "Rafiqul"}, {"m": "Mar-26", "a": 1500.0, "d": "25-Mar-26", "c": "Rafiqul"}, {"m": "Apr-26", "a": 1500.0, "d": "01-Apr-26", "c": "Rafiqul"}, {"m": "May-26", "a": 1500.0, "d": "11-May-26", "c": "Rafiqul"}, {"m": "Jun-26", "a": 1500.0, "d": "06-Jun-26", "c": "Rafiqul"}, {"m": "Jul-26", "a": 1500.0, "d": "06-Jul-26", "c": "Rafiqul"}, {"m": "Aug-26", "a": 1500.0, "d": "06-Aug-26", "c": "Rafiqul"}, {"m": "Sep-26", "a": 1500.0, "d": "06-Sep-26", "c": "Rafiqul"}, {"m": "Oct-26", "a": 1500.0, "d": "08-Oct-26", "c": "Rafiqul"}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 25, "id": "8832/1", "code": "Raj Raihan-8832/1", "name": "Raj Raihan", "share": 1, "village": "Tangbari", "contact": "01958-692787", "nid": "7611642088832", "y25": 12000.0, "y26": 15000.0, "paid": 27000.0, "due": 0, "dueTxt": "All Paid", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "13-Jan-26", "c": "Raj"}, {"m": "Feb-26", "a": 1500.0, "d": "04-Feb-26", "c": "Raj"}, {"m": "Mar-26", "a": 1500.0, "d": "10-Mar-26", "c": "Raj"}, {"m": "Apr-26", "a": 1500.0, "d": "10-Apr-26", "c": "Raj"}, {"m": "May-26", "a": 1000.0, "d": "13-May-26", "c": "Raj"}, {"m": "Jun-26", "a": 2000.0, "d": "15-Jun-26", "c": "Raj"}, {"m": "Jul-26", "a": 1500.0, "d": "15-Jul-26", "c": "Raj"}, {"m": "Aug-26", "a": 1500.0, "d": "15-Aug-26", "c": "Raj"}, {"m": "Sep-26", "a": 1500.0, "d": "15-Sep-26", "c": "Raj"}, {"m": "Oct-26", "a": 1500.0, "d": "15-Oct-26", "c": "Raj"}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 26, "id": "1175/1", "code": "Rakib Hasan Siddiqi-1175/1", "name": "Rakib Hasan Siddiqi", "share": 1, "village": "Morichpuran", "contact": "01755-805786", "nid": "5554551175", "y25": 12000.0, "y26": 5500.0, "paid": 17500.0, "due": 9500.0, "dueTxt": "9500", "act": "ভোট/লাভ বঞ্চিত", "months": [{"m": "Jan-26", "a": 1500.0, "d": "15-Jan-26", "c": "Rakib"}, {"m": "Feb-26", "a": 1500.0, "d": "15-Feb-26", "c": "Rakib"}, {"m": "Mar-26", "a": 1500.0, "d": "15-Mar-26", "c": "Rakib"}, {"m": "Apr-26", "a": 1000.0, "d": "15-Apr-26", "c": "Rakib"}, {"m": "May-26", "a": 0, "d": "", "c": ""}, {"m": "Jun-26", "a": 0, "d": "", "c": ""}, {"m": "Jul-26", "a": 0, "d": "", "c": ""}, {"m": "Aug-26", "a": 0, "d": "", "c": ""}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 27, "id": "5133/1", "code": "Rasel Khan-5133/1", "name": "Rasel Khan", "share": 1, "village": "Tangbari", "contact": "01758-512615", "nid": "7331955133", "y25": 12000.0, "y26": 10500.0, "paid": 22500.0, "due": 4500.0, "dueTxt": "4500", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "13-Jan-26", "c": "Rasel"}, {"m": "Feb-26", "a": 1500.0, "d": "07-Feb-26", "c": "Rasel"}, {"m": "Mar-26", "a": 1500.0, "d": "11-Mar-26", "c": "Rasel"}, {"m": "Apr-26", "a": 1500.0, "d": "04-Apr-26", "c": "Rasel"}, {"m": "May-26", "a": 1500.0, "d": "11-May-26", "c": "Rasel"}, {"m": "Jun-26", "a": 1500.0, "d": "11-Jun-26", "c": "Rasel"}, {"m": "Jul-26", "a": 1500.0, "d": "11-Jul-26", "c": "Rasel"}, {"m": "Aug-26", "a": 0, "d": "", "c": ""}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 28, "id": "4791/1", "code": "Rayhan Tanmoy-4791/1", "name": "Rayhan Tanmoy", "share": 1, "village": "Kashinathpur", "contact": "01783-476254", "nid": "1504534791", "y25": 12000.0, "y26": 15000.0, "paid": 27000.0, "due": 0, "dueTxt": "All Paid", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "13-Jan-26", "c": "Rayhan"}, {"m": "Feb-26", "a": 1500.0, "d": "04-Feb-26", "c": "Rayhan"}, {"m": "Mar-26", "a": 1500.0, "d": "11-Mar-26", "c": "Rayhan"}, {"m": "Apr-26", "a": 1500.0, "d": "15-Apr-26", "c": "Rayhan"}, {"m": "May-26", "a": 1500.0, "d": "12-May-26", "c": "Rayhan"}, {"m": "Jun-26", "a": 1500.0, "d": "12-Jun-26", "c": "Rayhan"}, {"m": "Jul-26", "a": 1500.0, "d": "12-Jul-26", "c": "Rayhan"}, {"m": "Aug-26", "a": 1500.0, "d": "12-Aug-26", "c": "Rayhan"}, {"m": "Sep-26", "a": 1500.0, "d": "12-Sep-26", "c": "Rayhan"}, {"m": "Oct-26", "a": 1500.0, "d": "15-Oct-26", "c": "Rayhan"}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 29, "id": "6253/1", "code": "Rezaul Karim-6253/1", "name": "Rezaul Karim", "share": 1, "village": "Kashinathpur", "contact": "01779-290830", "nid": "6456076253", "y25": 12000.0, "y26": 13500.0, "paid": 25500.0, "due": 1500.0, "dueTxt": "1500", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "09-Jan-26", "c": "Rezaul"}, {"m": "Feb-26", "a": 1500.0, "d": "10-Feb-26", "c": "Rezaul"}, {"m": "Mar-26", "a": 1500.0, "d": "13-Mar-26", "c": "Rezaul"}, {"m": "Apr-26", "a": 1500.0, "d": "13-Apr-26", "c": "Rezaul"}, {"m": "May-26", "a": 1500.0, "d": "11-May-26", "c": "Rezaul"}, {"m": "Jun-26", "a": 1500.0, "d": "08-Jun-26", "c": "Rezaul"}, {"m": "Jul-26", "a": 1500.0, "d": "08-Jul-26", "c": "Rezaul"}, {"m": "Aug-26", "a": 1500.0, "d": "08-Aug-26", "c": "Rezaul"}, {"m": "Sep-26", "a": 1500.0, "d": "08-Sep-26", "c": "Rezaul"}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 30, "id": "2701/1", "code": "Robiul Islam-2701/1", "name": "Robiul Islam", "share": 1, "village": "Kashinathpur", "contact": "01793-366555", "nid": "1016322701", "y25": 12000.0, "y26": 15000.0, "paid": 27000.0, "due": 0, "dueTxt": "All Paid", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "09-Jan-26", "c": "Robiul"}, {"m": "Feb-26", "a": 1500.0, "d": "08-Feb-26", "c": "Robiul"}, {"m": "Mar-26", "a": 1500.0, "d": "13-Mar-26", "c": "Robiul"}, {"m": "Apr-26", "a": 1500.0, "d": "13-Apr-26", "c": "Robiul"}, {"m": "May-26", "a": 1500.0, "d": "15-May-26", "c": "Robiul"}, {"m": "Jun-26", "a": 1500.0, "d": "02-Jun-26", "c": "Robiul"}, {"m": "Jul-26", "a": 1500.0, "d": "02-Jul-26", "c": "Robiul"}, {"m": "Aug-26", "a": 1500.0, "d": "02-Aug-26", "c": "Robiul"}, {"m": "Sep-26", "a": 1500.0, "d": "02-Sep-26", "c": "Robiul"}, {"m": "Oct-26", "a": 1500.0, "d": "15-Oct-26", "c": "Robiul"}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 31, "id": "7507/1", "code": "Sajib Sutradhar-7507/1", "name": "Sajib Sutradhar", "share": 1, "village": "Horidebpur", "contact": "01742-657473", "nid": "7804557507", "y25": 12000.0, "y26": 10500.0, "paid": 22500.0, "due": 4500.0, "dueTxt": "4500", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "05-Jan-26", "c": "Sajib"}, {"m": "Feb-26", "a": 1500.0, "d": "13-Feb-26", "c": "Sajib"}, {"m": "Mar-26", "a": 1500.0, "d": "15-Mar-26", "c": "Sajib"}, {"m": "Apr-26", "a": 1500.0, "d": "07-Apr-26", "c": "Sajib"}, {"m": "May-26", "a": 1500.0, "d": "07-May-26", "c": "Sajib"}, {"m": "Jun-26", "a": 1500.0, "d": "07-Jun-26", "c": "Sajib"}, {"m": "Jul-26", "a": 1500.0, "d": "07-Jul-26", "c": "Sajib"}, {"m": "Aug-26", "a": 0, "d": "", "c": ""}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 32, "id": "0668/1", "code": "Sakhawat Hossain-0668/1", "name": "Sakhawat Hossain", "share": 1, "village": "Kashinathpur", "contact": "01990-857546", "nid": "3716770668", "y25": 12000.0, "y26": 15000.0, "paid": 27000.0, "due": 0, "dueTxt": "All Paid", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "14-Jan-26", "c": "Sakhawat"}, {"m": "Feb-26", "a": 1500.0, "d": "15-Feb-26", "c": "Sakhawat"}, {"m": "Mar-26", "a": 1500.0, "d": "10-Mar-26", "c": "Sakhawat"}, {"m": "Apr-26", "a": 1500.0, "d": "10-Apr-26", "c": "Sakhawat"}, {"m": "May-26", "a": 1500.0, "d": "13-May-26", "c": "Sakhawat"}, {"m": "Jun-26", "a": 1500.0, "d": "16-Jun-26", "c": "Sakhawat"}, {"m": "Jul-26", "a": 1500.0, "d": "16-Jul-26", "c": "Sakhawat"}, {"m": "Aug-26", "a": 1500.0, "d": "16-Aug-26", "c": "Sakhawat"}, {"m": "Sep-26", "a": 1500.0, "d": "16-Sep-26", "c": "Sakhawat"}, {"m": "Oct-26", "a": 1500.0, "d": "09-Oct-26", "c": "Sakhawat"}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 33, "id": "7928/1", "code": "Shakib Hasan Siddique-7928/1", "name": "Shakib Hasan Siddique", "share": 1, "village": "Kashinathpur", "contact": "01681-463464", "nid": "8241977928", "y25": 12000.0, "y26": 12000.0, "paid": 24000.0, "due": 3000.0, "dueTxt": "3000", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "15-Jan-26", "c": "Shakib"}, {"m": "Feb-26", "a": 1500.0, "d": "10-Feb-26", "c": "Shakib"}, {"m": "Mar-26", "a": 1500.0, "d": "20-Mar-26", "c": "Shakib"}, {"m": "Apr-26", "a": 1500.0, "d": "19-Apr-26", "c": "Shakib"}, {"m": "May-26", "a": 1500.0, "d": "15-May-26", "c": "Shakib"}, {"m": "Jun-26", "a": 1500.0, "d": "15-Jun-26", "c": "Shakib"}, {"m": "Jul-26", "a": 1500.0, "d": "15-Jul-26", "c": "Shakib"}, {"m": "Aug-26", "a": 1500.0, "d": "15-Aug-26", "c": "Shakib"}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 34, "id": "5498/1", "code": "Shakil Ahmed-5498/1", "name": "Shakil Ahmed", "share": 1, "village": "Morichpuran", "contact": "01776-925586", "nid": "8251645498", "y25": 12000.0, "y26": 0.0, "paid": 12000.0, "due": 15000.0, "dueTxt": "15000", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 0, "d": "", "c": ""}, {"m": "Feb-26", "a": 0, "d": "", "c": ""}, {"m": "Mar-26", "a": 0, "d": "", "c": ""}, {"m": "Apr-26", "a": 0, "d": "", "c": ""}, {"m": "May-26", "a": 0, "d": "", "c": ""}, {"m": "Jun-26", "a": 0, "d": "", "c": ""}, {"m": "Jul-26", "a": 0, "d": "", "c": ""}, {"m": "Aug-26", "a": 0, "d": "", "c": ""}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 35, "id": "0386/1", "code": "Shoriful Islam-0386/1", "name": "Shoriful Islam", "share": 1, "village": "Morichpuran", "contact": "01764-568400", "nid": "6004560386", "y25": 12000.0, "y26": 7500.0, "paid": 19500.0, "due": 7500.0, "dueTxt": "7500", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "15-Jan-26", "c": "Shoriful"}, {"m": "Feb-26", "a": 1500.0, "d": "05-Feb-26", "c": "Shoriful"}, {"m": "Mar-26", "a": 1500.0, "d": "14-Mar-26", "c": "Shoriful"}, {"m": "Apr-26", "a": 1500.0, "d": "15-Apr-26", "c": "Shoriful"}, {"m": "May-26", "a": 1500.0, "d": "15-May-26", "c": "Shoriful"}, {"m": "Jun-26", "a": 0, "d": "", "c": ""}, {"m": "Jul-26", "a": 0, "d": "", "c": ""}, {"m": "Aug-26", "a": 0, "d": "", "c": ""}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}, {"sl": 36, "id": "9825/1", "code": "Tushar Munsi-9825/1", "name": "Tushar Munsi", "share": 1, "village": "Paikorhati", "contact": "01763-121179", "nid": "6454519825", "y25": 12000.0, "y26": 12000.0, "paid": 24000.0, "due": 3000.0, "dueTxt": "3000", "act": "সক্রিয় সদস্য", "months": [{"m": "Jan-26", "a": 1500.0, "d": "15-Jan-26", "c": "Tushar"}, {"m": "Feb-26", "a": 1500.0, "d": "11-Feb-26", "c": "Tushar"}, {"m": "Mar-26", "a": 1500.0, "d": "13-Mar-26", "c": "Tushar"}, {"m": "Apr-26", "a": 1500.0, "d": "15-Apr-26", "c": "Tushar"}, {"m": "May-26", "a": 1500.0, "d": "05-May-26", "c": "Tushar"}, {"m": "Jun-26", "a": 1500.0, "d": "05-Jun-26", "c": "Tushar"}, {"m": "Jul-26", "a": 1500.0, "d": "05-Jul-26", "c": "Tushar"}, {"m": "Aug-26", "a": 1500.0, "d": "05-Aug-26", "c": "Tushar"}, {"m": "Sep-26", "a": 0, "d": "", "c": ""}, {"m": "Oct-26", "a": 0, "d": "", "c": ""}, {"m": "Nov-26", "a": 0, "d": "", "c": ""}, {"m": "Dec-26", "a": 0, "d": "", "c": ""}]}], "receipts": [{"sl": 1, "day": "Sun", "date": "13-Dec-26", "part": "Installment", "meth": "Bank", "amt": 1500.0, "member": "Faruk Ahmed-8985/1", "month": "Dec-26"}, {"sl": 2, "day": "Fri", "date": "13-Nov-26", "part": "Installment", "meth": "Bank", "amt": 1500.0, "member": "Faruk Ahmed-8985/1", "month": "Nov-26"}, {"sl": 3, "day": "Thu", "date": "15-Oct-26", "part": "Installment", "meth": "Pear Vai", "amt": 1500.0, "member": "Raj Raihan-8832/1", "month": "Oct-26"}, {"sl": 4, "day": "Thu", "date": "15-Oct-26", "part": "Installment", "meth": "Pear Vai", "amt": 1500.0, "member": "Bipul Raihan-9663/1", "month": "Oct-26"}, {"sl": 5, "day": "Thu", "date": "15-Oct-26", "part": "Installment", "meth": "Tanmoy", "amt": 1500.0, "member": "Rayhan Tanmoy-4791/1", "month": "Oct-26"}, {"sl": 6, "day": "Thu", "date": "15-Oct-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Ashiquzzaman Udoy-5216/1", "month": "Oct-26"}, {"sl": 7, "day": "Thu", "date": "15-Oct-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Robiul Islam-2701/1", "month": "Oct-26"}, {"sl": 8, "day": "Thu", "date": "15-Oct-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Mehedi Hasan-1992/1", "month": "Oct-26"}, {"sl": 9, "day": "Tue", "date": "13-Oct-26", "part": "Installment", "meth": "Bank", "amt": 1500.0, "member": "Faruk Ahmed-8985/1", "month": "Oct-26"}, {"sl": 10, "day": "Fri", "date": "09-Oct-26", "part": "Installment", "meth": "Bank", "amt": 1500.0, "member": "Sakhawat Hossain-0668/1", "month": "Oct-26"}, {"sl": 11, "day": "Thu", "date": "08-Oct-26", "part": "Installment", "meth": "Bank", "amt": 1500.0, "member": "Rafiqul Islam Tutul-3599/1", "month": "Oct-26"}, {"sl": 12, "day": "Mon", "date": "05-Oct-26", "part": "Installment", "meth": "Rubel Vai", "amt": 680.0, "member": "Nazmul Hossin Dubai-3635/1", "month": "Oct-26"}, {"sl": 13, "day": "Fri", "date": "02-Oct-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Eman Ali-7133/1", "month": "Oct-26"}, {"sl": 14, "day": "Wed", "date": "16-Sep-26", "part": "Installment", "meth": "Bank", "amt": 1500.0, "member": "Sakhawat Hossain-0668/1", "month": "Sep-26"}, {"sl": 15, "day": "Tue", "date": "15-Sep-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Ontor Kumar Sotrodhor-1472/1", "month": "Sep-26"}, {"sl": 16, "day": "Tue", "date": "15-Sep-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Ashiquzzaman Udoy-5216/1", "month": "Sep-26"}, {"sl": 17, "day": "Tue", "date": "15-Sep-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Alomgir Hossain-1237/1", "month": "Sep-26"}, {"sl": 18, "day": "Tue", "date": "15-Sep-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Raj Raihan-8832/1", "month": "Sep-26"}, {"sl": 19, "day": "Sun", "date": "13-Sep-26", "part": "Installment", "meth": "Bank", "amt": 1500.0, "member": "Faruk Ahmed-8985/1", "month": "Sep-26"}, {"sl": 20, "day": "Sat", "date": "12-Sep-26", "part": "Installment", "meth": "Tanmoy", "amt": 1500.0, "member": "Rayhan Tanmoy-4791/1", "month": "Sep-26"}, {"sl": 21, "day": "Fri", "date": "11-Sep-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Monirul Islam-6742/1", "month": "Sep-26"}, {"sl": 22, "day": "Thu", "date": "10-Sep-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Bipul Raihan-9663/1", "month": "Sep-26"}, {"sl": 23, "day": "Wed", "date": "09-Sep-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Mehedi Hasan-1992/1", "month": "Sep-26"}, {"sl": 24, "day": "Tue", "date": "08-Sep-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Rezaul Karim-6253/1", "month": "Sep-26"}, {"sl": 25, "day": "Mon", "date": "07-Sep-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Nazmul Hossin Dubai-3635/1", "month": "Sep-26"}, {"sl": 26, "day": "Sun", "date": "06-Sep-26", "part": "Installment", "meth": "Bank", "amt": 1500.0, "member": "Rafiqul Islam Tutul-3599/1", "month": "Sep-26"}, {"sl": 27, "day": "Wed", "date": "02-Sep-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Robiul Islam-2701/1", "month": "Sep-26"}, {"sl": 28, "day": "Wed", "date": "02-Sep-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Eman Ali-7133/1", "month": "Sep-26"}, {"sl": 29, "day": "Sun", "date": "16-Aug-26", "part": "Installment", "meth": "Bank", "amt": 1500.0, "member": "Sakhawat Hossain-0668/1", "month": "Aug-26"}, {"sl": 30, "day": "Sat", "date": "15-Aug-26", "part": "Installment", "meth": "Pear Vai", "amt": 1500.0, "member": "Shakib Hasan Siddique-7928/1", "month": "Aug-26"}, {"sl": 31, "day": "Sat", "date": "15-Aug-26", "part": "Installment", "meth": "Pear Vai", "amt": 3000.0, "member": "Masud Rana-8424/2", "month": "Aug-26"}, {"sl": 32, "day": "Sat", "date": "15-Aug-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Ashiquzzaman Udoy-5216/1", "month": "Aug-26"}, {"sl": 33, "day": "Sat", "date": "15-Aug-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Raj Raihan-8832/1", "month": "Aug-26"}, {"sl": 34, "day": "Sat", "date": "15-Aug-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Alomgir Hossain-1237/1", "month": "Aug-26"}, {"sl": 35, "day": "Fri", "date": "14-Aug-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Alamin Hossain-7896/1", "month": "Aug-26"}, {"sl": 36, "day": "Thu", "date": "13-Aug-26", "part": "Installment", "meth": "Bank", "amt": 1500.0, "member": "Faruk Ahmed-8985/1", "month": "Aug-26"}, {"sl": 37, "day": "Thu", "date": "13-Aug-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Ariful Islam-3417/1", "month": "Aug-26"}, {"sl": 38, "day": "Wed", "date": "12-Aug-26", "part": "Installment", "meth": "Tanmoy", "amt": 1500.0, "member": "Rayhan Tanmoy-4791/1", "month": "Aug-26"}, {"sl": 39, "day": "Tue", "date": "11-Aug-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Monirul Islam-6742/1", "month": "Aug-26"}, {"sl": 40, "day": "Mon", "date": "10-Aug-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Bipul Raihan-9663/1", "month": "Aug-26"}, {"sl": 41, "day": "Sun", "date": "09-Aug-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Mehedi Hasan-1992/1", "month": "Aug-26"}, {"sl": 42, "day": "Sat", "date": "08-Aug-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Ontor Kumar Sotrodhor-1472/1", "month": "Aug-26"}, {"sl": 43, "day": "Sat", "date": "08-Aug-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Rezaul Karim-6253/1", "month": "Aug-26"}, {"sl": 44, "day": "Thu", "date": "06-Aug-26", "part": "Installment", "meth": "Bank", "amt": 1500.0, "member": "Nahid Hasan Chanchol-7302/1", "month": "Aug-26"}, {"sl": 45, "day": "Thu", "date": "06-Aug-26", "part": "Installment", "meth": "Bank", "amt": 1500.0, "member": "Rafiqul Islam Tutul-3599/1", "month": "Aug-26"}, {"sl": 46, "day": "Wed", "date": "05-Aug-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Tushar Munsi-9825/1", "month": "Aug-26"}, {"sl": 47, "day": "Mon", "date": "03-Aug-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Nazmul Hosen-9067/1", "month": "Aug-26"}, {"sl": 48, "day": "Mon", "date": "03-Aug-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Nazmul Hossin Dubai-3635/1", "month": "Aug-26"}, {"sl": 49, "day": "Sun", "date": "02-Aug-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Robiul Islam-2701/1", "month": "Aug-26"}, {"sl": 50, "day": "Sun", "date": "02-Aug-26", "part": "Installment", "meth": "Bank", "amt": 1500.0, "member": "Eman Ali-7133/1", "month": "Aug-26"}, {"sl": 51, "day": "Thu", "date": "16-Jul-26", "part": "Installment", "meth": "Bank", "amt": 1500.0, "member": "Sakhawat Hossain-0668/1", "month": "Jul-26"}, {"sl": 52, "day": "Wed", "date": "15-Jul-26", "part": "Installment", "meth": "Pear Vai", "amt": 1500.0, "member": "Shakib Hasan Siddique-7928/1", "month": "Jul-26"}, {"sl": 53, "day": "Wed", "date": "15-Jul-26", "part": "Installment", "meth": "Pear Vai", "amt": 3000.0, "member": "Masud Rana-8424/2", "month": "Jul-26"}, {"sl": 54, "day": "Wed", "date": "15-Jul-26", "part": "Installment", "meth": "Pear Vai", "amt": 1500.0, "member": "Omor Faruk-7042/1", "month": "Jul-26"}, {"sl": 55, "day": "Wed", "date": "15-Jul-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Ashiquzzaman Udoy-5216/1", "month": "Jul-26"}, {"sl": 56, "day": "Wed", "date": "15-Jul-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Raj Raihan-8832/1", "month": "Jul-26"}, {"sl": 57, "day": "Wed", "date": "15-Jul-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Alomgir Hossain-1237/1", "month": "Jul-26"}, {"sl": 58, "day": "Tue", "date": "14-Jul-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Alamin Hossain-7896/1", "month": "Jul-26"}, {"sl": 59, "day": "Mon", "date": "13-Jul-26", "part": "Installment", "meth": "Bank", "amt": 1500.0, "member": "Faruk Ahmed-8985/1", "month": "Jul-26"}, {"sl": 60, "day": "Mon", "date": "13-Jul-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Ariful Islam-3417/1", "month": "Jul-26"}, {"sl": 61, "day": "Sun", "date": "12-Jul-26", "part": "Installment", "meth": "Tanmoy", "amt": 1500.0, "member": "Rayhan Tanmoy-4791/1", "month": "Jul-26"}, {"sl": 62, "day": "Sat", "date": "11-Jul-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Monirul Islam-6742/1", "month": "Jul-26"}, {"sl": 63, "day": "Sat", "date": "11-Jul-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Rasel Khan-5133/1", "month": "Jul-26"}, {"sl": 64, "day": "Fri", "date": "10-Jul-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Bipul Raihan-9663/1", "month": "Jul-26"}, {"sl": 65, "day": "Thu", "date": "09-Jul-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Mehedi Hasan-1992/1", "month": "Jul-26"}, {"sl": 66, "day": "Wed", "date": "08-Jul-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Ontor Kumar Sotrodhor-1472/1", "month": "Jul-26"}, {"sl": 67, "day": "Wed", "date": "08-Jul-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Rezaul Karim-6253/1", "month": "Jul-26"}, {"sl": 68, "day": "Wed", "date": "08-Jul-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Nazmul Hosen-9067/1", "month": "Jul-26"}, {"sl": 69, "day": "Tue", "date": "07-Jul-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Sajib Sutradhar-7507/1", "month": "Jul-26"}, {"sl": 70, "day": "Mon", "date": "06-Jul-26", "part": "Installment", "meth": "Bank", "amt": 1500.0, "member": "Nahid Hasan Chanchol-7302/1", "month": "Jul-26"}, {"sl": 71, "day": "Mon", "date": "06-Jul-26", "part": "Installment", "meth": "Bank", "amt": 1500.0, "member": "Rafiqul Islam Tutul-3599/1", "month": "Jul-26"}, {"sl": 72, "day": "Mon", "date": "06-Jul-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Nazmul Hossin Dubai-3635/1", "month": "Jul-26"}, {"sl": 73, "day": "Sun", "date": "05-Jul-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Tushar Munsi-9825/1", "month": "Jul-26"}, {"sl": 74, "day": "Sat", "date": "04-Jul-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Afzal Hossain-8885/1", "month": "Jul-26"}, {"sl": 75, "day": "Thu", "date": "02-Jul-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Robiul Islam-2701/1", "month": "Jul-26"}, {"sl": 76, "day": "Thu", "date": "02-Jul-26", "part": "Installment", "meth": "Bank", "amt": 1500.0, "member": "Eman Ali-7133/1", "month": "Jul-26"}, {"sl": 77, "day": "Tue", "date": "16-Jun-26", "part": "Installment", "meth": "Bank", "amt": 1500.0, "member": "Sakhawat Hossain-0668/1", "month": "Jun-26"}, {"sl": 78, "day": "Mon", "date": "15-Jun-26", "part": "Installment", "meth": "Pear Vai", "amt": 3000.0, "member": "Masud Rana-8424/2", "month": "Jun-26"}, {"sl": 79, "day": "Mon", "date": "15-Jun-26", "part": "Installment", "meth": "Pear Vai", "amt": 1500.0, "member": "Shakib Hasan Siddique-7928/1", "month": "Jun-26"}, {"sl": 80, "day": "Mon", "date": "15-Jun-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Ashiquzzaman Udoy-5216/1", "month": "Jun-26"}, {"sl": 81, "day": "Mon", "date": "15-Jun-26", "part": "Installment", "meth": "Rubel Vai", "amt": 1500.0, "member": "Mahidul Islam-1805/1", "month": "Jun-26"}, {"sl": 82, "day": "Mon", "date": "15-Jun-26", "part": "Installment", "meth": "Udoy", "amt": 1500.0, "member": "Alomgir Hossain-1237/1", "month": "Jun-26"}], "expenses": [{"sl": 1, "day": "Tue", "date": "24-Mar-26", "part": "Cost", "meth": "Cash", "amt": 2300.0, "rem": "Entertainment"}, {"sl": 2, "day": "Mon", "date": "19-Jan-26", "part": "Cost", "meth": "Bank", "amt": 239.0, "rem": "Bank service"}, {"sl": 3, "day": "Wed", "date": "20-Aug-25", "part": "Cost", "meth": "Cash", "amt": 1400.0, "rem": "Entertainment"}, {"sl": 4, "day": "Mon", "date": "14-Jul-25", "part": "Cost", "meth": "Bank", "amt": 200.0, "rem": "Bank service"}, {"sl": 5, "day": "Mon", "date": "09-Jun-25", "part": "Cost", "meth": "Cash", "amt": 2320.0, "rem": "Entertainment"}, {"sl": 6, "day": "Tue", "date": "11-Feb-25", "part": "Cost", "meth": "Cash", "amt": 30.0, "rem": "Stationary"}], "summary": {"memberCount": 36, "shareCount": 37, "total2025": 441000.0, "total2026": 408680.0, "totalPaid": 849680.0, "totalDue": 153820.0, "totalExpense": 6489.0, "regFee": 18000, "lateFee": 1500, "profit": 10240, "invest": 400000}};
 
-    let htmlRows = `
-      <tr>
-        <td><strong>২০২৫ সালের মোট জমা</strong></td>
-        <td style="font-weight:700; color:var(--success);">${fmtTk(y25)}</td>
-        <td>বছর ২০২৫</td>
-        <td>এক্সেল রেকর্ড</td>
-      </tr>
-    `;
-
-    MONTHS.forEach(m => {
-      const md = rec.months[m] || { amt: 0, dateRaw: '', collector: '' };
-      const amt = Number(md.amt) || 0;
-      htmlRows += `
-        <tr>
-          <td><strong>${m}</strong> <span style="color:var(--muted); font-size:0.8rem;">(${MONTH_NAMES_BN[m]})</span></td>
-          <td style="font-weight:${amt > 0 ? '700' : '400'}; color:${amt > 0 ? 'var(--success)' : '#9AA5B1'};">${amt > 0 ? fmtTk(amt) : '০'}</td>
-          <td>${md.dateRaw ? escapeHtml(md.dateRaw) : '<span style="color:#9AA5B1;">—</span>'}</td>
-          <td>${md.collector ? escapeHtml(md.collector) : '<span style="color:#9AA5B1;">—</span>'}</td>
-        </tr>
-      `;
-    });
-
-    rowsBody.innerHTML = htmlRows;
-  }
-
-  function handleAddDeposit(e) {
-    e.preventDefault();
-    const memId = document.getElementById('entry-member-select').value;
-    const monthKey = document.getElementById('entry-month-select').value;
-    const dateIso = document.getElementById('entry-date').value;
-    const amt = parseFloat(document.getElementById('entry-amount').value);
-    const collector = document.getElementById('entry-collector').value.trim();
-
-    const rec = state.records.find(r => r.id === memId);
-    if (!rec || isNaN(amt) || amt <= 0) {
-      showToast('সঠিক সদস্য ও জমার পরিমাণ দিন');
-      return;
-    }
-
-    // Format date like 16-Dec-26 if possible
-    let formattedDate = dateIso;
-    const parts = dateIso.split('-');
-    if (parts.length === 3) {
-      const dObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-      if (!isNaN(dObj.getTime())) {
-        const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-        const dd = String(dObj.getDate()).padStart(2, '0');
-        const mmm = shortMonths[dObj.getMonth()];
-        const yy = String(dObj.getFullYear()).slice(-2);
-        formattedDate = `${dd}-${mmm}-${yy}`;
-      }
-    }
-
-    const prevAmt = Number(rec.months[monthKey]?.amt) || 0;
-    const newAmt = prevAmt + amt;
-
-    rec.months[monthKey] = {
-      amt: newAmt,
-      dateRaw: formattedDate,
-      dateIso: dateIso,
-      collector: collector || (rec.months[monthKey]?.collector || rec.name.split('-')[0].trim())
+    const fmt = (n) => {
+      const num = Number(n || 0);
+      return Number.isInteger(num) ? num.toLocaleString('en-US') : num.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
     };
 
-    // Recalculate 2026 & total
-    let m26Sum = 0;
-    let paidMonths = 0;
-    MONTHS.forEach(m => {
-      const a = Number(rec.months[m]?.amt) || 0;
-      m26Sum += a;
-      if (a > 0) paidMonths++;
-    });
-    rec.y2026 = m26Sum;
-    rec.installmentTotal = (Number(rec.y2025) || 0) + m26Sum;
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
 
-    saveState();
-    document.getElementById('entry-amount').value = '';
-    document.getElementById('entry-collector').value = '';
-    renderAll();
-    showToast(`${rec.name}-এর ${monthKey} জমা আপডেট হয়েছে`);
-  }
-
-  function handleAddNewMember() {
-    const idVal = document.getElementById('new-mem-id').value.trim();
-    const nameVal = document.getElementById('new-mem-name').value.trim();
-    const shareVal = parseInt(document.getElementById('new-mem-share').value, 10) || 1;
-    const villageVal = document.getElementById('new-mem-village').value.trim();
-    const contactVal = document.getElementById('new-mem-contact').value.trim();
-
-    if (!idVal || !nameVal) {
-      showToast('অনুগ্রহ করে সদস্য ID এবং নাম লিখুন');
-      return;
+    function renderStats() {
+      const s = DB.summary;
+      const cards = [
+        { cls: '', label: 'মোট সদস্য ও শেয়ার', val: `${s.memberCount} জন (${s.shareCount} শেয়ার)`, note: 'নিবন্ধিত সদস্য তালিকা' },
+        { cls: 'gold', label: '২০২৫ মোট জমা', val: `৳ ${fmt(s.total2025)}`, note: 'পূর্ববর্তী বছরের জমা' },
+        { cls: 'ok', label: '২০২৬ মোট জমা', val: `৳ ${fmt(s.total2026)}`, note: 'চলতি বছরের জমা' },
+        { cls: 'ok', label: 'সর্বমোট জমা (২০২৫+২০২৬)', val: `৳ ${fmt(s.totalPaid)}`, note: 'মোট আদায়কৃত কিস্তি' },
+        { cls: 'bad', label: 'মোট বকেয়া (Due)', val: `৳ ${fmt(s.totalDue)}`, note: 'সদস্যদের অবশিষ্ট বকেয়া' },
+        { cls: '', label: 'মোট খরচ', val: `৳ ${fmt(s.totalExpense)}`, note: `রেজিস্ট্রেশন: ৳${fmt(s.regFee)} • লাভ: ৳${fmt(s.profit)}` }
+      ];
+      document.getElementById('stats-grid').innerHTML = cards.map(c => `
+        <div class="stat-card ${c.cls}">
+          <div class="stat-label">${esc(c.label)}</div>
+          <div class="stat-val">${esc(c.val)}</div>
+          <div class="stat-note">${esc(c.note)}</div>
+        </div>
+      `).join('');
     }
 
-    if (state.records.some(r => r.id === idVal)) {
-      showToast('এই ID দিয়ে ইতিমধ্যে সদস্য আছেন');
-      return;
+    function statusPill(act) {
+      if (act === 'সক্রিয় সদস্য') return `<span class="pill pill-ok">${esc(act)}</span>`;
+      if (act === 'শেয়ার বাজেয়াপ্ত') return `<span class="pill pill-bad">${esc(act)}</span>`;
+      return `<span class="pill pill-warn">${esc(act || 'অন্যান্য')}</span>`;
     }
 
-    const emptyMonths = {};
-    MONTHS.forEach(m => {
-      emptyMonths[m] = { amt: 0, dateRaw: '', dateIso: '', collector: '' };
-    });
+    function dueBadge(m) {
+      if (m.due <= 0 || String(m.dueTxt).toLowerCase() === 'all paid') {
+        return `<span class="pill pill-ok">All Paid</span>`;
+      }
+      return `<span class="pill pill-bad">৳ ${fmt(m.due)}</span>`;
+    }
 
-    state.records.push({
-      id: idVal,
-      name: nameVal,
-      village: villageVal,
-      contact: contactVal,
-      share: shareVal,
-      y2025: 0,
-      y2026: 0,
-      months: emptyMonths,
-      installmentTotal: 0,
-      monthCount: 0,
-      penalty: 0,
-      due: 'All Paid',
-      activity: 'সক্রিয় সদস্য',
-      marginPct: 0,
-      marginTk: 0,
-      remark: ''
-    });
-
-    state.selectedMemberId = idVal;
-    saveState();
-    document.getElementById('new-mem-id').value = '';
-    document.getElementById('new-mem-name').value = '';
-    document.getElementById('new-mem-village').value = '';
-    document.getElementById('new-mem-contact').value = '';
-    renderAll();
-    showToast(`"${nameVal}" সদস্য যুক্ত হয়েছে`);
-  }
-
-  function renderSummaryTab() {
-    const t = computeTotals();
-    const grid = document.getElementById('summary-cards-grid');
-    grid.innerHTML = `
-      <div class="mini-box">
-        <div class="mini-label">২০২৫ মোট জমা</div>
-        <div class="mini-val">${fmtTk(t.sum2025)}</div>
-      </div>
-      <div class="mini-box">
-        <div class="mini-label">২০২৬ মোট জমা</div>
-        <div class="mini-val green">${fmtTk(t.sum2026)}</div>
-      </div>
-      <div class="mini-box">
-        <div class="mini-label">সর্বমোট জমা (২০২৫+২০২৬)</div>
-        <div class="mini-val green">${fmtTk(t.sumTotal)}</div>
-      </div>
-      <div class="mini-box">
-        <div class="mini-label">মোট বকেয়া</div>
-        <div class="mini-val" style="color:var(--danger);">${fmtTk(t.sumDue)}</div>
-      </div>
-    `;
-
-    const tbody = document.getElementById('monthly-summary-tbody');
-    tbody.innerHTML = MONTHS.map(m => {
-      let payerCount = 0;
-      state.records.forEach(rec => {
-        if ((Number(rec.months[m]?.amt) || 0) > 0) payerCount++;
+    function populateVillages() {
+      const sel = document.getElementById('village-filter');
+      const villages = [...new Set(DB.members.map(m => m.village).filter(Boolean))].sort();
+      villages.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v;
+        opt.textContent = v;
+        sel.appendChild(opt);
       });
-      return `
+    }
+
+    function getFilteredMembers() {
+      const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      const v = document.getElementById('village-filter').value;
+      const act = document.getElementById('activity-filter').value;
+      const dueF = document.getElementById('due-filter').value;
+
+      return DB.members.filter(m => {
+        if (v && m.village !== v) return false;
+        if (act && m.activity !== act) return false;
+        const isPaid = m.due <= 0 || String(m.dueTxt).toLowerCase() === 'all paid';
+        if (dueF === 'paid' && !isPaid) return false;
+        if (dueF === 'due' && isPaid) return false;
+        if (q) {
+          const hay = `${m.id} ${m.code} ${m.name} ${m.village} ${m.contact} ${m.activity}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderOverview() {
+      const list = getFilteredMembers();
+      const tbody = document.getElementById('overview-body');
+      const tfoot = document.getElementById('overview-foot');
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="12" class="center" style="padding:20px;color:var(--muted)">কোনো সদস্যের তথ্য পাওয়া যায়নি।</td></tr>`;
+        tfoot.innerHTML = '';
+        return;
+      }
+
+      tbody.innerHTML = list.map((m, idx) => `
         <tr>
-          <td><strong>${m}</strong> (${MONTH_NAMES_BN[m]})</td>
-          <td style="font-weight:700; color:var(--success);">${fmtTk(t.monthSums[m])}</td>
-          <td>${payerCount} জন সদস্য</td>
+          <td class="center">${idx + 1}</td>
+          <td><strong>${esc(m.id)}</strong></td>
+          <td>${esc(m.code)}</td>
+          <td class="center">${esc(m.share)}</td>
+          <td>${esc(m.village)}</td>
+          <td>${esc(m.contact)}</td>
+          <td class="num">${fmt(m.y25)}</td>
+          <td class="num">${fmt(m.y26)}</td>
+          <td class="num"><strong>${fmt(m.paid)}</strong></td>
+          <td class="num">${dueBadge(m)}</td>
+          <td>${statusPill(m.activity)}</td>
+          <td class="center no-print"><button class="btn" onclick="openMember('${esc(m.id)}')">দেখুন</button></td>
+        </tr>
+      `).join('');
+
+      const sumShare = list.reduce((a, b) => a + (b.share || 0), 0);
+      const sum25 = list.reduce((a, b) => a + (b.y25 || 0), 0);
+      const sum26 = list.reduce((a, b) => a + (b.y26 || 0), 0);
+      const sumPaid = list.reduce((a, b) => a + (b.paid || 0), 0);
+      const sumDue = list.reduce((a, b) => a + (b.due || 0), 0);
+
+      tfoot.innerHTML = `
+        <tr style="background:#f1f5f9;font-weight:700">
+          <td colspan="3" class="num">মোট (${list.length} জন):</td>
+          <td class="center">${fmt(sumShare)}</td>
+          <td colspan="2"></td>
+          <td class="num">৳ ${fmt(sum25)}</td>
+          <td class="num">৳ ${fmt(sum26)}</td>
+          <td class="num">৳ ${fmt(sumPaid)}</td>
+          <td class="num">৳ ${fmt(sumDue)}</td>
+          <td colspan="2"></td>
         </tr>
       `;
-    }).join('');
-  }
-
-  function switchTab(tabId) {
-    document.querySelectorAll('.tab-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.tab === tabId);
-    });
-    document.querySelectorAll('.tab-panel').forEach(p => {
-      p.classList.toggle('active', p.id === tabId);
-    });
-  }
-
-  // Reliable PDF saving on PC without blank pages:
-  // Uses native browser print-to-PDF (Save as PDF) with exact print CSS + fallback
-  function saveAsPDF(mode) {
-    if (mode === 'all-excel') {
-      switchTab('tab-excel');
-      renderExcelSheet();
-      showToast('প্রিন্ট/PDF ডায়ালগ খুলছে — "Save as PDF" সিলেক্ট করে PC-তে সেভ করুন');
-      setTimeout(() => window.print(), 200);
-    } else if (mode === 'selected-member') {
-      switchTab('tab-member');
-      renderMemberLedger();
-      showToast('নির্বাচিত সদস্যের PDF/প্রিন্ট ডায়ালগ খুলছে — "Save as PDF" সিলেক্ট করুন');
-      setTimeout(() => window.print(), 200);
     }
-  }
 
-  function exportCSV() {
-    const rows = getFilteredRecords();
-    const headers = [
-      'ID', 'Name', 'Village', 'Contact', 'Share', '2025', '2026',
-      ...MONTHS.flatMap(m => [m, `${m}_Date`, `${m}_Collector`]),
-      'Total', 'MonthCount', 'Penalty', 'Due', 'Activity'
-    ];
+    function renderMonthly() {
+      const q = (document.getElementById('monthly-search').value || '').trim().toLowerCase();
+      const rows = DB.members.filter(m => !q || `${m.id} ${m.code} ${m.name}`.toLowerCase().includes(q));
+      const tbody = document.getElementById('monthly-body');
 
-    const csvLines = [headers.map(h => `"${String(h).replace(/"/g, '""')}"`).join(',')];
+      tbody.innerHTML = rows.map(m => {
+        const mCells = m.months.map(x => {
+          if (!x.a || x.a <= 0) return `<td class="center" style="color:#94a3b8">—</td>`;
+          const meta = [x.d, x.c].filter(Boolean).join(' • ');
+          return `
+            <td class="num m-cell-paid">
+              ৳${fmt(x.a)}
+              ${meta ? `<span class="m-sub">${esc(meta)}</span>` : ''}
+            </td>
+          `;
+        }).join('');
+        return `
+          <tr>
+            <td><strong>${esc(m.id)}</strong></td>
+            <td>${esc(m.code)}</td>
+            <td class="num"><strong>৳${fmt(m.y26)}</strong></td>
+            ${mCells}
+          </tr>
+        `;
+      }).join('');
+    }
 
-    rows.forEach(rec => {
-      const y25 = Number(rec.y2025) || 0;
-      let mSum = 0;
-      const mCells = [];
-      MONTHS.forEach(m => {
-        const md = rec.months[m] || { amt: 0, dateRaw: '', collector: '' };
-        const amt = Number(md.amt) || 0;
-        mSum += amt;
-        mCells.push(amt, md.dateRaw || '', md.collector || '');
+    function renderLedger() {
+      document.getElementById('receipts-body').innerHTML = DB.receipts.map(r => `
+        <tr>
+          <td class="center">${esc(r.sl)}</td>
+          <td>${esc(r.date)}</td>
+          <td>${esc(r.day)}</td>
+          <td>${esc(r.part)}</td>
+          <td>${esc(r.meth)}</td>
+          <td>${esc(r.member)}</td>
+          <td>${esc(r.month)}</td>
+          <td class="num"><strong>৳ ${fmt(r.amt)}</strong></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('expenses-body').innerHTML = DB.expenses.map(e => `
+        <tr>
+          <td class="center">${esc(e.sl)}</td>
+          <td>${esc(e.date)}</td>
+          <td>${esc(e.day)}</td>
+          <td>${esc(e.part)}</td>
+          <td>${esc(e.meth)}</td>
+          <td>${esc(e.rem)}</td>
+          <td class="num"><strong>৳ ${fmt(e.amt)}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    function openMember(id) {
+      const m = DB.members.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('modal-title').textContent = `${m.code} (${m.id})`;
+      const mRows = m.months.map(x => `
+        <tr>
+          <td><strong>${esc(x.m)}</strong></td>
+          <td class="num">${x.a > 0 ? '৳ ' + fmt(x.a) : '—'}</td>
+          <td>${esc(x.d || '—')}</td>
+          <td>${esc(x.c || '—')}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('modal-content').innerHTML = `
+        <div class="info-grid">
+          <div><strong>নাম:</strong> ${esc(m.name)}</div>
+          <div><strong>শেয়ার:</strong> ${esc(m.share)}</div>
+          <div><strong>গ্রাম:</strong> ${esc(m.village)}</div>
+          <div><strong>যোগাযোগ:</strong> ${esc(m.contact)}</div>
+          <div><strong>NID:</strong> ${esc(m.nid || '—')}</div>
+          <div><strong>অবস্থা:</strong> ${esc(m.activity || '—')}</div>
+          <div><strong>২০২৫ জমা:</strong> ৳ ${fmt(m.y25)}</div>
+          <div><strong>২০২৬ জমা:</strong> ৳ ${fmt(m.y26)}</div>
+          <div><strong>মোট জমা:</strong> ৳ ${fmt(m.paid)}</div>
+          <div><strong>বকেয়া:</strong> ${m.due <= 0 ? 'All Paid' : '৳ ' + fmt(m.due)}</div>
+        </div>
+        <h4 style="margin:0 0 8px">২০২৬ মাসিক কিস্তির বিবরণ</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>মাস</th><th class="num">জমা (৳)</th><th>তারিখ</th><th>আদায়কারী</th></tr>
+            </thead>
+            <tbody>${mRows}</tbody>
+          </table>
+        </div>
+      `;
+      document.getElementById('member-modal').classList.add('open');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
       });
-      const y26 = mSum > 0 ? mSum : (Number(rec.y2026) || 0);
-      const total = y25 + y26;
-
-      const line = [
-        rec.id, rec.name, rec.village, rec.contact, rec.share, y25, y26,
-        ...mCells,
-        total, rec.monthCount, rec.penalty, rec.due, rec.activity
-      ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',');
-      csvLines.push(line);
     });
 
-    const blob = new Blob(['﻿' + csvLines.join('
-')], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Installment-2026-Full-Sheet.csv';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showToast('CSV ফাইল ডাউনলোড হয়েছে');
-  }
+    ['search-input', 'village-filter', 'activity-filter', 'due-filter'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderOverview);
+      document.getElementById(id).addEventListener('change', renderOverview);
+    });
 
-  function setDefaultDate() {
-    const el = document.getElementById('entry-date');
-    if (el && !el.value) {
-      el.value = '2026-12-16';
-    }
-  }
+    document.getElementById('monthly-search').addEventListener('input', renderMonthly);
 
-  function renderAll() {
-    renderHeaderTotals();
-    populateMemberSelects();
-    renderExcelSheet();
-    renderMemberLedger();
-    renderSummaryTab();
-  }
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      document.getElementById('search-input').value = '';
+      document.getElementById('village-filter').value = '';
+      document.getElementById('activity-filter').value = '';
+      document.getElementById('due-filter').value = '';
+      renderOverview();
+    });
 
-  setDefaultDate();
-  renderAll();
-</script>
+    document.getElementById('modal-close').addEventListener('click', () => {
+      document.getElementById('member-modal').classList.remove('open');
+    });
+    document.getElementById('member-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'member-modal') e.target.classList.remove('open');
+    });
+
+    renderStats();
+    populateVillages();
+    renderOverview();
+    renderMonthly();
+    renderLedger();
+  </script>
 </body>
 </html>
