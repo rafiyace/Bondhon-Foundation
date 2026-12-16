@@ -1,35 +1,324 @@
-function calculateMemberStatus({
-  share = 1,
-  totalPaid = 0,
-  expectedMonths = 0,
-  monthlyRate = 1500,
-  isAllPaidFlag = false
-}) {
-  // পরিশোধিত কিস্তির আনুমানিক সংখ্যা
-  const paidInstallments = Math.floor(totalPaid / (share * monthlyRate));
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bondhon Foundation — Member Status & Installment Portal</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --primary: #14532d;
+      --primary-light: #dcfce7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --warn-bg: #fef9c3;
+      --warn-text: #854d0e;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 20px 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header h1 { font-size: 1.45rem; }
+    header p { font-size: 0.9rem; opacity: 0.9; }
+    .controls {
+      background: var(--surface);
+      padding: 16px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .table-wrap {
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+    }
+    tr:hover td { background: #f8fafc; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger-text); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Bondhon Foundation — সদস্য ও কিস্তির হিসাব</h1>
+        <p>২০২৫ (১,০০০ টাকা/শেয়ার) ও ২০২৬ (১,৫০০ টাকা/শেয়ার) হার অনুযায়ী স্বয়ংক্রিয় স্ট্যাটাস ও বকেয়া হিসাব</p>
+      </div>
+      <div id="asOfLabel" style="font-size:0.9rem;font-weight:600;"></div>
+    </header>
 
-  // নির্ধারিত মোট টাকা ও বকেয়া
-  const expectedAmount = expectedMonths * share * monthlyRate;
-  const dueAmount = Math.max(0, expectedAmount - totalPaid);
+    <section class="controls">
+      <div class="field">
+        <label for="searchInput">সদস্য খুঁজুন (নাম বা আইডি)</label>
+        <input type="text" id="searchInput" placeholder="যেমন: Afzal বা 8885/1" />
+      </div>
+      <div class="field">
+        <label for="statusFilter">স্ট্যাটাস ফিল্টার</label>
+        <select id="statusFilter">
+          <option value="ALL">সব সদস্য</option>
+          <option value="সক্রিয় সদস্য">সক্রিয় সদস্য</option>
+          <option value="ভোট/লাভ বঞ্চিত">ভোট/লাভ বঞ্চিত</option>
+          <option value="শেয়ার বাজেয়াপ্ত">শেয়ার বাজেয়াপ্ত</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="calcDate">হিসাবের তারিখ (As-of Date)</label>
+        <input type="date" id="calcDate" value="2026-12-16" />
+      </div>
+    </section>
 
-  // স্ট্যাটাস নির্ধারণ (আপনার শিট অনুযায়ী)
-  let status = "সক্রিয় সদস্য";
-  const sixShareThreshold = 6 * share * 1000;
-  const threeShareThreshold = 3 * share * 1000;
-  const shortfall = Math.max(0, expectedMonths * share * 1000 - totalPaid);
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>আইডি</th>
+            <th>নাম</th>
+            <th>গ্রাম</th>
+            <th class="num">শেয়ার</th>
+            <th class="num">জমা ২০২৫</th>
+            <th class="num">জমা ২০২৬</th>
+            <th class="num">মোট জমা</th>
+            <th class="num">প্রত্যাশিত কিস্তি</th>
+            <th class="num">পরিশোধিত কিস্তি</th>
+            <th class="num">বকেয়া (Due)</th>
+            <th>স্ট্যাটাস</th>
+          </tr>
+        </thead>
+        <tbody id="memberTableBody"></tbody>
+      </table>
+    </div>
+  </div>
 
-  if (isAllPaidFlag || dueAmount === 0) {
-    status = "সক্রিয় সদস্য";
-  } else if (shortfall >= sixShareThreshold) {
-    status = "শেয়ার বাজেয়াপ্ত";
-  } else if (shortfall >= threeShareThreshold) {
-    status = "ভোট/লাভ বঞ্চিত";
-  }
+  <script>
+    const members = [
+      { id: "2714/1", name: "Abdullah Al Noman", village: "Morichpuran", shares: 1, deposit2025: 9000, deposit2026: 0 },
+      { id: "8885/1", name: "Afzal Hossain", village: "Gotengra", shares: 1, deposit2025: 12000, deposit2026: 10500 },
+      { id: "7896/1", name: "Alamin Hossain", village: "Morichpuran", shares: 1, deposit2025: 12000, deposit2026: 12000 },
+      { id: "1237/1", name: "Alomgir Hossain", village: "Paikorhati", shares: 1, deposit2025: 12000, deposit2026: 13500 },
+      { id: "3417/1", name: "Ariful Islam", village: "Morichpuran", shares: 1, deposit2025: 12000, deposit2026: 12000 },
+      { id: "5216/1", name: "Ashiquzzaman Udoy", village: "Morichpuran", shares: 1, deposit2025: 12000, deposit2026: 15000 },
+      { id: "4827/1", name: "Azad Pramanik", village: "Morichpuran", shares: 1, deposit2025: 12000, deposit2026: 1000 },
+      { id: "6059/1", name: "Bahadur Hossain", village: "Morichpuran", shares: 1, deposit2025: 12000, deposit2026: 6000 },
+      { id: "9663/1", name: "Bipul Raihan", village: "Tangbari", shares: 1, deposit2025: 12000, deposit2026: 15000 },
+      { id: "8412/1", name: "Chanchal Kumar", village: "Tangbari", shares: 1, deposit2025: 12000, deposit2026: 6000 },
+      { id: "7133/1", name: "Eman Ali", village: "Noyabari", shares: 1, deposit2025: 12000, deposit2026: 15000 },
+      { id: "8985/1", name: "Faruk Ahmed", village: "Korial", shares: 1, deposit2025: 12000, deposit2026: 18000 },
+      { id: "1805/1", name: "Mahidul Islam", village: "Morichpuran", shares: 1, deposit2025: 12000, deposit2026: 8500 },
+      { id: "8424/2", name: "Masud Rana", village: "Tangbari", shares: 2, deposit2025: 24000, deposit2026: 22000 },
+      { id: "1992/1", name: "Mehedi Hasan", village: "Paikorhati", shares: 1, deposit2025: 12000, deposit2026: 14500 },
+      { id: "6742/1", name: "Monirul Islam", village: "Kashinathpur", shares: 1, deposit2025: 12000, deposit2026: 14500 },
+      { id: "7302/1", name: "Nahid Hasan Chanchol", village: "Morichpuran", shares: 1, deposit2025: 12000, deposit2026: 12000 },
+      { id: "9067/1", name: "Nazmul Hosen", village: "Kashinathpur", shares: 1, deposit2025: 12000, deposit2026: 12000 },
+      { id: "3635/1", name: "Nazmul Hossin Dubai", village: "Kashinathpur", shares: 1, deposit2025: 12000, deposit2026: 14180 },
+      { id: "1472/1", name: "Ontor Kumar Sotrodhor", village: "Morichpuran", shares: 1, deposit2025: 12000, deposit2026: 13500 },
+      { id: "3599/1", name: "Rafiqul Islam Tutul", village: "Kashinathpur", shares: 1, deposit2025: 12000, deposit2026: 15000 },
+      { id: "8832/1", name: "Raj Raihan", village: "Tangbari", shares: 1, deposit2025: 12000, deposit2026: 15000 },
+      { id: "4791/1", name: "Rayhan Tanmoy", village: "Kashinathpur", shares: 1, deposit2025: 12000, deposit2026: 15000 },
+      { id: "2701/1", name: "Robiul Islam", village: "Morichpuran", shares: 1, deposit2025: 12000, deposit2026: 15000 },
+      { id: "0668/1", name: "Sakhawat Hossain", village: "Kashinathpur", shares: 1, deposit2025: 12000, deposit2026: 15000 }
+    ];
 
-  return {
-    expectedInstallments: expectedMonths,
-    paidInstallments,
-    dueAmount: dueAmount === 0 ? "All Paid" : dueAmount,
-    status
-  };
-}
+    function getExpectedMonthsFromDate(dateStr) {
+      const d = new Date(dateStr + "T00:00:00");
+      if (Number.isNaN(d.getTime())) return 24;
+      const year = d.getFullYear();
+      const month = d.getMonth() + 1;
+      const day = d.getDate();
+      const rawMonths = (year - 2025) * 12 + (month - 1) + (day >= 16 ? 1 : 0);
+      return Math.max(0, Math.min(24, rawMonths));
+    }
+
+    function calculateMemberStatus({
+      share = 1,
+      deposit2025 = 0,
+      deposit2026 = 0,
+      totalPaid = null,
+      expectedMonths = 24,
+      rate2025 = 1000,
+      rate2026 = 1500,
+      isAllPaidFlag = false
+    }) {
+      const safeShare = Math.max(1, Number(share) || 1);
+      const months2025 = Math.min(12, Math.max(0, expectedMonths));
+      const months2026 = Math.max(0, expectedMonths - 12);
+
+      const hasSplitDeposits = deposit2025 > 0 || deposit2026 > 0 || totalPaid === null;
+      const paid2025 = hasSplitDeposits ? Number(deposit2025) || 0 : 0;
+      const paid2026 = hasSplitDeposits ? Number(deposit2026) || 0 : 0;
+      const actualTotalPaid = hasSplitDeposits
+        ? paid2025 + paid2026
+        : Number(totalPaid) || 0;
+
+      const paidInstallments = hasSplitDeposits
+        ? Number(
+            (
+              Math.floor(paid2025 / (safeShare * rate2025)) +
+              paid2026 / (safeShare * rate2026)
+            ).toFixed(2)
+          )
+        : Number((actualTotalPaid / (safeShare * rate2026)).toFixed(2));
+
+      const expectedAmount =
+        months2025 * safeShare * rate2025 + months2026 * safeShare * rate2026;
+
+      const dueAmount = Math.max(0, expectedAmount - actualTotalPaid);
+      const shortfall = dueAmount;
+
+      const sixShareThreshold = 6 * safeShare * rate2025;
+      const threeShareThreshold = 3 * safeShare * rate2025;
+
+      let status = "সক্রিয় সদস্য";
+      if (isAllPaidFlag || dueAmount === 0) {
+        status = "সক্রিয় সদস্য";
+      } else if (shortfall >= sixShareThreshold) {
+        status = "শেয়ার বাজেয়াপ্ত";
+      } else if (shortfall >= threeShareThreshold) {
+        status = "ভোট/লাভ বঞ্চিত";
+      }
+
+      return {
+        expectedInstallments: expectedMonths,
+        paidInstallments,
+        expectedAmount,
+        totalPaid: actualTotalPaid,
+        dueAmount: dueAmount === 0 ? "All Paid" : dueAmount,
+        status
+      };
+    }
+
+    function renderBadge(status) {
+      if (status === "শেয়ার বাজেয়াপ্ত") {
+        return `<span class="badge badge-danger">${status}</span>`;
+      }
+      if (status === "ভোট/লাভ বঞ্চিত") {
+        return `<span class="badge badge-warn">${status}</span>`;
+      }
+      return `<span class="badge badge-ok">${status}</span>`;
+    }
+
+    function renderTable() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const statusFilter = document.getElementById("statusFilter").value;
+      const dateVal = document.getElementById("calcDate").value || "2026-12-16";
+      const expectedMonths = getExpectedMonthsFromDate(dateVal);
+
+      document.getElementById("asOfLabel").textContent =
+        `তারিখ: ${dateVal} | প্রত্যাশিত কিস্তি: ${expectedMonths}`;
+
+      const tbody = document.getElementById("memberTableBody");
+      tbody.innerHTML = "";
+
+      members.forEach((m) => {
+        const res = calculateMemberStatus({
+          share: m.shares,
+          deposit2025: m.deposit2025,
+          deposit2026: m.deposit2026,
+          expectedMonths
+        });
+
+        const matchesQuery =
+          !q ||
+          m.name.toLowerCase().includes(q) ||
+          m.id.toLowerCase().includes(q) ||
+          m.village.toLowerCase().includes(q);
+        const matchesStatus = statusFilter === "ALL" || res.status === statusFilter;
+
+        if (!matchesQuery || !matchesStatus) return;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${m.id}</td>
+          <td><strong>${m.name}</strong></td>
+          <td>${m.village}</td>
+          <td class="num">${m.shares}</td>
+          <td class="num">${m.deposit2025.toLocaleString()}</td>
+          <td class="num">${m.deposit2026.toLocaleString()}</td>
+          <td class="num"><strong>${res.totalPaid.toLocaleString()}</strong></td>
+          <td class="num">${res.expectedInstallments}</td>
+          <td class="num">${res.paidInstallments}</td>
+          <td class="num">${typeof res.dueAmount === "number" ? res.dueAmount.toLocaleString() : res.dueAmount}</td>
+          <td>${renderBadge(res.status)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderTable);
+    document.getElementById("statusFilter").addEventListener("change", renderTable);
+    document.getElementById("calcDate").addEventListener("change", renderTable);
+    renderTable();
+  </script>
+</body>
+</html>
