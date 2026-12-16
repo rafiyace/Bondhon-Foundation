@@ -1,11 +1,11 @@
 {
   "name": "Bondhon Foundation Portal",
   "short_name": "Bondhon",
-  "description": "Bondhon Foundation অনুমোদিত সদস্য ও অ্যাডমিন পোর্টাল",
+  "description": "Bondhon Foundation Member & Admin Accounts Portal",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f7fb",
+  "background_color": "#f1f5f9",
   "theme_color": "#0f4c81",
   "lang": "bn",
   "icons": [

@@ -4,22 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f4c81" />
-  <meta name="description" content="Bondhon Foundation সদস্য ও অ্যাডমিন পোর্টাল" />
-  <title>Bondhon Foundation — পোর্টাল লগ ইন</title>
+  <meta name="description" content="Bondhon Foundation Member & Admin Portal — Accounts, Deposits & Access Control" />
+  <title>Bondhon Foundation — Portal & Accounts</title>
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
   <link rel="manifest" href="./manifest.json" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
   <style>
     :root {
       --primary: #0f4c81;
       --primary-dark: #093256;
-      --bg: #f4f7fb;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #1e293b;
+      --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
       --danger: #b91c1c;
       --success: #15803d;
+      --warning: #b45309;
     }
     * { box-sizing: border-box; }
     body {
@@ -27,44 +31,48 @@
       background: var(--bg);
       color: var(--text);
       margin: 0;
-      padding: 24px 16px;
-      line-height: 1.6;
+      padding: 20px 14px 40px;
+      line-height: 1.55;
     }
     .container {
-      max-width: 780px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .auth-container {
+      max-width: 720px;
       margin: 0 auto;
     }
     .header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .logo-img {
-      width: 112px;
-      height: 112px;
+      width: 104px;
+      height: 104px;
       object-fit: contain;
       border-radius: 50%;
       background: #ffffff;
       padding: 4px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
-      margin: 0 auto 12px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+      margin: 0 auto 10px;
       display: block;
     }
     .header h1 {
-      margin: 0 0 6px;
+      margin: 0 0 4px;
       color: var(--primary);
-      font-size: 1.75rem;
+      font-size: 1.7rem;
     }
     .header p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
     .card h2, .card h3, .card h4 {
@@ -77,47 +85,46 @@
       gap: 10px;
       margin-bottom: 12px;
     }
-    input {
-      flex: 1 1 200px;
+    input, select {
+      flex: 1 1 180px;
       padding: 10px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+      background: #fff;
     }
-    input:focus {
+    input:focus, select:focus {
       outline: none;
       border-color: var(--primary);
     }
     button {
-      padding: 10px 16px;
+      padding: 10px 15px;
       background: var(--primary);
       color: #fff;
       border: none;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
       font-weight: 600;
+      transition: background 0.15s ease;
     }
-    button:hover {
-      background: var(--primary-dark);
-    }
-    button.secondary {
-      background: #475569;
-    }
-    button.secondary:hover {
-      background: #334155;
-    }
-    .hidden {
-      display: none !important;
-    }
+    button:hover { background: var(--primary-dark); }
+    button.secondary { background: #475569; }
+    button.secondary:hover { background: #334155; }
+    button.success-btn { background: #15803d; }
+    button.success-btn:hover { background: #166534; }
+    button.danger-btn { background: #b91c1c; padding: 6px 10px; font-size: 0.82rem; }
+    button.danger-btn:hover { background: #991b1b; }
+    .hidden { display: none !important; }
     .msg {
-      margin-top: 10px;
-      font-size: 0.92rem;
+      margin-top: 8px;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--primary-dark);
     }
     .msg.error { color: var(--danger); }
     .msg.success { color: var(--success); }
+
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -134,27 +141,104 @@
       gap: 12px;
     }
     .brand-badge img {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       object-fit: contain;
       border-radius: 50%;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .badge.admin {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .stat-box .label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .stat-box .value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
+      background: #fff;
     }
     th, td {
-      border: 1px solid var(--border);
-      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      padding: 9px 10px;
       text-align: left;
-      word-break: break-word;
+      white-space: nowrap;
     }
     th {
       background: #f8fafc;
       color: var(--primary-dark);
+      font-weight: 700;
     }
+    tr:last-child td { border-bottom: none; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .member-preview {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+
     footer {
       text-align: center;
       margin-top: 28px;
@@ -164,99 +248,200 @@
     footer a {
       color: var(--primary);
       text-decoration: none;
+      font-weight: 600;
     }
-    footer a:hover {
-      text-decoration: underline;
-    }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div id="portalShell" class="container auth-container">
     <div class="header">
-      <img src="./logo.png" alt="Bondhon Foundation লোগো" class="logo-img" />
+      <img src="./logo.png" alt="Bondhon Foundation Logo" class="logo-img" />
       <h1>Bondhon Foundation</h1>
-      <p>অনুমোদিত সদস্য ও অ্যাডমিন অ্যাক্সেস পোর্টাল</p>
+      <p>Kashinathpur, Pabna • Member & Admin Accounts Portal</p>
     </div>
 
-    <!-- ১. লগ ইন কার্ড -->
+    <!-- 1. LOGIN CARD -->
     <div id="loginCard" class="card">
-      <h2>লগ ইন করুন</h2>
+      <h2>Login / লগ ইন করুন</h2>
       <div class="form-row">
-        <input type="email" id="loginEmail" placeholder="ইমেইল ঠিকানা লিখুন" autocomplete="email" required />
-        <input type="password" id="loginPassword" placeholder="পাসওয়ার্ড লিখুন" autocomplete="current-password" required />
-        <button id="loginBtn" type="button">লগ ইন</button>
+        <input type="email" id="loginEmail" placeholder="Email address / ইমেইল" autocomplete="email" required />
+        <input type="password" id="loginPassword" placeholder="Password / পাসওয়ার্ড" autocomplete="current-password" required />
+        <button id="loginBtn" type="button">Login</button>
       </div>
       <p style="margin-bottom:0;">
-        প্রথমবার পাসওয়ার্ড সেট করবেন?
-        <a href="#" id="showSetupLink" style="color:var(--primary); font-weight:600;">ইমেইল ও ফোন নাম্বার যাচাই করে পাসওয়ার্ড সেট করুন</a>
+        First time setting password?
+        <a href="#" id="showSetupLink" style="color:var(--primary); font-weight:600;">Verify Email & Phone to Set Password</a>
       </p>
       <div id="loginMsg" class="msg"></div>
     </div>
 
-    <!-- ২. প্রথমবার ইমেইল ও ফোন নাম্বার মিলিয়ে পাসওয়ার্ড সেট -->
+    <!-- 2. FIRST-TIME PASSWORD SETUP CARD -->
     <div id="setupCard" class="card hidden">
-      <h2>পাসওয়ার্ড সেট করুন</h2>
-      <p style="color:var(--muted); font-size:0.92rem;">
-        অ্যাডমিনের যুক্ত করা আপনার ইমেইল ও ফোন নাম্বার মিললে নতুন পাসওয়ার্ড সেট করতে পারবেন।
+      <h2>Set Password / পাসওয়ার্ড সেট করুন</h2>
+      <p style="color:var(--muted); font-size:0.9rem;">
+        Enter your Admin-approved Email and Phone Number to set your password for the first time.
       </p>
       <div class="form-row">
-        <input type="email" id="setupEmail" placeholder="যুক্ত করা ইমেইল" autocomplete="email" required />
-        <input type="tel" id="setupPhone" placeholder="ফোন নাম্বার (যেমন: 017XXXXXXXX)" autocomplete="tel" required />
-        <input type="password" id="setupPassword" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="new-password" required />
-        <button id="setPasswordBtn" type="button">পাসওয়ার্ড সেট করুন</button>
+        <input type="email" id="setupEmail" placeholder="Approved Email" autocomplete="email" required />
+        <input type="tel" id="setupPhone" placeholder="Phone Number (e.g. 017XXXXXXXX)" autocomplete="tel" required />
+        <input type="password" id="setupPassword" placeholder="New Password (min 6 chars)" autocomplete="new-password" required />
+        <button id="setPasswordBtn" type="button">Set Password</button>
       </div>
       <p style="margin-bottom:0;">
-        <a href="#" id="showLoginLink" style="color:var(--primary); font-weight:600;">← লগ ইন পেজে ফিরে যান</a>
+        <a href="#" id="showLoginLink" style="color:var(--primary); font-weight:600;">← Back to Login</a>
       </p>
       <div id="setupMsg" class="msg"></div>
     </div>
 
-    <!-- ৩. ড্যাশবোর্ড -->
+    <!-- 3. AUTHENTICATED WORKSPACE -->
     <div id="dashboardCard" class="card hidden">
       <div class="topbar">
         <div class="brand-badge">
-          <img src="./logo.png" alt="Bondhon Foundation লোগো" />
-          <h2 id="welcomeTitle" style="margin:0;">স্বাগতম</h2>
+          <img src="./logo.png" alt="Bondhon Foundation" />
+          <div>
+            <h2 id="welcomeTitle" style="margin:0; font-size:1.25rem;">Welcome</h2>
+            <span id="roleBadge" class="badge">Member</span>
+          </div>
         </div>
-        <button id="logoutBtn" class="secondary" type="button">লগ আউট</button>
+        <button id="logoutBtn" class="secondary" type="button">Logout</button>
       </div>
 
-      <!-- সাধারণ ইউজারের অ্যাকাউন্ট তথ্য -->
-      <div id="userAccountSection" class="hidden">
-        <h3>আমার অ্যাকাউন্টের তথ্য</h3>
-        <p><strong>ইমেইল:</strong> <span id="accEmail"></span></p>
-        <p><strong>ফোন নাম্বার:</strong> <span id="accPhone"></span></p>
-        <p><strong>রোল:</strong> <span id="accRole"></span></p>
+      <!-- Summary Cards -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="label">Total Members</div>
+          <div id="statMembers" class="value">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Total Shares</div>
+          <div id="statShares" class="value">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Total Deposited (BDT)</div>
+          <div id="statTotalDeposit" class="value">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Total Deposit Entries</div>
+          <div id="statDepositCount" class="value">0</div>
+        </div>
       </div>
 
-      <!-- অ্যাডমিন প্যানেল -->
-      <div id="adminSection" class="hidden">
-        <h3>অ্যাডমিন প্যানেল — নতুন ইউজার যুক্ত করুন</h3>
+      <!-- Navigation Tabs -->
+      <div class="tabs">
+        <button id="tabAccountsBtn" class="tab-btn active" type="button">All Accounts</button>
+        <button id="tabDepositsBtn" class="tab-btn" type="button">All Deposits</button>
+        <button id="tabAddDepositBtn" class="tab-btn admin-only hidden" type="button">+ Add Deposit</button>
+        <button id="tabUsersBtn" class="tab-btn admin-only hidden" type="button">Allowed Users</button>
+      </div>
+
+      <!-- TAB 1: ALL ACCOUNTS -->
+      <div id="sectionAccounts">
+        <div class="section-head">
+          <h3 style="margin:0;">Member Accounts Summary</h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="accountSearchInput" placeholder="Search name, ID, village..." style="flex:0 1 220px; padding:7px 10px;" />
+            <button id="downloadAccountsPdfBtn" class="success-btn" type="button">Download Accounts PDF</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SL</th>
+                <th>Member ID</th>
+                <th>Name</th>
+                <th>Village</th>
+                <th>Phone</th>
+                <th>Shares</th>
+                <th>2025 Deposit</th>
+                <th>2026 Deposit</th>
+                <th>Total Deposit</th>
+                <th>Due</th>
+                <th>Profit</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="accountsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: ALL DEPOSITS -->
+      <div id="sectionDeposits" class="hidden">
+        <div class="section-head">
+          <h3 style="margin:0;">All Deposits (Date-wise Log)</h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="depositSearchInput" placeholder="Filter by date, ID, name..." style="flex:0 1 220px; padding:7px 10px;" />
+            <button id="downloadDepositsPdfBtn" class="success-btn" type="button">Download Deposits PDF</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SL</th>
+                <th>Deposit Date</th>
+                <th>Member ID</th>
+                <th>Member Name</th>
+                <th>Amount (BDT)</th>
+                <th class="admin-only hidden">Action</th>
+              </tr>
+            </thead>
+            <tbody id="depositsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: ADD NEW DEPOSIT (ADMIN) -->
+      <div id="sectionAddDeposit" class="hidden admin-only">
+        <h3>+ Add New Deposit</h3>
         <div class="form-row">
-          <input type="email" id="newUserEmail" placeholder="ইউজারের ইমেইল" />
-          <input type="tel" id="newUserPhone" placeholder="ইউজারের ফোন নাম্বার" />
-          <button id="addUserBtn" type="button">ইমেইল যুক্ত করুন</button>
+          <select id="depositMemberSelect">
+            <option value="">-- Select Member --</option>
+          </select>
+          <input type="date" id="depositDateInput" />
+          <input type="number" id="depositAmountInput" placeholder="Amount (BDT)" min="1" step="any" />
+          <button id="saveDepositBtn" type="button">Save Deposit</button>
+        </div>
+        <div id="selectedMemberInfo" class="member-preview hidden"></div>
+        <div id="addDepositMsg" class="msg"></div>
+      </div>
+
+      <!-- TAB 4: ALLOWED USERS (ADMIN) -->
+      <div id="sectionUsers" class="hidden admin-only">
+        <h3>Admin Panel — Add Approved User</h3>
+        <div class="form-row">
+          <input type="email" id="newUserEmail" placeholder="User Email" />
+          <input type="tel" id="newUserPhone" placeholder="User Phone Number" />
+          <select id="newUserMemberId" style="max-width:220px;">
+            <option value="">Link Member ID (Optional)</option>
+          </select>
+          <button id="addUserBtn" type="button">Add Approved User</button>
         </div>
         <div id="adminMsg" class="msg"></div>
 
-        <h3 style="margin-top:22px;">অনুমোদিত ইউজারদের তালিকা</h3>
-        <table>
-          <thead>
-            <tr>
-              <th>ইমেইল</th>
-              <th>ফোন নাম্বার</th>
-              <th>রোল</th>
-              <th>পাসওয়ার্ড সেট?</th>
-            </tr>
-          </thead>
-          <tbody id="usersTableBody"></tbody>
-        </table>
+        <h3 style="margin-top:20px;">Approved Users List</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Linked Member ID</th>
+                <th>Role</th>
+                <th>Password Set?</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
 
     <footer>
       <p>
-        <a href="./privacy.html">গোপনীয়তা নীতি (Privacy Policy)</a> • Bondhon Foundation
+        <a href="./privacy.html">Privacy Policy (গোপনীয়তা নীতি)</a> • Bondhon Foundation
       </p>
     </footer>
   </div>
@@ -275,6 +460,7 @@
       doc,
       getDoc,
       setDoc,
+      deleteDoc,
       collection,
       getDocs
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -293,17 +479,41 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    // Core sample/seed member accounts & deposit logs (synced with Firestore when available)
+    const DEFAULT_MEMBERS = [
+      { id: "2714/1", name: "Rayhanur Rahman", village: "Kashinathpur", phone: "+8801783476254", shares: 2, dep2025: 18000, dep2026: 12000, due: 0, profit: 1450, status: "Active", email: ADMIN_EMAIL },
+      { id: "8885/1", name: "Tanmoy Roy", village: "Morichpuran", phone: "01711000001", shares: 1, dep2025: 15000, dep2026: 9000, due: 1500, profit: 920, status: "Active", email: "" },
+      { id: "7896/1", name: "Udoy Hasan", village: "Gotengra", phone: "01711000002", shares: 1, dep2025: 13500, dep2026: 7500, due: 3000, profit: 780, status: "Active", email: "" },
+      { id: "8985/1", name: "Rubel Mia", village: "Paikorhati", phone: "01711000003", shares: 2, dep2025: 24000, dep2026: 10500, due: 4500, profit: 1620, status: "Active", email: "" }
+    ];
+
+    const DEFAULT_DEPOSITS = [
+      { id: "dep-1", date: "2026-11-15", memberId: "2714/1", memberName: "Rayhanur Rahman", amount: 3000 },
+      { id: "dep-2", date: "2026-10-12", memberId: "2714/1", memberName: "Rayhanur Rahman", amount: 3000 },
+      { id: "dep-3", date: "2026-11-10", memberId: "8885/1", memberName: "Tanmoy Roy", amount: 1500 },
+      { id: "dep-4", date: "2026-10-08", memberId: "7896/1", memberName: "Udoy Hasan", amount: 1500 },
+      { id: "dep-5", date: "2026-09-20", memberId: "8985/1", memberName: "Rubel Mia", amount: 3000 }
+    ];
+
+    let membersState = [...DEFAULT_MEMBERS];
+    let depositsState = [...DEFAULT_DEPOSITS];
+    let currentUserEmail = "";
+    let currentUserProfile = null;
+    let isCurrentAdmin = false;
+
     const normalizeEmail = (e) => (e || "").trim().toLowerCase();
     const normalizePhone = (p) => (p || "").replace(/[\s\-()]/g, "").trim();
-
-    const loginCard = document.getElementById("loginCard");
-    const setupCard = document.getElementById("setupCard");
-    const dashboardCard = document.getElementById("dashboardCard");
 
     function setMessage(el, text, type = "") {
       el.textContent = text;
       el.className = type ? `msg ${type}` : "msg";
     }
+
+    // Auth card navigation
+    const portalShell = document.getElementById("portalShell");
+    const loginCard = document.getElementById("loginCard");
+    const setupCard = document.getElementById("setupCard");
+    const dashboardCard = document.getElementById("dashboardCard");
 
     document.getElementById("showSetupLink").addEventListener("click", (e) => {
       e.preventDefault();
@@ -317,7 +527,25 @@
       loginCard.classList.remove("hidden");
     });
 
-    // ইমেইল ও ফোন নাম্বার মিলিয়ে পাসওয়ার্ড সেট
+    // Tab navigation
+    const tabMap = {
+      tabAccountsBtn: "sectionAccounts",
+      tabDepositsBtn: "sectionDeposits",
+      tabAddDepositBtn: "sectionAddDeposit",
+      tabUsersBtn: "sectionUsers"
+    };
+
+    Object.entries(tabMap).forEach(([btnId, secId]) => {
+      document.getElementById(btnId).addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.getElementById(btnId).classList.add("active");
+        ["sectionAccounts", "sectionDeposits", "sectionAddDeposit", "sectionUsers"].forEach((s) => {
+          document.getElementById(s).classList.toggle("hidden", s !== secId);
+        });
+      });
+    });
+
+    // Set password on first verification
     document.getElementById("setPasswordBtn").addEventListener("click", async () => {
       const email = normalizeEmail(document.getElementById("setupEmail").value);
       const phone = normalizePhone(document.getElementById("setupPhone").value);
@@ -325,7 +553,7 @@
       const setupMsg = document.getElementById("setupMsg");
 
       if (!email || !phone || password.length < 6) {
-        setMessage(setupMsg, "সঠিক ইমেইল, ফোন নাম্বার এবং অন্তত ৬ অক্ষরের পাসওয়ার্ড দিন।", "error");
+        setMessage(setupMsg, "Enter a valid email, phone number, and password (at least 6 characters).", "error");
         return;
       }
 
@@ -334,23 +562,22 @@
         const snap = await getDoc(userRef);
 
         if (!snap.exists()) {
-          setMessage(setupMsg, "এই ইমেইলটি এখনো অ্যাডমিন কর্তৃক যুক্ত করা হয়নি।", "error");
+          setMessage(setupMsg, "This email has not been added by Admin yet.", "error");
           return;
         }
 
         const data = snap.data();
         if (normalizePhone(data.phone) !== phone) {
-          setMessage(setupMsg, "ইমেইলের সাথে ফোন নাম্বার মিলছে না।", "error");
+          setMessage(setupMsg, "Phone number does not match the registered email.", "error");
           return;
         }
 
         if (data.passwordSet) {
-          setMessage(setupMsg, "এই অ্যাকাউন্টের পাসওয়ার্ড আগেই সেট করা হয়েছে। অনুগ্রহ করে লগ ইন করুন।", "error");
+          setMessage(setupMsg, "Password is already set for this account. Please login.", "error");
           return;
         }
 
         const cred = await createUserWithEmailAndPassword(auth, email, password);
-
         await setDoc(userRef, {
           ...data,
           email,
@@ -359,13 +586,13 @@
           uid: cred.user.uid
         }, { merge: true });
 
-        setMessage(setupMsg, "পাসওয়ার্ড সফলভাবে সেট হয়েছে! এখন লগ ইন করতে পারবেন।", "success");
+        setMessage(setupMsg, "Password set successfully! You can now login.", "success");
       } catch (err) {
-        setMessage(setupMsg, "সমস্যা হয়েছে: " + err.message, "error");
+        setMessage(setupMsg, "Error: " + err.message, "error");
       }
     });
 
-    // লগ ইন
+    // Login
     document.getElementById("loginBtn").addEventListener("click", async () => {
       const email = normalizeEmail(document.getElementById("loginEmail").value);
       const password = document.getElementById("loginPassword").value;
@@ -375,23 +602,25 @@
         await signInWithEmailAndPassword(auth, email, password);
         setMessage(loginMsg, "");
       } catch (err) {
-        setMessage(loginMsg, "লগ ইন ব্যর্থ হয়েছে: " + err.message, "error");
+        setMessage(loginMsg, "Login failed: " + err.message, "error");
       }
     });
 
-    // লগ আউট
+    // Logout
     document.getElementById("logoutBtn").addEventListener("click", async () => {
       await signOut(auth);
     });
 
-    // অ্যাডমিন নতুন ইউজার যুক্ত করবে
+    // Add approved user (Admin)
     document.getElementById("addUserBtn").addEventListener("click", async () => {
+      if (!isCurrentAdmin) return;
       const email = normalizeEmail(document.getElementById("newUserEmail").value);
       const phone = normalizePhone(document.getElementById("newUserPhone").value);
+      const memberId = document.getElementById("newUserMemberId").value;
       const adminMsg = document.getElementById("adminMsg");
 
       if (!email || !phone) {
-        setMessage(adminMsg, "ইমেইল এবং ফোন নাম্বার দুটোই দিন।", "error");
+        setMessage(adminMsg, "Please provide both email and phone number.", "error");
         return;
       }
 
@@ -399,40 +628,310 @@
         await setDoc(doc(db, "allowed_users", email), {
           email,
           phone,
+          memberId: memberId || "",
           role: email === ADMIN_EMAIL ? "admin" : "user",
           passwordSet: false,
           uid: null
         }, { merge: true });
 
-        setMessage(adminMsg, "ইউজারের তথ্য সফলভাবে যুক্ত হয়েছে।", "success");
+        if (memberId) {
+          const m = membersState.find((x) => x.id === memberId);
+          if (m) {
+            m.email = email;
+            await setDoc(doc(db, "members", memberId), m, { merge: true });
+          }
+        }
+
+        setMessage(adminMsg, "Approved user saved successfully.", "success");
         document.getElementById("newUserEmail").value = "";
         document.getElementById("newUserPhone").value = "";
-        loadUsersTable();
+        await loadUsersTable();
       } catch (err) {
-        setMessage(adminMsg, "যুক্ত করা যায়নি: " + err.message, "error");
+        setMessage(adminMsg, "Failed to save user: " + err.message, "error");
       }
     });
 
     async function loadUsersTable() {
       const tbody = document.getElementById("usersTableBody");
       tbody.innerHTML = "";
-      const querySnapshot = await getDocs(collection(db, "allowed_users"));
-      querySnapshot.forEach((d) => {
+      const snap = await getDocs(collection(db, "allowed_users"));
+      snap.forEach((d) => {
         const u = d.data();
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td>${u.email || ""}</td>
           <td>${u.phone || ""}</td>
+          <td>${u.memberId || "-"}</td>
           <td>${u.role === "admin" ? "Admin" : "User"}</td>
-          <td>${u.passwordSet ? "হ্যাঁ" : "না"}</td>
+          <td>${u.passwordSet ? "Yes" : "No"}</td>
         `;
         tbody.appendChild(tr);
       });
     }
 
-    // অথেনটিকেশন স্টেট ও ইউজার প্রোফাইল যাচাই
+    // Load members & deposits from Firestore (fallback to seed data if empty)
+    async function loadPortalData() {
+      try {
+        const mSnap = await getDocs(collection(db, "members"));
+        if (!mSnap.empty) {
+          const list = [];
+          mSnap.forEach((docItem) => list.push(docItem.data()));
+          membersState = list;
+        }
+      } catch (_) {}
+
+      try {
+        const dSnap = await getDocs(collection(db, "deposits"));
+        if (!dSnap.empty) {
+          const list = [];
+          dSnap.forEach((docItem) => list.push({ id: docItem.id, ...docItem.data() }));
+          depositsState = list;
+        }
+      } catch (_) {}
+
+      populateMemberDropdowns();
+      renderStatsAndTables();
+    }
+
+    function getVisibleMembers() {
+      if (isCurrentAdmin) return membersState;
+      const linkedId = currentUserProfile && currentUserProfile.memberId ? currentUserProfile.memberId : "";
+      return membersState.filter((m) =>
+        (linkedId && m.id === linkedId) ||
+        (m.email && normalizeEmail(m.email) === currentUserEmail) ||
+        (currentUserProfile && m.phone && normalizePhone(m.phone) === normalizePhone(currentUserProfile.phone))
+      );
+    }
+
+    function getVisibleDeposits() {
+      const allowedIds = new Set(getVisibleMembers().map((m) => m.id));
+      if (isCurrentAdmin) return depositsState;
+      return depositsState.filter((d) => allowedIds.has(d.memberId));
+    }
+
+    function populateMemberDropdowns() {
+      const depSelect = document.getElementById("depositMemberSelect");
+      const userMemberSelect = document.getElementById("newUserMemberId");
+      depSelect.innerHTML = '<option value="">-- Select Member --</option>';
+      userMemberSelect.innerHTML = '<option value="">Link Member ID (Optional)</option>';
+
+      membersState.forEach((m) => {
+        const opt1 = document.createElement("option");
+        opt1.value = m.id;
+        opt1.textContent = `${m.id} — ${m.name}`;
+        depSelect.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = m.id;
+        opt2.textContent = `${m.id} — ${m.name}`;
+        userMemberSelect.appendChild(opt2);
+      });
+    }
+
+    document.getElementById("depositMemberSelect").addEventListener("change", (e) => {
+      const m = membersState.find((x) => x.id === e.target.value);
+      const box = document.getElementById("selectedMemberInfo");
+      if (!m) {
+        box.classList.add("hidden");
+        return;
+      }
+      const total = (Number(m.dep2025) || 0) + (Number(m.dep2026) || 0);
+      const memberDeps = depositsState.filter((d) => d.memberId === m.id);
+      const latestDate = memberDeps.length ? memberDeps.map((d) => d.date).sort().reverse()[0] : "N/A";
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <strong>Member:</strong> ${m.name} (${m.id}) | <strong>Shares:</strong> ${m.shares} |
+        <strong>2025 Deposit:</strong> ${Number(m.dep2025 || 0).toLocaleString()} BDT |
+        <strong>2026 Deposit:</strong> ${Number(m.dep2026 || 0).toLocaleString()} BDT |
+        <strong>Total:</strong> ${total.toLocaleString()} BDT |
+        <strong>Due:</strong> ${Number(m.due || 0).toLocaleString()} BDT |
+        <strong>Profit:</strong> ${Number(m.profit || 0).toLocaleString()} BDT |
+        <strong>Latest Deposit:</strong> ${latestDate}
+      `;
+    });
+
+    document.getElementById("saveDepositBtn").addEventListener("click", async () => {
+      if (!isCurrentAdmin) return;
+      const memberId = document.getElementById("depositMemberSelect").value;
+      const date = document.getElementById("depositDateInput").value;
+      const amount = Number(document.getElementById("depositAmountInput").value);
+      const msgEl = document.getElementById("addDepositMsg");
+
+      const member = membersState.find((m) => m.id === memberId);
+      if (!member || !date || !amount || amount <= 0) {
+        setMessage(msgEl, "Select a member, valid date, and positive amount.", "error");
+        return;
+      }
+
+      const depId = "dep-" + Date.now();
+      const newEntry = {
+        id: depId,
+        date,
+        memberId: member.id,
+        memberName: member.name,
+        amount
+      };
+
+      if (date.startsWith("2025")) {
+        member.dep2025 = (Number(member.dep2025) || 0) + amount;
+      } else {
+        member.dep2026 = (Number(member.dep2026) || 0) + amount;
+      }
+
+      depositsState.unshift(newEntry);
+
+      try {
+        await setDoc(doc(db, "deposits", depId), newEntry);
+        await setDoc(doc(db, "members", member.id), member, { merge: true });
+      } catch (_) {}
+
+      setMessage(msgEl, `Added ${amount.toLocaleString()} BDT deposit for ${member.name}.`, "success");
+      document.getElementById("depositAmountInput").value = "";
+      renderStatsAndTables();
+      document.getElementById("depositMemberSelect").dispatchEvent(new Event("change"));
+    });
+
+    function renderStatsAndTables() {
+      const visMembers = getVisibleMembers();
+      const visDeposits = getVisibleDeposits();
+
+      const qAcc = (document.getElementById("accountSearchInput").value || "").toLowerCase().trim();
+      const filteredMembers = visMembers.filter((m) =>
+        !qAcc ||
+        (m.name && m.name.toLowerCase().includes(qAcc)) ||
+        (m.id && m.id.toLowerCase().includes(qAcc)) ||
+        (m.village && m.village.toLowerCase().includes(qAcc))
+      );
+
+      const qDep = (document.getElementById("depositSearchInput").value || "").toLowerCase().trim();
+      const filteredDeposits = visDeposits.filter((d) =>
+        !qDep ||
+        (d.date && d.date.toLowerCase().includes(qDep)) ||
+        (d.memberId && d.memberId.toLowerCase().includes(qDep)) ||
+        (d.memberName && d.memberName.toLowerCase().includes(qDep))
+      );
+
+      const totalShares = visMembers.reduce((s, m) => s + (Number(m.shares) || 0), 0);
+      const totalDepAmount = visDeposits.reduce((s, d) => s + (Number(d.amount) || 0), 0);
+
+      document.getElementById("statMembers").textContent = visMembers.length;
+      document.getElementById("statShares").textContent = totalShares;
+      document.getElementById("statTotalDeposit").textContent = totalDepAmount.toLocaleString();
+      document.getElementById("statDepositCount").textContent = visDeposits.length;
+
+      const accBody = document.getElementById("accountsTableBody");
+      accBody.innerHTML = "";
+      filteredMembers.forEach((m, idx) => {
+        const d25 = Number(m.dep2025) || 0;
+        const d26 = Number(m.dep2026) || 0;
+        const total = d25 + d26;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${m.id || ""}</td>
+          <td>${m.name || ""}</td>
+          <td>${m.village || ""}</td>
+          <td>${m.phone || ""}</td>
+          <td>${m.shares || 0}</td>
+          <td>${d25.toLocaleString()}</td>
+          <td>${d26.toLocaleString()}</td>
+          <td><strong>${total.toLocaleString()}</strong></td>
+          <td>${Number(m.due || 0).toLocaleString()}</td>
+          <td>${Number(m.profit || 0).toLocaleString()}</td>
+          <td>${m.status || "Active"}</td>
+        `;
+        accBody.appendChild(tr);
+      });
+
+      const depBody = document.getElementById("depositsTableBody");
+      depBody.innerHTML = "";
+      filteredDeposits.forEach((d, idx) => {
+        const tr = document.createElement("tr");
+        const adminCell = isCurrentAdmin
+          ? `<td><button type="button" class="danger-btn" data-del-id="${d.id}">Delete</button></td>`
+          : "";
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${d.date || ""}</td>
+          <td>${d.memberId || ""}</td>
+          <td>${d.memberName || ""}</td>
+          <td><strong>${Number(d.amount || 0).toLocaleString()}</strong></td>
+          ${adminCell}
+        `;
+        depBody.appendChild(tr);
+      });
+
+      if (isCurrentAdmin) {
+        depBody.querySelectorAll("[data-del-id]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.getAttribute("data-del-id");
+            depositsState = depositsState.filter((item) => item.id !== id);
+            try { await deleteDoc(doc(db, "deposits", id)); } catch (_) {}
+            renderStatsAndTables();
+          });
+        });
+      }
+    }
+
+    document.getElementById("accountSearchInput").addEventListener("input", renderStatsAndTables);
+    document.getElementById("depositSearchInput").addEventListener("input", renderStatsAndTables);
+
+    // PDF Export: All Accounts
+    document.getElementById("downloadAccountsPdfBtn").addEventListener("click", () => {
+      const { jsPDF } = window.jspdf;
+      const docPdf = new jsPDF({ orientation: "landscape" });
+      docPdf.setFontSize(14);
+      docPdf.text("Bondhon Foundation - All Member Accounts", 14, 15);
+      const rows = getVisibleMembers().map((m, i) => [
+        i + 1,
+        m.id,
+        m.name,
+        m.village,
+        m.phone,
+        m.shares,
+        m.dep2025 || 0,
+        m.dep2026 || 0,
+        (Number(m.dep2025) || 0) + (Number(m.dep2026) || 0),
+        m.due || 0,
+        m.profit || 0,
+        m.status || "Active"
+      ]);
+      docPdf.autoTable({
+        startY: 22,
+        head: [["SL", "ID", "Name", "Village", "Phone", "Shares", "2025", "2026", "Total", "Due", "Profit", "Status"]],
+        body: rows
+      });
+      docPdf.save("Bondhon_Foundation_All_Accounts.pdf");
+    });
+
+    // PDF Export: All Deposits
+    document.getElementById("downloadDepositsPdfBtn").addEventListener("click", () => {
+      const { jsPDF } = window.jspdf;
+      const docPdf = new jsPDF({ orientation: "portrait" });
+      docPdf.setFontSize(14);
+      docPdf.text("Bondhon Foundation - All Deposits", 14, 15);
+      const rows = getVisibleDeposits().map((d, i) => [
+        i + 1,
+        d.date,
+        d.memberId,
+        d.memberName,
+        d.amount
+      ]);
+      docPdf.autoTable({
+        startY: 22,
+        head: [["SL", "Deposit Date", "Member ID", "Member Name", "Amount (BDT)"]],
+        body: rows
+      });
+      docPdf.save("Bondhon_Foundation_All_Deposits.pdf");
+    });
+
+    // Auth state listener
     onAuthStateChanged(auth, async (user) => {
       if (!user) {
+        currentUserEmail = "";
+        currentUserProfile = null;
+        isCurrentAdmin = false;
+        portalShell.classList.add("auth-container");
         dashboardCard.classList.add("hidden");
         loginCard.classList.remove("hidden");
         return;
@@ -442,45 +941,48 @@
       const userSnap = await getDoc(doc(db, "allowed_users", email));
 
       if (!userSnap.exists()) {
-        alert("আপনার ইমেইলটি সিস্টেমে অনুমোদিত নয়।");
+        alert("Your email is not authorized in this system.");
         await signOut(auth);
         return;
       }
 
       const profile = userSnap.data();
       if (!profile.email || !profile.phone || normalizeEmail(profile.email) !== email) {
-        alert("অ্যাকাউন্টের ইমেইল বা ফোন নাম্বার যাচাই করা যায়নি।");
+        alert("Account email or phone verification failed.");
         await signOut(auth);
         return;
       }
 
+      currentUserEmail = email;
+      currentUserProfile = profile;
+      isCurrentAdmin = email === ADMIN_EMAIL || profile.role === "admin";
+
+      portalShell.classList.remove("auth-container");
       loginCard.classList.add("hidden");
       setupCard.classList.add("hidden");
       dashboardCard.classList.remove("hidden");
 
-      const isAdmin = email === ADMIN_EMAIL || profile.role === "admin";
-      document.getElementById("welcomeTitle").textContent =
-        isAdmin ? `স্বাগতম অ্যাডমিন (${email})` : `স্বাগতম (${email})`;
+      document.getElementById("welcomeTitle").textContent = isCurrentAdmin
+        ? `Welcome Admin (${email})`
+        : `Welcome (${email})`;
 
-      if (isAdmin) {
-        document.getElementById("adminSection").classList.remove("hidden");
-        document.getElementById("userAccountSection").classList.add("hidden");
-        loadUsersTable();
-      } else {
-        document.getElementById("adminSection").classList.add("hidden");
-        document.getElementById("userAccountSection").classList.remove("hidden");
-        document.getElementById("accEmail").textContent = profile.email;
-        document.getElementById("accPhone").textContent = profile.phone;
-        document.getElementById("accRole").textContent = "সাধারণ ইউজার";
+      const badge = document.getElementById("roleBadge");
+      badge.textContent = isCurrentAdmin ? "Admin" : "Authorized Member";
+      badge.className = isCurrentAdmin ? "badge admin" : "badge";
+
+      document.querySelectorAll(".admin-only").forEach((el) => {
+        el.classList.toggle("hidden", !isCurrentAdmin);
+      });
+
+      await loadPortalData();
+      if (isCurrentAdmin) {
+        await loadUsersTable();
       }
     });
 
-    // Service Worker রেজিস্ট্রেশন
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch((err) => {
-          console.error("Service Worker registration failed:", err);
-        });
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
   </script>
