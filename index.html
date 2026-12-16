@@ -338,21 +338,20 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyD-BondhonFoundationKey2025",
+      apiKey: "AIzaSyDwhOH0L9zXsvwPOrULyzKOSkfjfshkSRY",
       authDomain: "bondhon-foundation2025.firebaseapp.com",
       projectId: "bondhon-foundation2025",
-      storageBucket: "bondhon-foundation2025.appspot.com",
-      messagingSenderId: "104829104829",
-      appId: "1:104829104829:web:bondhon2025portal"
+      storageBucket: "bondhon-foundation2025.firebasestorage.app",
+      messagingSenderId: "259677464879",
+      appId: "1:259677464879:web:15b105513b73527aefd9da"
     };
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const ADMIN_EMAIL = "admin@bondhonfoundation.org";
+    const ADMIN_EMAIL = "engr.rayhanurrahman@gmail.com";
 
-    // Complete 36-member installment dataset from Installment 2025.xlsx & Installment 2026.xlsx
     const DEFAULT_MEMBERS = [
       { id: "0386/1", name: "Shoriful Islam", village: "Morichpuran", phone: "01764-568400", shares: 1, dep2025: 12000, dep2026: 7500, due: 7500, profit: 0, status: "সক্রিয় সদস্য", cashier25: "Shoriful", cashier26: "Shoriful" },
       { id: "0668/1", name: "Sakhawat Hossain", village: "Kashinathpur", phone: "01990-857546", shares: 1, dep2025: 12000, dep2026: 15000, due: "All Paid", profit: 0, status: "সক্রিয় সদস্য", cashier25: "Sakhawat", cashier26: "Sakhawat" },
@@ -560,12 +559,9 @@
 
     function getVisibleDeposits() {
       const q = (document.getElementById("searchDepositInput")?.value || "").trim().toLowerCase();
-      const allowedIds = new Set(getVisibleMembers().map((m) => m.id));
       return depositsState.filter((d) => {
         if (!isCurrentAdmin && currentUserProfile?.memberId) {
           if (d.memberId !== currentUserProfile.memberId) return false;
-        } else if (q) {
-          // Allow search to find matching rows even if member filter wasn't restricting
         }
         if (!q) return true;
         return (
@@ -855,7 +851,7 @@
 
       currentUserEmail = email;
       currentUserProfile = profile;
-      isCurrentAdmin = email === ADMIN_EMAIL || profile.role === "admin";
+      isCurrentAdmin = normalizeEmail(email) === normalizeEmail(ADMIN_EMAIL) || profile.role === "admin";
 
       portalShell.classList.remove("auth-container");
       loginCard.classList.add("hidden");
