@@ -102,10 +102,11 @@
     /* Tables */
     .table-wrap { width: 100%; max-width: 100%; background: var(--surface); border-radius: 12px; border: 1px solid var(--border); overflow-x: auto; -webkit-overflow-scrolling: touch; box-shadow: var(--shadow); margin-bottom: 16px; }
     table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-    th, td { padding: 8px 8px; text-align: left; border-bottom: 1px solid var(--border); white-space: normal; word-break: break-word; }
+    th, td { padding: 8px 8px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; word-break: normal; }
     th { background: #f8fafc; font-weight: 700; color: #334155; }
     tr:hover td { background: #f8fafc; }
     .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .mobile-scroll-hint { display: none; font-size: 0.75rem; color: var(--muted); margin: 0 0 6px 2px; }
 
     /* Badges */
     .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
@@ -118,10 +119,10 @@
     @media (max-width: 768px) {
       body { padding: 6px; }
       header { padding: 12px 14px; border-radius: 10px; margin-bottom: 10px; gap: 8px; }
-      header h1 { font-size: 1.08rem; }
+      header h1 { font-size: 1.05rem; }
       header p { font-size: 0.78rem; }
       .header-right { width: 100%; justify-content: space-between; gap: 6px; }
-      .user-pill { font-size: 0.76rem; padding: 4px 10px; }
+      .user-pill { font-size: 0.75rem; padding: 4px 10px; }
       .btn { padding: 7px 10px; font-size: 0.8rem; }
       .tabs { gap: 6px; margin-bottom: 10px; }
       .tab-btn { flex: 1 1 calc(50% - 6px); padding: 8px 10px; font-size: 0.82rem; text-align: center; }
@@ -130,8 +131,10 @@
       .stat-card .value { font-size: 1.12rem; }
       .panel { padding: 12px; border-radius: 10px; margin-bottom: 10px; }
       .form-grid { grid-template-columns: 1fr !important; max-width: 100% !important; gap: 9px; }
-      table { font-size: 0.76rem; }
-      th, td { padding: 6px 6px; }
+      .mobile-scroll-hint { display: block; }
+      table { font-size: 0.78rem; width: max-content; min-width: 100%; }
+      th, td { padding: 7px 9px; white-space: nowrap !important; word-break: normal !important; }
+      .login-card { padding: 20px 16px; }
     }
 
     @page {
@@ -186,6 +189,9 @@
       <div class="notice-box" id="loginHintBox">
         🔒 <strong>সাধারণ সদস্য:</strong> প্রথমবার লগ ইনের সময় আইডি ও একটি নতুন পিন (কমপক্ষে ৪ অক্ষর) দিয়ে লগ ইন করলে আপনার পিন সেট হয়ে যাবে। লগ ইন করার পর আপনি <strong>শুধু নিজের ডাটা</strong> ও কবে কবে টাকা জমা দিয়েছেন তার ইতিহাস দেখতে পারবেন।
       </div>
+      <div class="notice-box" id="loginCloudStatus" style="margin-top:8px;background:#f8fafc;border-color:#cbd5e1;color:#334155;">
+        🟡 ক্লাউড সার্ভারের সাথে সংযোগ হচ্ছে...
+      </div>
     </div>
   </div>
 
@@ -197,6 +203,7 @@
         <p id="headerMeta">এক্সেল অনুযায়ী জমার তারিখ, প্রফিট ও কিস্তির স্বয়ংক্রিয় হিসাব</p>
       </div>
       <div class="header-right">
+        <span class="user-pill" id="cloudSyncBadge" title="Firebase Cloud Sync">🟡 কানেক্ট হচ্ছে...</span>
         <span class="user-pill" id="currentUserPill"></span>
         <button class="btn btn-light" onclick="printActiveTab()">📄 এই ট্যাবের PDF</button>
         <button class="btn btn-light" onclick="logout()">লগ আউট</button>
@@ -306,6 +313,19 @@
         </div>
         <div id="yearlyRatesList" class="date-pills" style="margin-top:10px;"></div>
       </div>
+
+      <div class="panel admin-only no-print">
+        <div class="panel-header">
+          <h2>☁️ গুগল ফায়ারবেস ক্লাউড সিংক (Firebase Server)</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" onclick="forcePullFromCloud()">🔄 ক্লাউড থেকে রিফ্রেশ</button>
+            <button type="button" class="btn btn-primary" onclick="pushAllToCloud(false)">☁️ সব ডাটা ক্লাউডে পাঠান</button>
+          </div>
+        </div>
+        <div id="cloudStatusDetail" class="notice-box" style="margin-top:0;">
+          প্রজেক্ট: <strong>bondhon-foundation2025</strong> — সংযোগ যাচাই করা হচ্ছে...
+        </div>
+      </div>
     </section>
 
     <!-- TAB 2: MEMBER SUMMARY -->
@@ -332,6 +352,7 @@
         </div>
       </div>
 
+      <div class="mobile-scroll-hint no-print">↔️ মোবাইলে সব কলাম দেখতে ডানে-বামে স্ক্রল করুন</div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -342,7 +363,7 @@
               <th class="num">শেয়ার</th>
               <th class="num">জমা ২০২৫</th>
               <th class="num">জমা ২০২৬</th>
-              <th class="num">জমা ২০২৭+</th>
+              <th class="num" id="colHeader2027" style="display:none;">জমা ২০২৭+</th>
               <th class="num">মোট জমা</th>
               <th class="num">প্রত্যাশিত কিস্তি</th>
               <th class="num">পরিশোধিত কিস্তি</th>
@@ -386,6 +407,7 @@
 
       <div class="panel">
         <h2 style="margin-bottom:10px;" id="detailedPart1Title">১) পূর্ণাঙ্গ হিসাব, বকেয়া, স্ট্যাটাস ও প্রফিট</h2>
+        <div class="mobile-scroll-hint no-print">↔️ মোবাইলে সব কলাম দেখতে ডানে-বামে স্ক্রল করুন</div>
         <div class="table-wrap" style="margin-bottom:0;">
           <table>
             <thead>
@@ -415,7 +437,7 @@
                 <th class="num">লেনদেন সংখ্যা</th>
                 <th class="num">২০২৫ (৳)</th>
                 <th class="num">২০২৬ (৳)</th>
-                <th class="num">২০২৭+ (৳)</th>
+                <th class="num" id="methodColHeader2027" style="display:none;">২০২৭+ (৳)</th>
                 <th class="num">মোট জমা (৳)</th>
                 <th class="num">অংশ (%)</th>
               </tr>
@@ -427,6 +449,7 @@
       </div>
       <div class="panel no-print">
         <h2 style="margin-bottom:10px;" id="detailedPart2Title">২) কবে কবে টাকা জমা দিয়েছেন (জমার তারিখ ও ইতিহাস)</h2>
+        <div class="mobile-scroll-hint no-print">↔️ মোবাইলে সব কলাম দেখতে ডানে-বামে স্ক্রল করুন</div>
         <div class="table-wrap" style="margin-bottom:0;">
           <table>
             <thead>
@@ -506,6 +529,7 @@
         </form>
       </div>
 
+      <div class="mobile-scroll-hint no-print">↔️ মোবাইলে সব কলাম দেখতে ডানে-বামে স্ক্রল করুন</div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -8872,6 +8896,60 @@
       return localStorage.getItem(STORAGE_KEY_ADMIN_PASS) || "1234";
     }
 
+    function sha256Hex(ascii) {
+      function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+      const utf8 = unescape(encodeURIComponent(String(ascii)));
+      const words = [];
+      for (let i = 0; i < utf8.length; i++) {
+        words[i >> 2] |= (utf8.charCodeAt(i) & 0xff) << ((3 - (i % 4)) * 8);
+      }
+      const bitLen = utf8.length * 8;
+      words[bitLen >> 5] |= 0x80 << (24 - (bitLen % 32));
+      words[((bitLen + 64 >> 9) << 4) + 15] = bitLen;
+      const K = [
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ];
+      let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+      const w = new Array(64);
+      for (let i = 0; i < words.length; i += 16) {
+        for (let t = 0; t < 16; t++) w[t] = words[i + t] | 0;
+        for (let t = 16; t < 64; t++) {
+          const s0 = rightRotate(w[t-15],7) ^ rightRotate(w[t-15],18) ^ (w[t-15] >>> 3);
+          const s1 = rightRotate(w[t-2],17) ^ rightRotate(w[t-2],19) ^ (w[t-2] >>> 10);
+          w[t] = (w[t-16] + s0 + w[t-7] + s1) | 0;
+        }
+        let [a,b,c,d,e,f,g,h] = H;
+        for (let t = 0; t < 64; t++) {
+          const S1 = rightRotate(e,6) ^ rightRotate(e,11) ^ rightRotate(e,25);
+          const ch = (e & f) ^ ((~e) & g);
+          const temp1 = (h + S1 + ch + K[t] + w[t]) | 0;
+          const S0 = rightRotate(a,2) ^ rightRotate(a,13) ^ rightRotate(a,22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const temp2 = (S0 + maj) | 0;
+          h = g; g = f; f = e; e = (d + temp1) | 0; d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+        }
+        H = H.map((v, idx) => (v + [a,b,c,d,e,f,g,h][idx]) | 0);
+      }
+      return H.map(v => (v >>> 0).toString(16).padStart(8, "0")).join("");
+    }
+
+    function hashPin(scope, raw) {
+      return sha256Hex("bondhon:" + scope + ":" + String(raw));
+    }
+
+    function verifyPinValue(stored, scope, input) {
+      if (!stored) return false;
+      if (stored.startsWith("H$")) return stored === ("H$" + hashPin(scope, input));
+      return stored === input;
+    }
+
     function saveData() {
       localStorage.setItem(STORAGE_KEY_MEMBERS, JSON.stringify(members));
       localStorage.setItem(STORAGE_KEY_TX, JSON.stringify(transactions));
@@ -8879,6 +8957,25 @@
       localStorage.setItem(STORAGE_KEY_RATES, JSON.stringify(yearlyRates));
       localStorage.setItem(STORAGE_KEY_MEMBER_PASSWORDS, JSON.stringify(memberPasswords));
     }
+
+    function syncMemberCloud(m) {
+      if (window.fbSync && m) window.fbSync.saveMember(m);
+    }
+    function syncTxYearCloud(year) {
+      if (window.fbSync) window.fbSync.saveTxYear(year, transactions.filter(t => Number(t.year) === Number(year)));
+    }
+    function syncSettingsCloud() {
+      if (window.fbSync) window.fbSync.saveSettings({ customMethods, yearlyRates });
+    }
+    window.forcePullFromCloud = async function() {
+      if (!window.fbSync || !window.fbSync.isReady()) { showToast("ক্লাউড সার্ভার এখনো সংযুক্ত নয়!"); return; }
+      await window.fbSync.pullAll();
+      showToast("ক্লাউড থেকে সর্বশেষ ডাটা রিফ্রেশ হয়েছে!");
+    };
+    window.pushAllToCloud = async function(silent) {
+      if (!window.fbSync || !window.fbSync.isReady()) { if (!silent) showToast("ক্লাউড সার্ভার সংযুক্ত নয়!"); return; }
+      await window.fbSync.pushAll({ members, transactions, customMethods, yearlyRates, memberPasswords, adminPass: getAdminPass() }, silent);
+    };
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -8898,16 +8995,27 @@
       document.getElementById("loginAdminPass").required = (mode === "admin");
     };
 
-    document.getElementById("loginForm").addEventListener("submit", (e) => {
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (loginMode === "admin") {
         const pass = document.getElementById("loginAdminPass").value;
-        if (pass === getAdminPass()) {
+        let cloudAdminHash = null;
+        if (window.fbSync && window.fbSync.isReady()) {
+          cloudAdminHash = await window.fbSync.fetchAdminHash();
+        }
+        const ok = cloudAdminHash
+          ? (cloudAdminHash === ("H$" + hashPin("admin", pass)) || (pass === "1234" && !cloudAdminHash))
+          : verifyPinValue(getAdminPass(), "admin", pass);
+        if (ok) {
+          localStorage.setItem(STORAGE_KEY_ADMIN_PASS, "H$" + hashPin("admin", pass));
           currentUser = { role: "admin", name: "অ্যাডমিন প্যানেল", id: "ADMIN" };
           document.getElementById("loginScreen").style.display = "none";
           document.getElementById("mainApp").style.display = "block";
           applyRoleView();
           renderAll();
+          if (window.fbSync && window.fbSync.isReady()) {
+            window.fbSync.seedIfEmpty({ members, transactions, customMethods, yearlyRates, memberPasswords, adminPass: pass });
+          }
         } else {
           showToast("অ্যাডমিন পিন ভুল হয়েছে!");
         }
@@ -8919,17 +9027,37 @@
           showToast("এই আইডির কোনো সদস্য পাওয়া যায়নি!");
           return;
         }
-        if (!memberPasswords[m.id]) {
+        let storedPin = memberPasswords[m.id] || "";
+        if (window.fbSync && window.fbSync.isReady()) {
+          const cloudPin = await window.fbSync.fetchMemberPin(m.id);
+          if (cloudPin !== null) {
+            storedPin = cloudPin;
+            if (cloudPin) memberPasswords[m.id] = cloudPin;
+            else delete memberPasswords[m.id];
+          }
+        }
+        if (!storedPin) {
           if (pass.length < 4) {
             showToast("প্রথমবার লগ ইনের জন্য কমপক্ষে ৪ অক্ষরের নতুন পিন দিন।");
             return;
           }
-          memberPasswords[m.id] = pass;
+          const hashed = "H$" + hashPin("member:" + m.id, pass);
+          memberPasswords[m.id] = hashed;
+          m.hasPin = true;
           saveData();
+          if (window.fbSync && window.fbSync.isReady()) {
+            window.fbSync.saveMemberPin(m.id, hashed, m);
+          }
           showToast("নতুন পিন সেট হয়েছে!");
-        } else if (memberPasswords[m.id] !== pass) {
+        } else if (!verifyPinValue(storedPin, "member:" + m.id, pass)) {
           showToast("পিন ভুল হয়েছে!");
           return;
+        } else if (!storedPin.startsWith("H$")) {
+          const hashed = "H$" + hashPin("member:" + m.id, pass);
+          memberPasswords[m.id] = hashed;
+          m.hasPin = true;
+          saveData();
+          if (window.fbSync && window.fbSync.isReady()) window.fbSync.saveMemberPin(m.id, hashed, m);
         }
         currentUser = { role: "member", name: m.name, id: m.id };
         document.getElementById("loginScreen").style.display = "none";
@@ -9065,7 +9193,7 @@
         <div class="stat-card"><div class="label">মোট বকেয়া (Due)</div><div class="value">৳ ${totalDue.toLocaleString()}</div></div>
         <div class="stat-card"><div class="label">মোট প্রফিট</div><div class="value">৳ ${totalProfit.toLocaleString()}</div></div>
       `;
-      if (currentUser.role === "member") {
+      if (currentUser.role === "member" && list.length) {
         const m = list[0];
         const d25 = (m.dates2025 || []).map(d => `<span class="date-chip">${d}</span>`).join("") || "কোনো জমা নেই";
         const d26 = (m.dates2026 || []).map(d => `<span class="date-chip">${d}</span>`).join("") || "কোনো জমা নেই";
@@ -9077,10 +9205,21 @@
       }
     }
 
+    function shouldShow2027Column() {
+      const todayYr = new Date().getFullYear();
+      const calcYr = Number((document.getElementById("calcDate").value || "").slice(0, 4)) || todayYr;
+      const hasExtraMember = members.some(m => getExtraYearDeposits(m) > 0);
+      const hasExtraTx = transactions.some(tx => Number(tx.year) >= 2027);
+      return todayYr >= 2027 || calcYr >= 2027 || hasExtraMember || hasExtraTx;
+    }
+
     function renderSummaryTable() {
       const expectedMonths = getExpectedMonthsFromDate(document.getElementById("calcDate").value);
       const q = (document.getElementById("searchInput").value || "").toLowerCase();
       const sf = document.getElementById("statusFilter").value;
+      const show2027 = shouldShow2027Column();
+      const col27Header = document.getElementById("colHeader2027");
+      if (col27Header) col27Header.style.display = show2027 ? "" : "none";
       const rows = getVisibleMembers().map(m => ({ m, c: calculateMemberStatus(m, expectedMonths) })).filter(({ m, c }) => {
         if (currentUser.role === "member") return true;
         const matchQ = m.name.toLowerCase().includes(q) || m.id.toLowerCase().includes(q) || m.village.toLowerCase().includes(q);
@@ -9098,24 +9237,26 @@
         sumPaidInst += c.paidInstallments;
         sumDue += (c.dueAmount === "All Paid" ? 0 : c.dueAmount);
         sumProfit += c.profit;
+        const col27Cell = show2027 ? `<td class="num">${extraDep.toLocaleString()}</td>` : "";
         return `
         <tr>
-          <td>${m.id}</td><td>${m.name}</td><td>${m.village}</td><td class="num">${m.shares}</td>
+          <td>${escapeHtmlAttr(m.id)}</td><td>${escapeHtmlAttr(m.name)}</td><td>${escapeHtmlAttr(m.village)}</td><td class="num">${m.shares}</td>
           <td class="num">${Number(m.deposit2025).toLocaleString()}</td><td class="num">${Number(m.deposit2026).toLocaleString()}</td>
-          <td class="num">${extraDep.toLocaleString()}</td>
+          ${col27Cell}
           <td class="num"><strong>${c.totalPaid.toLocaleString()}</strong></td><td class="num">${c.expectedInstallments}</td>
           <td class="num">${c.paidInstallments}</td><td class="num">${c.dueAmount === "All Paid" ? "All Paid" : c.dueAmount.toLocaleString()}</td>
           <td>${renderBadge(c.status)}</td><td class="num"><strong>${c.profit.toLocaleString()}</strong></td>
         </tr>
       `;
       }).join("");
+      const col27Foot = show2027 ? `<td class="num">৳ ${sum2027.toLocaleString()}</td>` : "";
       document.getElementById("memberTableFoot").innerHTML = rows.length ? `
         <tr style="background:#f1f5f9;font-weight:800;">
           <td colspan="3">মোট (${rows.length} জন)</td>
           <td class="num">${sumShares}</td>
           <td class="num">৳ ${sum2025.toLocaleString()}</td>
           <td class="num">৳ ${sum2026.toLocaleString()}</td>
-          <td class="num">৳ ${sum2027.toLocaleString()}</td>
+          ${col27Foot}
           <td class="num">৳ ${sumPaid.toLocaleString()}</td>
           <td class="num"></td>
           <td class="num">${Number(sumPaidInst.toFixed(2)).toLocaleString()}</td>
@@ -9148,6 +9289,7 @@
       if (!existing) {
         customMethods.push(finalName);
         saveData();
+        syncSettingsCloud();
       }
       populateMemberDropdowns();
       if (selectInForm) {
@@ -9168,6 +9310,7 @@
       if (!tx) return;
       tx.method = newMethod;
       saveData();
+      syncTxYearCloud(tx.year);
       renderDetailedTab();
       showToast(`${tx.memberName}-এর মাধ্যম "${newMethod}" সেভ হয়েছে।`);
     };
@@ -9186,7 +9329,7 @@
         sumDue += (c.dueAmount === "All Paid" ? 0 : c.dueAmount);
         sumProfit += c.profit;
         return `<tr>
-          <td>${m.id}</td><td>${m.name}</td><td>${m.lastDepositDate || "-"}</td>
+          <td>${escapeHtmlAttr(m.id)}</td><td>${escapeHtmlAttr(m.name)}</td><td>${escapeHtmlAttr(m.lastDepositDate || "-")}</td>
           <td class="num"><strong>${c.totalPaid.toLocaleString()}</strong></td>
           <td class="num">${c.dueAmount === "All Paid" ? "All Paid" : c.dueAmount.toLocaleString()}</td>
           <td>${renderBadge(c.status)}</td><td class="num"><strong>${c.profit.toLocaleString()}</strong></td>
@@ -9202,9 +9345,15 @@
         </tr>
       ` : "";
 
+      const show2027 = shouldShow2027Column();
+      const methodCol27Header = document.getElementById("methodColHeader2027");
+      if (methodCol27Header) methodCol27Header.style.display = show2027 ? "" : "none";
+      const isMemberUser = currentUser && currentUser.role === "member";
+      const getVisibleTxMethod = (tx) => isMemberUser ? "Bank" : ((tx.method && tx.method !== "Excel Record") ? tx.method.trim() : "");
+
       const txRows = getVisibleTransactions().filter(tx => {
         if (currentUser.role === "admin" && mf !== "ALL" && tx.memberId !== mf) return false;
-        const displayMethod = (tx.method && tx.method !== "Excel Record") ? tx.method.trim() : "";
+        const displayMethod = getVisibleTxMethod(tx);
         if (mtf !== "ALL" && displayMethod !== mtf) return false;
         if (!sq) return true;
         return (tx.memberName || "").toLowerCase().includes(sq) || (tx.date || "").toLowerCase().includes(sq) || (tx.excelDate || "").toLowerCase().includes(sq) || displayMethod.toLowerCase().includes(sq);
@@ -9212,7 +9361,7 @@
       const methodMap = {};
       let grandTxCount = 0, grand2025 = 0, grand2026 = 0, grand2027 = 0, grandTotal = 0;
       txRows.forEach(tx => {
-        const rawMethod = (tx.method && tx.method !== "Excel Record") ? tx.method.trim() : "";
+        const rawMethod = getVisibleTxMethod(tx);
         const mKey = rawMethod || "অনির্ধারিত";
         const amt = Number(tx.amount) || 0;
         const yr = Number(tx.year);
@@ -9226,25 +9375,28 @@
         grandTotal += amt;
       });
       const methodList = Object.values(methodMap).sort((a, b) => b.total - a.total);
+      const methodEmptyCols = show2027 ? 7 : 6;
       document.getElementById("methodSummaryBody").innerHTML = methodList.length ? methodList.map(item => {
         const pct = grandTotal > 0 ? ((item.total / grandTotal) * 100).toFixed(1) : "0.0";
+        const m27Cell = show2027 ? `<td class="num">${item.y2027.toLocaleString()}</td>` : "";
         return `<tr>
-          <td><strong>${item.method}</strong></td>
+          <td><strong>${escapeHtmlAttr(item.method)}</strong></td>
           <td class="num">${item.count}</td>
           <td class="num">${item.y2025.toLocaleString()}</td>
           <td class="num">${item.y2026.toLocaleString()}</td>
-          <td class="num">${item.y2027.toLocaleString()}</td>
+          ${m27Cell}
           <td class="num"><strong>৳ ${item.total.toLocaleString()}</strong></td>
           <td class="num">${pct}%</td>
         </tr>`;
-      }).join("") : `<tr><td colspan="7" style="text-align:center;color:var(--muted);">কোনো লেনদেন পাওয়া যায়নি</td></tr>`;
+      }).join("") : `<tr><td colspan="${methodEmptyCols}" style="text-align:center;color:var(--muted);">কোনো লেনদেন পাওয়া যায়নি</td></tr>`;
+      const m27Foot = show2027 ? `<td class="num">৳ ${grand2027.toLocaleString()}</td>` : "";
       document.getElementById("methodSummaryFoot").innerHTML = methodList.length ? `
         <tr style="background:#f1f5f9;font-weight:800;">
           <td>মোট (${methodList.length} টি মাধ্যম)</td>
           <td class="num">${grandTxCount}</td>
           <td class="num">৳ ${grand2025.toLocaleString()}</td>
           <td class="num">৳ ${grand2026.toLocaleString()}</td>
-          <td class="num">৳ ${grand2027.toLocaleString()}</td>
+          ${m27Foot}
           <td class="num">৳ ${grandTotal.toLocaleString()}</td>
           <td class="num">100%</td>
         </tr>
@@ -9252,18 +9404,18 @@
 
       const allMethods = getMethodOptionsList();
       document.getElementById("ledgerTableBody").innerHTML = txRows.map(tx => {
-        const displayMethod = (tx.method && tx.method !== "Excel Record") ? tx.method.trim() : "";
+        const displayMethod = getVisibleTxMethod(tx);
         const methodCell = currentUser.role === "admin"
-          ? `<select style="padding:4px 6px;font-size:0.84rem;min-width:115px;" onchange="updateTransactionMethod('${tx.txId}', this.value)">${
+          ? `<select style="padding:4px 6px;font-size:0.84rem;min-width:115px;" onchange="updateTransactionMethod('${escapeHtmlAttr(tx.txId)}', this.value)">${
               (!displayMethod ? '<option value="" selected>-- বাছাই করুন --</option>' : '') +
               allMethods.map(opt => `<option value="${escapeHtmlAttr(opt)}"${displayMethod === opt ? ' selected' : ''}>${escapeHtmlAttr(opt)}</option>`).join("")
             }</select>`
-          : displayMethod;
+          : escapeHtmlAttr(displayMethod);
         return `<tr>
-          <td>${tx.date}</td><td>${tx.excelDate || "-"}</td><td>${tx.memberId}</td><td>${tx.memberName}</td>
+          <td>${escapeHtmlAttr(tx.date)}</td><td>${escapeHtmlAttr(tx.excelDate || "-")}</td><td>${escapeHtmlAttr(tx.memberId)}</td><td>${escapeHtmlAttr(tx.memberName)}</td>
           <td>${tx.year}</td><td>${methodCell}</td><td class="num">${Number(tx.amount).toLocaleString()}</td>
           <td class="no-print admin-only" style="display:${currentUser.role === "admin" ? "" : "none"}">
-            <button class="btn btn-danger" onclick="deleteTransaction('${tx.txId}')">মুছুন</button>
+            <button class="btn btn-danger" onclick="deleteTransaction('${escapeHtmlAttr(tx.txId)}')">মুছুন</button>
           </td>
         </tr>`;
       }).join("");
@@ -9272,17 +9424,46 @@
     function renderAdminUsers() {
       document.getElementById("adminUsersBody").innerHTML = members.map(m => `
         <tr>
-          <td>${m.id}</td><td>${m.name}</td><td>${m.village}</td><td>${m.phone}</td>
-          <td class="num"><input type="number" min="1" step="1" value="${m.shares}" style="width:68px;padding:4px 6px;" onchange="updateMemberShares('${m.id}', this.value)" /></td>
-          <td class="num"><input type="number" value="${m.excelProfit || 0}" style="width:90px;padding:4px 6px;" onchange="updateMemberProfit('${m.id}', this.value)" /></td>
-          <td>${memberPasswords[m.id] ? '<span class="badge badge-ok">সেট করা আছে</span>' : '<span class="badge badge-warn">সেট করা নেই</span>'}</td>
+          <td>${escapeHtmlAttr(m.id)}</td><td>${escapeHtmlAttr(m.name)}</td><td>${escapeHtmlAttr(m.village)}</td><td>${escapeHtmlAttr(m.phone)}</td>
+          <td class="num"><input type="number" min="1" step="1" value="${m.shares}" style="width:68px;padding:4px 6px;" onchange="updateMemberShares('${escapeHtmlAttr(m.id)}', this.value)" /></td>
+          <td class="num"><input type="number" min="0" value="${m.excelProfit || 0}" style="width:90px;padding:4px 6px;" onchange="updateMemberProfit('${escapeHtmlAttr(m.id)}', this.value)" /></td>
+          <td>${(m.hasPin || memberPasswords[m.id]) ? '<span class="badge badge-ok">সেট করা আছে</span>' : '<span class="badge badge-warn">সেট করা নেই</span>'}</td>
           <td class="no-print">
-            <button class="btn btn-outline" style="padding:4px 8px;font-size:0.78rem;" onclick="editMemberInfo('${m.id}')">✏️ এডিট</button>
-            <button class="btn btn-outline" style="padding:4px 8px;font-size:0.78rem;" onclick="resetMemberPassword('${m.id}')">🔑 পিন রিসেট</button>
-            <button class="btn btn-danger" onclick="deleteMember('${m.id}')">মুছুন</button>
+            <button class="btn btn-outline" style="padding:4px 8px;font-size:0.78rem;" onclick="editMemberInfo('${escapeHtmlAttr(m.id)}')">✏️ এডিট</button>
+            <button class="btn btn-outline" style="padding:4px 8px;font-size:0.78rem;" onclick="resetMemberPassword('${escapeHtmlAttr(m.id)}')">🔑 পিন রিসেট</button>
+            <button class="btn btn-danger" onclick="deleteMember('${escapeHtmlAttr(m.id)}')">মুছুন</button>
           </td>
         </tr>
       `).join("");
+    }
+
+    function rebuildMemberMetadataFromTransactions(m) {
+      if (!m) return;
+      const mTx = transactions
+        .filter(t => t.memberId === m.id)
+        .slice()
+        .sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+      m.dates2025 = [];
+      m.dates2026 = [];
+      m.datesByYear = {};
+      mTx.forEach(t => {
+        const yr = Number(t.year);
+        const label = t.excelDate || t.date;
+        if (yr === 2025) m.dates2025.push(label);
+        else if (yr === 2026) m.dates2026.push(label);
+        else {
+          m.datesByYear[yr] = m.datesByYear[yr] || [];
+          m.datesByYear[yr].push(label);
+        }
+      });
+      if (mTx.length) {
+        const last = mTx[mTx.length - 1];
+        m.lastDepositDate = last.date || "-";
+        m.lastDepositAmount = Number(last.amount) || 0;
+      } else {
+        m.lastDepositDate = "-";
+        m.lastDepositAmount = 0;
+      }
     }
 
     window.updateMemberShares = function(id, val) {
@@ -9291,6 +9472,7 @@
       const n = Math.max(1, parseInt(val, 10) || 1);
       m.shares = n;
       saveData();
+      syncMemberCloud(m);
       renderAll();
       showToast(`${m.name}-এর শেয়ার সংখ্যা ${n} সেভ হয়েছে।`);
     };
@@ -9298,8 +9480,9 @@
     window.updateMemberProfit = function(id, val) {
       const m = members.find(x => x.id === id);
       if (!m) return;
-      m.excelProfit = Number(val) || 0;
+      m.excelProfit = Math.max(0, Number(val) || 0);
       saveData();
+      syncMemberCloud(m);
       renderAll();
       showToast(`${m.name}-এর প্রফিট ${m.excelProfit}৳ সেভ হয়েছে।`);
     };
@@ -9317,18 +9500,22 @@
       m.name = newName.trim() || m.name;
       m.village = newVillage.trim() || m.village;
       m.phone = newPhone.trim() || m.phone;
-      m.shares = Number(newShares) || m.shares;
-      m.deposit2025 = Number(newDep25) || 0;
-      m.deposit2026 = Number(newDep26) || 0;
-      m.excelProfit = Number(newProfit) || 0;
+      m.shares = Math.max(1, parseInt(newShares, 10) || m.shares);
+      m.deposit2025 = Math.max(0, Number(newDep25) || 0);
+      m.deposit2026 = Math.max(0, Number(newDep26) || 0);
+      m.excelProfit = Math.max(0, Number(newProfit) || 0);
       saveData();
+      syncMemberCloud(m);
       renderAll();
       showToast(`${m.name}-এর তথ্য আপডেট হয়েছে।`);
     };
 
     window.resetMemberPassword = function(id) {
       delete memberPasswords[id];
+      const m = members.find(x => x.id === id);
+      if (m) m.hasPin = false;
       saveData();
+      if (window.fbSync && window.fbSync.isReady()) window.fbSync.resetMemberPin(id, m);
       renderAdminUsers();
       showToast("সদস্যের পিন রিসেট হয়েছে। সে নতুন পিন সেট করতে পারবে।");
     };
@@ -9337,6 +9524,7 @@
       if (!confirm("সদস্যকে মুছে ফেলতে চান?")) return;
       members = members.filter(m => m.id !== id);
       saveData();
+      if (window.fbSync && window.fbSync.isReady()) window.fbSync.deleteMember(id);
       renderAll();
     };
 
@@ -9354,7 +9542,10 @@
         }
       }
       transactions.splice(idx, 1);
+      if (m) rebuildMemberMetadataFromTransactions(m);
       saveData();
+      if (m) syncMemberCloud(m);
+      syncTxYearCloud(tx.year);
       renderAll();
       showToast("লেনদেন মুছে ফেলা হয়েছে।");
     };
@@ -9369,15 +9560,16 @@
       const prevLed = ledSel.value;
       const prevMethod = ledMethodSel.value;
       const methodsList = getMethodOptionsList();
+      const visibleFilterMethods = (currentUser && currentUser.role === "member") ? ["Bank"] : methodsList;
       depSel.innerHTML = members.map(m => `<option value="${m.id}">${m.name} (${m.id})</option>`).join("");
       depMethodSel.innerHTML = methodsList.map(opt => `<option value="${escapeHtmlAttr(opt)}">${escapeHtmlAttr(opt)}</option>`).join("")
         + `<option value="__NEW__">➕ নতুন মাধ্যম যোগ করুন...</option>`;
       ledSel.innerHTML = `<option value="ALL">সকল সদস্য</option>` + members.map(m => `<option value="${m.id}">${m.name} (${m.id})</option>`).join("");
-      ledMethodSel.innerHTML = `<option value="ALL">সকল মাধ্যম</option>` + methodsList.map(opt => `<option value="${escapeHtmlAttr(opt)}">${escapeHtmlAttr(opt)}</option>`).join("");
+      ledMethodSel.innerHTML = `<option value="ALL">সকল মাধ্যম</option>` + visibleFilterMethods.map(opt => `<option value="${escapeHtmlAttr(opt)}">${escapeHtmlAttr(opt)}</option>`).join("");
       if (prevDep) depSel.value = prevDep;
       if (prevDepMethod && (methodsList.includes(prevDepMethod) || prevDepMethod === "__NEW__")) depMethodSel.value = prevDepMethod;
       if (prevLed) ledSel.value = prevLed;
-      if (prevMethod) ledMethodSel.value = prevMethod;
+      if (prevMethod && (prevMethod === "ALL" || visibleFilterMethods.includes(prevMethod))) ledMethodSel.value = prevMethod;
     }
 
     function toggleNewMethodBox(forceShow) {
@@ -9465,18 +9657,23 @@
       }
       const m = members.find(x => x.id === id);
       if (!m) return;
+      if (!amount || amount <= 0) { showToast("সঠিক জমার পরিমাণ দিন!"); return; }
       if (year === 2025) m.deposit2025 += amount;
       else if (year === 2026) m.deposit2026 += amount;
       else {
         m.extraDeposits = m.extraDeposits || {};
         m.extraDeposits[year] = (Number(m.extraDeposits[year]) || 0) + amount;
       }
-      m.lastDepositDate = date;
-      m.lastDepositAmount = amount;
+      if (!m.lastDepositDate || m.lastDepositDate === "-" || date >= m.lastDepositDate) {
+        m.lastDepositDate = date;
+        m.lastDepositAmount = amount;
+      }
       const dp = date.split("-").map(Number);
       const dObj = (dp.length === 3) ? new Date(dp[0], dp[1] - 1, dp[2]) : new Date(date);
       const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
       const excelDate = `${String(dObj.getDate()).padStart(2,"0")}-${months[dObj.getMonth()]}-${String(dObj.getFullYear()).slice(-2)}`;
+      m.dates2025 = m.dates2025 || [];
+      m.dates2026 = m.dates2026 || [];
       if (year === 2025) m.dates2025.push(excelDate);
       else if (year === 2026) m.dates2026.push(excelDate);
       else {
@@ -9484,28 +9681,50 @@
         m.datesByYear[year] = m.datesByYear[year] || [];
         m.datesByYear[year].push(excelDate);
       }
-      transactions.unshift({ txId: "TX-" + Date.now(), date, excelDate, memberId: m.id, memberName: m.name, year, method, amount });
+      transactions.unshift({ txId: "TX-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6), date, excelDate, memberId: m.id, memberName: m.name, year, method, amount });
+      transactions.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
       saveData();
+      syncMemberCloud(m);
+      syncTxYearCloud(year);
       document.getElementById("depAmount").value = "";
       renderAll();
       showToast("জমা সফলভাবে সেভ হয়েছে!");
     });
 
-    document.getElementById("adminChangePassForm").addEventListener("submit", (e) => {
+    document.getElementById("adminChangePassForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (document.getElementById("adminOldPass").value !== getAdminPass()) { showToast("বর্তমান পিন ভুল!"); return; }
-      localStorage.setItem(STORAGE_KEY_ADMIN_PASS, document.getElementById("adminNewPass").value);
+      const oldVal = document.getElementById("adminOldPass").value;
+      const newVal = document.getElementById("adminNewPass").value;
+      let cloudAdminHash = null;
+      if (window.fbSync && window.fbSync.isReady()) {
+        cloudAdminHash = await window.fbSync.fetchAdminHash();
+      }
+      const ok = cloudAdminHash
+        ? (cloudAdminHash === ("H$" + hashPin("admin", oldVal)))
+        : verifyPinValue(getAdminPass(), "admin", oldVal);
+      if (!ok) { showToast("বর্তমান পিন ভুল!"); return; }
+      const newHash = "H$" + hashPin("admin", newVal);
+      localStorage.setItem(STORAGE_KEY_ADMIN_PASS, newHash);
+      if (window.fbSync && window.fbSync.isReady()) {
+        await window.fbSync.saveAdminHash(newHash);
+      }
       e.target.reset();
       showToast("অ্যাডমিন পিন পরিবর্তন হয়েছে!");
     });
 
-    document.getElementById("memberChangePassForm").addEventListener("submit", (e) => {
+    document.getElementById("memberChangePassForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const np = document.getElementById("memberNewPass").value;
       const cp = document.getElementById("memberConfirmPass").value;
       if (np !== cp) { showToast("পিন মিলছে না!"); return; }
-      memberPasswords[currentUser.id] = np;
+      const hashed = "H$" + hashPin("member:" + currentUser.id, np);
+      memberPasswords[currentUser.id] = hashed;
+      const m = members.find(x => x.id === currentUser.id);
+      if (m) m.hasPin = true;
       saveData();
+      if (window.fbSync && window.fbSync.isReady()) {
+        await window.fbSync.saveMemberPin(currentUser.id, hashed, m);
+      }
       e.target.reset();
       showToast("আপনার পিন আপডেট হয়েছে!");
     });
@@ -9514,7 +9733,7 @@
       e.preventDefault();
       const id = document.getElementById("newUserId").value.trim();
       if (members.some(m => m.id === id)) { showToast("এই আইডি ইতিমধ্যে আছে!"); return; }
-      members.push({
+      const newMember = {
         id,
         name: document.getElementById("newUserName").value.trim(),
         village: document.getElementById("newUserVillage").value.trim(),
@@ -9522,9 +9741,11 @@
         shares: Number(document.getElementById("newUserShares").value) || 1,
         deposit2025: 0, deposit2026: 0,
         role: document.getElementById("newUserRole").value,
-        lastDepositDate: "-", lastDepositAmount: 0, excelProfit: 0, dates2025: [], dates2026: []
-      });
+        lastDepositDate: "-", lastDepositAmount: 0, excelProfit: 0, dates2025: [], dates2026: [], hasPin: false
+      };
+      members.push(newMember);
       saveData();
+      syncMemberCloud(newMember);
       e.target.reset();
       renderAll();
       showToast("নতুন সদস্য যুক্ত হয়েছে!");
@@ -9557,6 +9778,7 @@
       if (!amt || amt <= 0) { showToast("সঠিক কিস্তির পরিমাণ লিখুন!"); return; }
       yearlyRates[String(y)] = amt;
       saveData();
+      syncSettingsCloud();
       document.getElementById("rateAmountInput").value = "";
       renderAll();
       showToast(`${y} সালের প্রতি শেয়ার কিস্তির হার ৳ ${amt.toLocaleString()} সেভ হয়েছে!`);
@@ -9614,6 +9836,360 @@
       document.getElementById(id).addEventListener("input", renderAll);
       document.getElementById(id).addEventListener("change", renderAll);
     });
+
+    window.__portalBridge = {
+      hashPin,
+      applyCloudMembers(cloudMembers) {
+        if (!Array.isArray(cloudMembers) || !cloudMembers.length) return;
+        const orderMap = {};
+        defaultMembers.forEach((dm, i) => { orderMap[dm.id] = i; });
+        cloudMembers.sort((a, b) => {
+          const ia = Object.prototype.hasOwnProperty.call(orderMap, a.id) ? orderMap[a.id] : 99999;
+          const ib = Object.prototype.hasOwnProperty.call(orderMap, b.id) ? orderMap[b.id] : 99999;
+          if (ia !== ib) return ia - ib;
+          return String(a.name || "").localeCompare(String(b.name || ""));
+        });
+        members = cloudMembers;
+        saveData();
+        if (currentUser) renderAll();
+      },
+      applyCloudTransactions(cloudTxList) {
+        if (!Array.isArray(cloudTxList)) return;
+        cloudTxList.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+        transactions = cloudTxList;
+        saveData();
+        if (currentUser) renderAll();
+      },
+      applyCloudSettings(cfg) {
+        if (!cfg) return;
+        if (Array.isArray(cfg.customMethods)) customMethods = cfg.customMethods;
+        if (cfg.yearlyRates && typeof cfg.yearlyRates === "object") yearlyRates = cfg.yearlyRates;
+        saveData();
+        if (currentUser) renderAll();
+      },
+      getStats() {
+        return { membersCount: members.length, txCount: transactions.length };
+      }
+    };
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
+      collection, doc, getDoc, getDocs, setDoc, deleteDoc, writeBatch, onSnapshot
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDwhOH0L9zXsvwPOrULyzKOSkfjfshkSRY",
+      authDomain: "bondhon-foundation2025.firebaseapp.com",
+      projectId: "bondhon-foundation2025",
+      storageBucket: "bondhon-foundation2025.firebasestorage.app",
+      messagingSenderId: "259677464879",
+      appId: "1:259677464879:web:15b105513b73527aefd9da"
+    };
+
+    const safeMemberDocId = (id) => String(id || "").trim().replace(/\//g, "_").replace(/[^A-Za-z0-9_-]/g, "_");
+
+    function sanitizeMember(m) {
+      const obj = {
+        id: String(m.id || "").slice(0, 30),
+        name: String(m.name || "").slice(0, 120),
+        village: String(m.village || "").slice(0, 120),
+        phone: String(m.phone || "").slice(0, 40),
+        shares: Math.max(1, Number(m.shares) || 1),
+        deposit2025: Math.max(0, Number(m.deposit2025) || 0),
+        deposit2026: Math.max(0, Number(m.deposit2026) || 0),
+        role: ["সাধারণ ইউজার", "ক্যাশিয়ার", "অ্যাডমিন"].includes(m.role) ? m.role : "সাধারণ ইউজার",
+        lastDepositDate: String(m.lastDepositDate || "-").slice(0, 20),
+        lastDepositAmount: Math.max(0, Number(m.lastDepositAmount) || 0),
+        excelProfit: Math.max(0, Number(m.excelProfit) || 0),
+        dates2025: Array.isArray(m.dates2025) ? m.dates2025.map(String) : [],
+        dates2026: Array.isArray(m.dates2026) ? m.dates2026.map(String) : [],
+        hasPin: Boolean(m.hasPin),
+        updatedAt: Date.now()
+      };
+      if (typeof m.excelMarginPct === "number" && !isNaN(m.excelMarginPct) && m.excelMarginPct >= 0) {
+        obj.excelMarginPct = m.excelMarginPct;
+      }
+      if (m.extraDeposits && typeof m.extraDeposits === "object" && Object.keys(m.extraDeposits).length) {
+        obj.extraDeposits = m.extraDeposits;
+      }
+      if (m.datesByYear && typeof m.datesByYear === "object" && Object.keys(m.datesByYear).length) {
+        obj.datesByYear = m.datesByYear;
+      }
+      return obj;
+    }
+
+    function setCloudStatus(badgeText, detailHtml, colorBg) {
+      const badge = document.getElementById("cloudSyncBadge");
+      const loginBox = document.getElementById("loginCloudStatus");
+      const detail = document.getElementById("cloudStatusDetail");
+      if (badge) badge.textContent = badgeText;
+      if (loginBox) {
+        loginBox.innerHTML = detailHtml;
+        if (colorBg) loginBox.style.background = colorBg;
+      }
+      if (detail) {
+        detail.innerHTML = detailHtml;
+        if (colorBg) detail.style.background = colorBg;
+      }
+    }
+
+    let app, auth, db;
+    let ready = false;
+    let seededCloud = false;
+    let seedingPromise = null;
+
+    try {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      try {
+        db = initializeFirestore(app, {
+          localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+        });
+      } catch (_) {
+        db = getFirestore(app);
+      }
+
+      try {
+        await signInAnonymously(auth);
+      } catch (authErr) {
+        console.warn("Firebase anonymous auth fallback:", authErr.code || authErr.message);
+      }
+
+      ready = true;
+      setCloudStatus("🟡 সিংক চালু হচ্ছে...", "প্রজেক্ট: <strong>bondhon-foundation2025</strong> — Firestore সার্ভার থেকে ডাটা লোড হচ্ছে...", "#eff6ff");
+
+      onSnapshot(doc(db, "bf_config", "portal_settings"), (snap) => {
+        if (snap.exists()) {
+          seededCloud = Boolean(snap.data().seededFromExcel);
+          window.__portalBridge.applyCloudSettings(snap.data());
+        }
+      }, (err) => {
+        handleFirestoreError(err);
+      });
+
+      onSnapshot(collection(db, "bf_members"), (snap) => {
+        if (!snap.empty) {
+          const list = [];
+          snap.forEach(d => list.push(d.data()));
+          window.__portalBridge.applyCloudMembers(list);
+          const stats = window.__portalBridge.getStats();
+          setCloudStatus("🟢 লাইভ সিংক", `🟢 <strong>Firebase Cloud Connected</strong> (bondhon-foundation2025) — ${stats.membersCount} জন সদস্য, ${stats.txCount}টি লেনদেন রিয়েল-টাইম সিংক চালু আছে।`, "#f0fdf4");
+        } else {
+          setCloudStatus("🟡 খালি ডাটাবেস", "🟡 Firebase সংযুক্ত আছে, কিন্তু ক্লাউড ডাটাবেস এখনো খালি। <strong>অ্যাডমিন</strong> লগ ইন করলে স্বয়ংক্রিয়ভাবে ডাটা ক্লাউডে আপলোড হবে।", "#fefce8");
+        }
+      }, (err) => {
+        handleFirestoreError(err);
+      });
+
+      onSnapshot(collection(db, "bf_tx_years"), (snap) => {
+        if (!snap.empty) {
+          const allTx = [];
+          snap.forEach(d => {
+            const items = d.data().items;
+            if (Array.isArray(items)) allTx.push(...items);
+          });
+          window.__portalBridge.applyCloudTransactions(allTx);
+          const stats = window.__portalBridge.getStats();
+          setCloudStatus("🟢 লাইভ সিংক", `🟢 <strong>Firebase Cloud Connected</strong> (bondhon-foundation2025) — ${stats.membersCount} জন সদস্য, ${stats.txCount}টি লেনদেন রিয়েল-টাইম সিংক চালু আছে।`, "#f0fdf4");
+        }
+      }, (err) => {
+        handleFirestoreError(err);
+      });
+    } catch (initErr) {
+      setCloudStatus("🟠 অফলাইন/লোকাল", `🟠 লোকাল মোডে চলছে (ইন্টারনেট বা Firebase সেটআপ চেক করুন): ${initErr.message}`, "#fff7ed");
+    }
+
+    function handleFirestoreError(err) {
+      const code = err && err.code ? err.code : "";
+      if (code === "permission-denied") {
+        setCloudStatus("🔴 পারমিশন প্রয়োজন", "🔴 <strong>Firebase পারমিশন পাওয়া যায়নি।</strong> Firebase Console → Authentication-এ <strong>Anonymous</strong> চালু করুন এবং Firestore Rules পাবলিশ করুন। আপাতত লোকাল মোডে কাজ চলছে।", "#fef2f2");
+      } else {
+        setCloudStatus("🟠 সিংক ত্রুটি", `🟠 Firebase সংযোগ সমস্যা (${code || err.message}) — লোকাল ডাটা থেকে চলছে।`, "#fff7ed");
+      }
+    }
+
+    window.fbSync = {
+      isReady: () => ready && Boolean(db),
+      async saveMember(m) {
+        if (!ready || !db || !m) return;
+        try {
+          if (seedingPromise) await seedingPromise;
+          await setDoc(doc(db, "bf_members", safeMemberDocId(m.id)), sanitizeMember(m));
+        } catch (err) { handleFirestoreError(err); }
+      },
+      async deleteMember(id) {
+        if (!ready || !db) return;
+        try {
+          if (seedingPromise) await seedingPromise;
+          const sid = safeMemberDocId(id);
+          await deleteDoc(doc(db, "bf_members", sid));
+          await deleteDoc(doc(db, "bf_member_pins", sid));
+        } catch (err) { handleFirestoreError(err); }
+      },
+      async saveTxYear(year, items) {
+        if (!ready || !db) return;
+        try {
+          if (seedingPromise) await seedingPromise;
+          const yr = Number(year);
+          await setDoc(doc(db, "bf_tx_years", String(yr)), {
+            year: yr,
+            items: Array.isArray(items) ? items : [],
+            updatedAt: Date.now()
+          });
+        } catch (err) { handleFirestoreError(err); }
+      },
+      async saveSettings(cfg) {
+        if (!ready || !db) return;
+        try {
+          if (seedingPromise) await seedingPromise;
+          await setDoc(doc(db, "bf_config", "portal_settings"), {
+            customMethods: Array.isArray(cfg.customMethods) ? cfg.customMethods : [],
+            yearlyRates: cfg.yearlyRates || { "2025": 1000, "2026": 1500 },
+            seededFromExcel: true,
+            updatedAt: Date.now()
+          });
+        } catch (err) { handleFirestoreError(err); }
+      },
+      async fetchMemberPin(id) {
+        if (!ready || !db) return null;
+        try {
+          const snap = await getDoc(doc(db, "bf_member_pins", safeMemberDocId(id)));
+          return snap.exists() ? (snap.data().pinHash || "") : "";
+        } catch (_) { return null; }
+      },
+      async saveMemberPin(id, pinHash, memberObj) {
+        if (!ready || !db) return;
+        try {
+          const sid = safeMemberDocId(id);
+          await setDoc(doc(db, "bf_member_pins", sid), {
+            memberId: String(id),
+            pinHash: String(pinHash),
+            updatedAt: Date.now()
+          });
+          if (memberObj) {
+            await setDoc(doc(db, "bf_members", sid), sanitizeMember(Object.assign({}, memberObj, { hasPin: true })));
+          }
+        } catch (err) { handleFirestoreError(err); }
+      },
+      async resetMemberPin(id, memberObj) {
+        if (!ready || !db) return;
+        try {
+          const sid = safeMemberDocId(id);
+          await deleteDoc(doc(db, "bf_member_pins", sid));
+          if (memberObj) {
+            await setDoc(doc(db, "bf_members", sid), sanitizeMember(Object.assign({}, memberObj, { hasPin: false })));
+          }
+        } catch (err) { handleFirestoreError(err); }
+      },
+      async fetchAdminHash() {
+        if (!ready || !db) return null;
+        try {
+          const snap = await getDoc(doc(db, "bf_config", "admin_auth"));
+          return snap.exists() ? (snap.data().passHash || "") : "";
+        } catch (_) { return null; }
+      },
+      async saveAdminHash(passHash) {
+        if (!ready || !db) return;
+        try {
+          await setDoc(doc(db, "bf_config", "admin_auth"), {
+            passHash: String(passHash),
+            updatedAt: Date.now()
+          });
+        } catch (err) { handleFirestoreError(err); }
+      },
+      async pullAll() {
+        if (!ready || !db) return;
+        try {
+          const [mSnap, tSnap, cfgSnap] = await Promise.all([
+            getDocs(collection(db, "bf_members")),
+            getDocs(collection(db, "bf_tx_years")),
+            getDoc(doc(db, "bf_config", "portal_settings"))
+          ]);
+          if (cfgSnap.exists()) window.__portalBridge.applyCloudSettings(cfgSnap.data());
+          if (!mSnap.empty) {
+            const list = [];
+            mSnap.forEach(d => list.push(d.data()));
+            window.__portalBridge.applyCloudMembers(list);
+          }
+          if (!tSnap.empty) {
+            const allTx = [];
+            tSnap.forEach(d => { if (Array.isArray(d.data().items)) allTx.push(...d.data().items); });
+            window.__portalBridge.applyCloudTransactions(allTx);
+          }
+        } catch (err) { handleFirestoreError(err); }
+      },
+      async seedIfEmpty(bundle) {
+        if (!ready || !db || seededCloud) return;
+        if (seedingPromise) return seedingPromise;
+        seedingPromise = (async () => {
+          try {
+            const cfgSnap = await getDoc(doc(db, "bf_config", "portal_settings"));
+            const mSnap = await getDocs(collection(db, "bf_members"));
+            if (cfgSnap.exists() || !mSnap.empty) {
+              seededCloud = true;
+              return;
+            }
+            await this.pushAll(bundle, true);
+          } catch (err) { handleFirestoreError(err); }
+        })();
+        try { await seedingPromise; } finally { seedingPromise = null; }
+      },
+      async pushAll(bundle, silent) {
+        if (!ready || !db) return;
+        try {
+          const batch = writeBatch(db);
+          bundle.members.forEach(m => {
+            const sid = safeMemberDocId(m.id);
+            const hasP = Boolean(m.hasPin || (bundle.memberPasswords && bundle.memberPasswords[m.id]));
+            batch.set(doc(db, "bf_members", sid), sanitizeMember(Object.assign({}, m, { hasPin: hasP })));
+            if (bundle.memberPasswords && bundle.memberPasswords[m.id]) {
+              const rawOrHash = String(bundle.memberPasswords[m.id]);
+              const ph = rawOrHash.startsWith("H$") ? rawOrHash : ("H$" + window.__portalBridge.hashPin("member:" + m.id, rawOrHash));
+              batch.set(doc(db, "bf_member_pins", sid), {
+                memberId: String(m.id),
+                pinHash: ph,
+                updatedAt: Date.now()
+              });
+            }
+          });
+          const byYear = {};
+          bundle.transactions.forEach(tx => {
+            const y = String(tx.year || 2026);
+            if (!byYear[y]) byYear[y] = [];
+            byYear[y].push(tx);
+          });
+          Object.keys(byYear).forEach(y => {
+            batch.set(doc(db, "bf_tx_years", y), {
+              year: Number(y),
+              items: byYear[y],
+              updatedAt: Date.now()
+            });
+          });
+          batch.set(doc(db, "bf_config", "portal_settings"), {
+            customMethods: bundle.customMethods || [],
+            yearlyRates: bundle.yearlyRates || { "2025": 1000, "2026": 1500 },
+            seededFromExcel: true,
+            updatedAt: Date.now()
+          });
+          if (bundle.adminPass) {
+            const ap = String(bundle.adminPass);
+            const ah = ap.startsWith("H$") ? ap : ("H$" + window.__portalBridge.hashPin("admin", ap));
+            batch.set(doc(db, "bf_config", "admin_auth"), { passHash: ah, updatedAt: Date.now() });
+          }
+          await batch.commit();
+          seededCloud = true;
+          setCloudStatus("🟢 লাইভ সিংক", `🟢 <strong>Firebase Cloud Connected</strong> (bondhon-foundation2025) — ${bundle.members.length} জন সদস্য ও ${bundle.transactions.length}টি লেনদেন ক্লাউডে সিংক হয়েছে।`, "#f0fdf4");
+          if (typeof window.showToast === "function" && !silent) window.showToast("সব ডাটা সফলভাবে Firebase ক্লাউডে আপলোড হয়েছে!");
+        } catch (err) {
+          handleFirestoreError(err);
+          if (typeof window.showToast === "function" && !silent) window.showToast("ক্লাউড আপলোড ব্যর্থ হয়েছে — Firebase Console সেটিংস দেখুন।");
+        }
+      }
+    };
   </script>
 </body>
 </html>
