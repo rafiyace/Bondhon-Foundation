@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#14532d" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Bondhon Foundation" />
-  <title>Bondhon Foundation — ৩৬ সদস্য ও ৩৭ শেয়ার অটো-হিসাব পোর্টাল (v7)</title>
+  <title>Bondhon Foundation — ৩৬ সদস্য ও ৩৭ শেয়ার অটো-হিসাব পোর্টাল (v8)</title>
   <link rel="icon" type="image/png" sizes="192x192" href="./logo-192.png" />
   <link rel="apple-touch-icon" href="./logo-512.png" />
   <link rel="manifest" href="./manifest.json" />
@@ -133,6 +133,14 @@
 
     .toast { position: fixed; bottom: 18px; right: 18px; background: #0f172a; color: #fff; padding: 11px 16px; border-radius: 10px; font-size: 0.88rem; display: none; z-index: 2000; }
 
+    /* Admin Edit Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 3000; overflow-y: auto; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: var(--surface); width: 100%; max-width: 680px; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25); padding: 18px 20px; max-height: 92vh; overflow-y: auto; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .modal-header h3 { color: var(--primary); font-size: 1.08rem; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
     @media (max-width: 768px) {
       body { padding: 6px; }
       header { padding: 12px 14px; border-radius: 10px; margin-bottom: 10px; gap: 8px; }
@@ -180,6 +188,79 @@
       header { background: #14532d !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 10px 14px; margin-bottom: 10px; }
     }
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style id="bf-theme">
+/* ===== Bondhon v8 theme (redesign) ===== */
+:root{--bg:#eef3f1;--surface:#fff;--primary:#0f5c4a;--primary-hover:#0b4a3b;--primary-light:#d9f2e8;--accent:#e9a23b;--text:#12202b;--muted:#5d6b76;--border:#e3e9ee;--radius:16px;--shadow:0 1px 2px rgba(16,40,50,.05),0 8px 24px rgba(16,40,50,.07)}
+body{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1100px 380px at 50% -120px,#cfeadf,transparent),var(--bg);padding:12px 14px 28px;-webkit-font-smoothing:antialiased}
+.container{max-width:1320px;margin:0 auto}
+.btn,.tab-btn,input,select{font-family:inherit}
+/* login */
+.login-screen{background:linear-gradient(135deg,#0f5c4a 0%,#127c7a 55%,#1b8fa6 100%);border-radius:24px;padding:20px}
+.login-card{position:relative;border:0;border-radius:24px;box-shadow:0 24px 60px rgba(5,40,40,.35);padding:30px 28px}
+.login-logo{border-radius:50%;box-shadow:0 8px 24px rgba(15,92,74,.25)}
+.login-card h1{font-weight:800;letter-spacing:.2px}
+.mode-btn{border-radius:12px;transition:.15s}
+.notice-box{border-radius:12px}
+/* header */
+header{background:linear-gradient(120deg,#0f5c4a,#127c7a 60%,#1b8fa6);border-radius:var(--radius);box-shadow:0 10px 28px rgba(15,92,74,.28);position:sticky;top:8px;z-index:50}
+.header-logo{border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.user-pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;backdrop-filter:blur(4px)}
+/* tabs */
+.tabs{background:var(--surface);padding:6px;border-radius:14px;box-shadow:var(--shadow);gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{border:0;background:transparent;border-radius:10px;white-space:nowrap;color:var(--muted);transition:.15s}
+.tab-btn:hover{background:var(--primary-light);color:var(--primary)}
+.tab-btn.active{background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(15,92,74,.3)}
+/* cards & panels */
+.panel,.table-wrap,.stat-card{border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.stat-card{position:relative;overflow:hidden;padding:16px 18px}
+.stat-card::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(var(--primary),#1b8fa6)}
+.stat-card:nth-child(2)::before{background:linear-gradient(#2f9e6b,#6cc89a)}
+.stat-card:nth-child(3)::before{background:linear-gradient(#e9a23b,#f3c97c)}
+.stat-card:nth-child(4)::before{background:linear-gradient(#6366f1,#a5b4fc)}
+.stat-card .value{font-size:1.5rem;letter-spacing:-.3px}
+.stat-card .value.neg{color:#b91c1c}
+.panel h2{font-weight:800}
+/* forms */
+.field input,.field select{border-radius:10px;padding:10px 12px;border:1px solid #d5dee5;transition:.15s}
+.field input:focus,.field select:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,92,74,.15)}
+.btn{border-radius:10px;transition:.15s}
+.btn-primary{box-shadow:0 4px 12px rgba(15,92,74,.25)}
+.btn:active{transform:translateY(1px)}
+/* tables */
+table{font-size:.85rem}
+th{background:#f1f7f5;color:#3d5560;font-size:.76rem;position:sticky;top:0;z-index:1}
+tbody tr:nth-child(even){background:#fafcfb}
+tbody tr:hover{background:#eaf7f1}
+.badge{border-radius:999px}
+.date-chip{background:#eef6f3;border-color:#cfe6dc}
+.modal-backdrop{backdrop-filter:blur(3px)}
+.modal-backdrop>*{border-radius:var(--radius)}
+.toast{left:50%;right:auto;transform:translateX(-50%);bottom:24px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:92vw}
+/* language toggle */
+.lang-btn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);padding:7px 12px;border-radius:999px;font-weight:700;font-size:.82rem;cursor:pointer}
+.login-card>.lang-btn{position:absolute;top:14px;right:14px;background:var(--primary-light);color:var(--primary);border-color:#b7e0cf}
+/* expense tab */
+.exp-lock{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:.72rem;font-weight:700}
+.exp-break{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.exp-cat{background:#f6faf8;border:1px solid #dcebe4;border-radius:12px;padding:10px 12px}
+.exp-cat b{display:block;font-size:1rem;color:var(--primary)}
+.exp-cat .bar{height:6px;border-radius:6px;background:#dcebe4;margin-top:6px;overflow:hidden}
+.exp-cat .bar i{display:block;height:100%;background:linear-gradient(90deg,#e9a23b,#f3c97c)}
+@media(max-width:768px){
+ body{padding:8px 8px 92px}
+ header{top:4px}
+ .tabs{position:fixed;left:8px;right:8px;bottom:8px;z-index:60;margin:0;box-shadow:0 8px 30px rgba(10,40,40,.3);border:1px solid var(--border)}
+ .tab-btn{flex:1 0 auto;padding:10px 12px;font-size:.78rem}
+ .login-screen{padding:12px;border-radius:18px}
+ .login-card{padding:24px 18px}
+ .stat-card .value{font-size:1.2rem}
+}
+@media print{body{background:#fff!important;padding:0!important}header{position:static!important;box-shadow:none!important}.tabs,.lang-btn{display:none!important}.stat-card::before{display:none}tbody tr:nth-child(even){background:#fff}}
+
+  </style>
 </head>
 <body>
   <!-- LOGIN SCREEN -->
@@ -204,16 +285,13 @@
           <input type="password" id="loginMemberPass" placeholder="আপনার পিন লিখুন" />
         </div>
         <div class="field" id="adminPassField" style="margin-bottom:12px;display:none;">
-          <label for="loginAdminPass">অ্যাডমিন পিন (ডিফল্ট: 1234)</label>
+          <label for="loginAdminPass">অ্যাডমিন পিন</label>
           <input type="password" id="loginAdminPass" placeholder="অ্যাডমিন পিন লিখুন" />
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;">লগ ইন করুন</button>
       </form>
       <div class="notice-box" id="loginHintBox">
-        🔒 <strong>সাধারণ সদস্য:</strong> প্রথমবার লগ ইনের সময় আইডি ও একটি নতুন পিন (কমপক্ষে ৪ অক্ষর) দিয়ে লগ ইন করলে আপনার পিন সেট হয়ে যাবে। লগ ইন করার পর আপনি <strong>শুধু নিজের ডাটা</strong> ও কবে কবে টাকা জমা দিয়েছেন তার ইতিহাস দেখতে পারবেন।
-      </div>
-      <div class="notice-box" id="loginCloudStatus" style="margin-top:8px;background:#f8fafc;border-color:#cbd5e1;color:#334155;">
-        🟡 ক্লাউড সার্ভারের সাথে সংযোগ হচ্ছে...
+        🔒 <strong>সাধারণ সদস্য:</strong> প্রথমবার লগ ইনের সময় আইডি ও একটি নতুন পিন (কমপক্ষে ৪ অক্ষর) দিয়ে লগ ইন করলে আপনার পিন সেট হয়ে যাবে।
       </div>
     </div>
   </div>
@@ -241,6 +319,7 @@
       <button class="tab-btn" data-tab="summary" id="summaryTabBtn">👥 জমার সারাংশ</button>
       <button class="tab-btn" data-tab="ledger" id="ledgerTabBtn">🧾 সবার জমার বিস্তারিত</button>
       <button class="tab-btn" data-tab="admin" id="adminTabBtn">🔐 অ্যাডমিন ও পিন</button>
+      <button class="tab-btn admin-only" data-tab="expense" id="expenseTabBtn">💸 খরচ</button>
     </nav>
 
     <!-- TAB 1: DASHBOARD -->
@@ -354,6 +433,49 @@
         </div>
         <div id="cloudStatusDetail" class="notice-box" style="margin-top:0;">
           প্রজেক্ট: <strong>bondhon-foundation2025</strong> — সংযোগ যাচাই করা হচ্ছে...
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: EXPENSES (admin only) -->
+    <section id="tab-expense" class="tab-panel admin-only">
+      <div class="panel-header no-print">
+        <h2 style="color:var(--primary);font-size:1.05rem;">💸 খরচের হিসাব (শুধু অ্যাডমিন)</h2>
+        <button class="btn btn-outline" onclick="printActiveTab()">📄 এই ট্যাবের PDF</button>
+      </div>
+      <div class="cards-grid" id="expCards"></div>
+      <div class="panel no-print">
+        <h2 style="margin-bottom:10px;" id="expFormTitle">➕ নতুন খরচ এন্ট্রি</h2>
+        <form id="expForm" class="form-grid">
+          <div class="field"><label for="expDate">তারিখ</label><input type="date" id="expDate" required /></div>
+          <div class="field"><label for="expCat">ক্যাটাগরি</label><select id="expCat"></select></div>
+          <div class="field"><label for="expDesc">বিবরণ</label><input type="text" id="expDesc" maxlength="200" placeholder="যেমন: অফিস ভাড়া" /></div>
+          <div class="field"><label for="expPayee">প্রাপক / কাকে দেওয়া হয়েছে</label><input type="text" id="expPayee" maxlength="120" /></div>
+          <div class="field"><label for="expAmount">পরিমাণ (৳)</label><input type="number" id="expAmount" min="1" step="1" placeholder="যেমন: 1500" required /></div>
+          <div class="field" style="display:flex;gap:8px;">
+            <button type="submit" class="btn btn-primary" style="flex:1;" id="expSubmitBtn">খরচ সেভ করুন</button>
+            <button type="button" class="btn btn-outline" id="expCancelBtn" style="display:none;">বাতিল</button>
+          </div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2 style="margin-bottom:10px;">📊 ক্যাটাগরি অনুযায়ী খরচ</h2>
+        <div id="expBreak" class="exp-break"></div>
+      </div>
+      <div class="panel no-print">
+        <div class="form-grid" style="max-width:760px;">
+          <div class="field"><label for="expFilterCat">ক্যাটাগরি</label><select id="expFilterCat"></select></div>
+          <div class="field"><label for="expSearch">খুঁজুন</label><input type="text" id="expSearch" placeholder="বিবরণ বা প্রাপক দিয়ে খুঁজুন" /></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 style="margin-bottom:10px;">🧾 খরচের তালিকা</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>তারিখ</th><th>ক্যাটাগরি</th><th>বিবরণ</th><th>প্রাপক</th><th class="num">পরিমাণ (৳)</th><th class="no-print">অ্যাকশন</th></tr></thead>
+            <tbody id="expBody"></tbody>
+            <tfoot id="expFoot"></tfoot>
+          </table>
         </div>
       </div>
     </section>
@@ -588,6 +710,124 @@
   </div>
 
   <div id="toast" class="toast"></div>
+
+  <!-- MEMBER EDIT MODAL -->
+  <div id="memberEditModal" class="modal-backdrop no-print" onclick="if(event.target===this) closeMemberEditModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>✏️ সদস্যের সম্পূর্ণ তথ্য এডিট করুন</h3>
+        <button type="button" class="btn btn-outline" style="padding:4px 10px;" onclick="closeMemberEditModal()">✖ বন্ধ</button>
+      </div>
+      <form id="memberEditForm">
+        <input type="hidden" id="editMemberOldId" />
+        <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));">
+          <div class="field">
+            <label for="editMemberId">সদস্য আইডি</label>
+            <input type="text" id="editMemberId" required />
+          </div>
+          <div class="field">
+            <label for="editMemberName">সদস্যের নাম</label>
+            <input type="text" id="editMemberName" required />
+          </div>
+          <div class="field">
+            <label for="editMemberVillage">গ্রাম</label>
+            <input type="text" id="editMemberVillage" />
+          </div>
+          <div class="field">
+            <label for="editMemberPhone">মোবাইল নম্বর</label>
+            <input type="text" id="editMemberPhone" />
+          </div>
+          <div class="field">
+            <label for="editMemberShares">শেয়ার সংখ্যা</label>
+            <input type="number" id="editMemberShares" min="1" step="1" required />
+          </div>
+          <div class="field">
+            <label for="editMemberRole">রোল</label>
+            <select id="editMemberRole">
+              <option value="সাধারণ ইউজার">সাধারণ ইউজার</option>
+              <option value="ক্যাশিয়ার">ক্যাশিয়ার</option>
+              <option value="অ্যাডমিন">অ্যাডমিন</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="editMemberDep25">জমা ২০২৫ (৳)</label>
+            <input type="number" id="editMemberDep25" min="0" step="1" required />
+          </div>
+          <div class="field">
+            <label for="editMemberDep26">জমা ২০২৬ (৳)</label>
+            <input type="number" id="editMemberDep26" min="0" step="1" required />
+          </div>
+          <div class="field">
+            <label for="editMemberDep27">জমা ২০২৭+ (৳)</label>
+            <input type="number" id="editMemberDep27" min="0" step="1" />
+          </div>
+          <div class="field">
+            <label for="editMemberProfit">প্রফিট (৳)</label>
+            <input type="number" id="editMemberProfit" min="0" step="1" required />
+          </div>
+          <div class="field">
+            <label for="editMemberLastDate">সর্বশেষ জমার তারিখ</label>
+            <input type="text" id="editMemberLastDate" placeholder="YYYY-MM-DD বা -" />
+          </div>
+          <div class="field">
+            <label for="editMemberLastAmount">সর্বশেষ জমার পরিমাণ (৳)</label>
+            <input type="number" id="editMemberLastAmount" min="0" step="1" />
+          </div>
+          <div class="field">
+            <label for="editMemberNewPin">নতুন পিন সেট (ঐচ্ছিক, >= ৪ অক্ষর)</label>
+            <input type="text" id="editMemberNewPin" minlength="4" placeholder="পরিবর্তন না করলে খালি রাখুন" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeMemberEditModal()">বাতিল</button>
+          <button type="submit" class="btn btn-primary">💾 পরিবর্তন সেভ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TRANSACTION EDIT MODAL -->
+  <div id="txEditModal" class="modal-backdrop no-print" onclick="if(event.target===this) closeTxEditModal()">
+    <div class="modal-card" style="max-width:560px;">
+      <div class="modal-header">
+        <h3>✏️ জমার লেনদেন এডিট করুন</h3>
+        <button type="button" class="btn btn-outline" style="padding:4px 10px;" onclick="closeTxEditModal()">✖ বন্ধ</button>
+      </div>
+      <form id="txEditForm">
+        <input type="hidden" id="editTxId" />
+        <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+          <div class="field">
+            <label for="editTxMember">সদস্য</label>
+            <select id="editTxMember" required></select>
+          </div>
+          <div class="field">
+            <label for="editTxDate">তারিখ</label>
+            <input type="date" id="editTxDate" required />
+          </div>
+          <div class="field">
+            <label for="editTxYear">বছর</label>
+            <input type="number" id="editTxYear" min="2025" max="2100" required />
+          </div>
+          <div class="field">
+            <label for="editTxMonth">কিস্তির মাস</label>
+            <select id="editTxMonth" required></select>
+          </div>
+          <div class="field">
+            <label for="editTxMethod">মাধ্যম</label>
+            <select id="editTxMethod" required></select>
+          </div>
+          <div class="field">
+            <label for="editTxAmount">পরিমাণ (৳)</label>
+            <input type="number" id="editTxAmount" min="1" step="1" required />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeTxEditModal()">বাতিল</button>
+          <button type="submit" class="btn btn-primary">💾 লেনদেন সেভ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <script>
     const STORAGE_KEY_MEMBERS = "bf_members_v7_excel2";
@@ -10226,7 +10466,8 @@
           <td>${methodCell}</td>
           <td class="num">${Number(tx.amount).toLocaleString()}</td>
           <td class="no-print admin-only" style="display:${currentUser.role === "admin" ? "" : "none"}">
-            <button class="btn btn-danger" onclick="deleteTransaction('${escapeHtmlAttr(tx.txId)}')">মুছুন</button>
+            <button type="button" class="btn btn-outline" style="padding:4px 8px;font-size:0.78rem;" onclick="editTransactionInfo('${escapeHtmlAttr(tx.txId)}')">✏️ এডিট</button>
+            <button type="button" class="btn btn-danger" onclick="deleteTransaction('${escapeHtmlAttr(tx.txId)}')">মুছুন</button>
           </td>
         </tr>`;
       }).join("");
@@ -10307,28 +10548,201 @@
       showToast(`${m.name}-এর প্রফিট ${m.excelProfit}৳ সেভ হয়েছে।`);
     };
 
+    window.closeMemberEditModal = function() {
+      document.getElementById("memberEditModal").classList.remove("open");
+    };
+
     window.editMemberInfo = function(id) {
       const m = members.find(x => x.id === id);
       if (!m) return;
-      const newName = prompt("সদস্যের নাম:", m.name); if (newName === null) return;
-      const newVillage = prompt("গ্রাম:", m.village); if (newVillage === null) return;
-      const newPhone = prompt("মোবাইল নম্বর:", m.phone); if (newPhone === null) return;
-      const newShares = prompt("শেয়ার সংখ্যা:", m.shares); if (newShares === null) return;
-      const newDep25 = prompt("জমা ২০২৫ (৳):", m.deposit2025); if (newDep25 === null) return;
-      const newDep26 = prompt("জমা ২০২৬ (৳):", m.deposit2026); if (newDep26 === null) return;
-      const newProfit = prompt("প্রফিট (টাকার সংখ্যায়):", m.excelProfit || 0); if (newProfit === null) return;
-      m.name = newName.trim() || m.name;
-      m.village = newVillage.trim() || m.village;
-      m.phone = newPhone.trim() || m.phone;
-      m.shares = Math.max(1, parseInt(newShares, 10) || m.shares);
-      m.deposit2025 = Math.max(0, Number(newDep25) || 0);
-      m.deposit2026 = Math.max(0, Number(newDep26) || 0);
-      m.excelProfit = Math.max(0, Number(newProfit) || 0);
-      saveData();
-      syncMemberCloud(m);
-      renderAll();
-      showToast(`${m.name}-এর তথ্য আপডেট হয়েছে।`);
+      document.getElementById("editMemberOldId").value = m.id;
+      document.getElementById("editMemberId").value = m.id;
+      document.getElementById("editMemberName").value = m.name || "";
+      document.getElementById("editMemberVillage").value = m.village || "";
+      document.getElementById("editMemberPhone").value = m.phone || "";
+      document.getElementById("editMemberShares").value = m.shares || 1;
+      document.getElementById("editMemberRole").value = ["সাধারণ ইউজার", "ক্যাশিয়ার", "অ্যাডমিন"].includes(m.role) ? m.role : "সাধারণ ইউজার";
+      document.getElementById("editMemberDep25").value = Number(m.deposit2025) || 0;
+      document.getElementById("editMemberDep26").value = Number(m.deposit2026) || 0;
+      document.getElementById("editMemberDep27").value = getExtraYearDeposits(m);
+      document.getElementById("editMemberProfit").value = Number(m.excelProfit) || 0;
+      document.getElementById("editMemberLastDate").value = m.lastDepositDate || "-";
+      document.getElementById("editMemberLastAmount").value = Number(m.lastDepositAmount) || 0;
+      document.getElementById("editMemberNewPin").value = "";
+      document.getElementById("memberEditModal").classList.add("open");
     };
+
+    document.getElementById("memberEditForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const oldId = document.getElementById("editMemberOldId").value;
+      const m = members.find(x => x.id === oldId);
+      if (!m) return;
+      const newId = document.getElementById("editMemberId").value.trim();
+      const newName = document.getElementById("editMemberName").value.trim();
+      if (!newId || !newName) { showToast("আইডি এবং নাম অবশ্যই দিতে হবে!"); return; }
+      if (newId !== oldId && members.some(x => x.id.toLowerCase() === newId.toLowerCase())) {
+        showToast("এই আইডি ইতিমধ্যে অন্য সদস্যের আছে!");
+        return;
+      }
+
+      const oldName = m.name;
+      m.id = newId;
+      m.name = newName;
+      m.village = document.getElementById("editMemberVillage").value.trim();
+      m.phone = document.getElementById("editMemberPhone").value.trim();
+      m.shares = Math.max(1, parseInt(document.getElementById("editMemberShares").value, 10) || 1);
+      m.role = document.getElementById("editMemberRole").value;
+      m.deposit2025 = Math.max(0, Number(document.getElementById("editMemberDep25").value) || 0);
+      m.deposit2026 = Math.max(0, Number(document.getElementById("editMemberDep26").value) || 0);
+      const dep27Val = Math.max(0, Number(document.getElementById("editMemberDep27").value) || 0);
+      if (dep27Val > 0 || (m.extraDeposits && Object.keys(m.extraDeposits).length)) {
+        m.extraDeposits = m.extraDeposits || {};
+        const curExtraSum = getExtraYearDeposits(m);
+        if (dep27Val !== curExtraSum) {
+          m.extraDeposits = dep27Val > 0 ? { "2027": dep27Val } : {};
+        }
+      }
+      m.excelProfit = Math.max(0, Number(document.getElementById("editMemberProfit").value) || 0);
+      m.lastDepositDate = document.getElementById("editMemberLastDate").value.trim() || "-";
+      m.lastDepositAmount = Math.max(0, Number(document.getElementById("editMemberLastAmount").value) || 0);
+
+      const touchedYears = new Set();
+      if (newId !== oldId || newName !== oldName) {
+        transactions.forEach(tx => {
+          if (tx.memberId === oldId) {
+            tx.memberId = newId;
+            tx.memberName = newName;
+            touchedYears.add(Number(tx.year));
+          }
+        });
+      }
+
+      const newPinVal = document.getElementById("editMemberNewPin").value.trim();
+      if (newPinVal) {
+        if (newPinVal.length < 4) { showToast("নতুন পিন কমপক্ষে ৪ অক্ষরের হতে হবে!"); return; }
+        const hashed = "H$" + hashPin("member:" + newId, newPinVal);
+        memberPasswords[newId] = hashed;
+        m.hasPin = true;
+        if (newId !== oldId) delete memberPasswords[oldId];
+        if (window.fbSync && window.fbSync.isReady()) window.fbSync.saveMemberPin(newId, hashed, m);
+      } else if (newId !== oldId && memberPasswords[oldId]) {
+        delete memberPasswords[oldId];
+        m.hasPin = false;
+      }
+
+      saveData();
+      if (newId !== oldId && window.fbSync && window.fbSync.isReady()) {
+        await window.fbSync.deleteMember(oldId);
+      }
+      syncMemberCloud(m);
+      touchedYears.forEach(y => syncTxYearCloud(y));
+      closeMemberEditModal();
+      renderAll();
+      showToast(`${m.name}-এর সম্পূর্ণ তথ্য আপডেট হয়েছে!`);
+    });
+
+    function populateEditTxMonths(yearVal, currentMonth) {
+      const mSel = document.getElementById("editTxMonth");
+      const yrShort = String(yearVal || 2026).slice(-2);
+      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const opts = months.map(mn => `${mn}-${yrShort}`);
+      if (currentMonth && !opts.includes(currentMonth)) opts.unshift(currentMonth);
+      mSel.innerHTML = opts.map(o => `<option value="${escapeHtmlAttr(o)}">${escapeHtmlAttr(o)}</option>`).join("");
+      if (currentMonth && opts.includes(currentMonth)) mSel.value = currentMonth;
+    }
+
+    document.getElementById("editTxYear").addEventListener("change", (e) => {
+      populateEditTxMonths(Number(e.target.value) || 2026, "");
+    });
+
+    window.closeTxEditModal = function() {
+      document.getElementById("txEditModal").classList.remove("open");
+    };
+
+    window.editTransactionInfo = function(txId) {
+      const tx = transactions.find(t => t.txId === txId);
+      if (!tx) return;
+      const mSel = document.getElementById("editTxMember");
+      mSel.innerHTML = members.map(m => `<option value="${escapeHtmlAttr(m.id)}">${escapeHtmlAttr(m.name)} (${escapeHtmlAttr(m.id)})</option>`).join("");
+      const methSel = document.getElementById("editTxMethod");
+      const methodsList = getMethodOptionsList();
+      const curMethod = (tx.method && tx.method !== "Excel Record") ? tx.method.trim() : "";
+      if (curMethod && !methodsList.includes(curMethod)) methodsList.unshift(curMethod);
+      methSel.innerHTML = methodsList.map(o => `<option value="${escapeHtmlAttr(o)}">${escapeHtmlAttr(o)}</option>`).join("");
+
+      document.getElementById("editTxId").value = tx.txId;
+      mSel.value = tx.memberId;
+      document.getElementById("editTxDate").value = tx.date || getTodayIso();
+      document.getElementById("editTxYear").value = Number(tx.year) || 2026;
+      populateEditTxMonths(Number(tx.year) || 2026, getTxMonth(tx));
+      if (curMethod) methSel.value = curMethod;
+      document.getElementById("editTxAmount").value = Number(tx.amount) || 0;
+      document.getElementById("txEditModal").classList.add("open");
+    };
+
+    document.getElementById("txEditForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const txId = document.getElementById("editTxId").value;
+      const tx = transactions.find(t => t.txId === txId);
+      if (!tx) return;
+
+      const oldMemberId = tx.memberId;
+      const oldYear = Number(tx.year);
+      const oldAmount = Number(tx.amount) || 0;
+
+      const newMemberId = document.getElementById("editTxMember").value;
+      const newMember = members.find(x => x.id === newMemberId);
+      if (!newMember) return;
+      const newDate = document.getElementById("editTxDate").value;
+      const newYear = parseInt(document.getElementById("editTxYear").value, 10) || oldYear;
+      const newMonth = document.getElementById("editTxMonth").value;
+      const newMethod = document.getElementById("editTxMethod").value;
+      const newAmount = Math.max(1, Number(document.getElementById("editTxAmount").value) || 0);
+
+      const oldMember = members.find(x => x.id === oldMemberId);
+      if (oldMember) {
+        if (oldYear === 2025) oldMember.deposit2025 = Math.max(0, (Number(oldMember.deposit2025) || 0) - oldAmount);
+        else if (oldYear === 2026) oldMember.deposit2026 = Math.max(0, (Number(oldMember.deposit2026) || 0) - oldAmount);
+        else if (oldMember.extraDeposits) {
+          oldMember.extraDeposits[oldYear] = Math.max(0, (Number(oldMember.extraDeposits[oldYear]) || 0) - oldAmount);
+        }
+      }
+
+      if (newYear === 2025) newMember.deposit2025 = (Number(newMember.deposit2025) || 0) + newAmount;
+      else if (newYear === 2026) newMember.deposit2026 = (Number(newMember.deposit2026) || 0) + newAmount;
+      else {
+        newMember.extraDeposits = newMember.extraDeposits || {};
+        newMember.extraDeposits[newYear] = (Number(newMember.extraDeposits[newYear]) || 0) + newAmount;
+      }
+
+      const dp = newDate.split("-").map(Number);
+      const dObj = (dp.length === 3) ? new Date(dp[0], dp[1] - 1, dp[2]) : new Date(newDate);
+      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const excelDate = `${String(dObj.getDate()).padStart(2,"0")}-${months[dObj.getMonth()]}-${String(dObj.getFullYear()).slice(-2)}`;
+
+      tx.memberId = newMember.id;
+      tx.memberName = newMember.name;
+      tx.date = newDate;
+      tx.excelDate = excelDate;
+      tx.year = newYear;
+      tx.month = newMonth;
+      tx.method = newMethod;
+      tx.amount = newAmount;
+
+      transactions.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+      if (oldMember) rebuildMemberMetadataFromTransactions(oldMember);
+      if (newMember && newMember !== oldMember) rebuildMemberMetadataFromTransactions(newMember);
+
+      saveData();
+      if (oldMember) syncMemberCloud(oldMember);
+      if (newMember && newMember !== oldMember) syncMemberCloud(newMember);
+      syncTxYearCloud(oldYear);
+      if (newYear !== oldYear) syncTxYearCloud(newYear);
+
+      closeTxEditModal();
+      renderAll();
+      showToast("লেনদেনের তথ্য আপডেট হয়েছে!");
+    });
 
     window.resetMemberPassword = function(id) {
       delete memberPasswords[id];
@@ -10459,7 +10873,7 @@
       if (!m) { box.classList.remove("show"); return; }
       const c = calculateMemberStatus(m, getExpectedMonthsFromDate(document.getElementById("calcDate").value));
       box.innerHTML = `
-        <strong>শেষ জমার তথ্য (${m.name}):</strong>
+        <strong>শেষ জমার তথ্য (${escapeHtmlAttr(m.name)}):</strong>
         <div class="preview-grid">
           <div>শেষ তারিখ: <strong>${m.lastDepositDate || "নেই"}</strong></div>
           <div>শেষ পরিমাণ: <strong>৳ ${m.lastDepositAmount || 0}</strong></div>
@@ -10766,6 +11180,387 @@
     };
   </script>
 
+  <script>
+/* ===== Bondhon v8 patch: bilingual (bn/en), expenses (admin only), admin-only edit guards, fixes ===== */
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const isAdmin = () => typeof currentUser !== "undefined" && !!currentUser && currentUser.role === "admin";
+  const esc = (s) => escapeHtmlAttr(s);
+  const fmt = (n) => Number(n || 0).toLocaleString();
+
+  /* ---------- 1. Language dictionary (Bengali -> English) ---------- */
+  const PAIRS = [
+    ["৩৬ জন সদস্য ও ৩৭ শেয়ার — নিরাপদ লগ ইন", "36 members & 37 shares — Secure Login"],
+    ["অ্যাডমিন / ক্যাশিয়ার", "Admin / Cashier"], ["সাধারণ সদস্য:", "General member:"], ["সাধারণ সদস্য", "General Member"],
+    ["সদস্য আইডি (যেমন: 8885/1 বা 2714/1)", "Member ID (e.g. 8885/1 or 2714/1)"],
+    ["পিন (প্রথমবার হলে নতুন পিন সেট হবে)", "PIN (a new PIN is set on first login)"],
+    ["অ্যাডমিন পিন লিখুন", "Enter admin PIN"], ["অ্যাডমিন পিন", "Admin PIN"], ["লগ ইন করুন", "Log in"],
+    ["প্রথমবার লগ ইনের সময় আইডি ও একটি নতুন পিন (কমপক্ষে ৪ অক্ষর) দিয়ে লগ ইন করলে আপনার পিন সেট হয়ে যাবে। লগ ইন করার পর আপনি", "On first login, enter your ID and a new PIN (at least 4 characters) to set your PIN. After logging in you can view"],
+    ["প্রথমবার লগ ইনের সময় আইডি ও একটি নতুন পিন (কমপক্ষে ৪ অক্ষর) দিয়ে লগ ইন করলে আপনার পিন সেট হয়ে যাবে।", "On first login, enter your ID and a new PIN (at least 4 characters) to set your PIN."],
+    ["শুধু নিজের ডাটা", "only your own data"], ["ও কবে কবে টাকা জমা দিয়েছেন তার ইতিহাস দেখতে পারবেন।", "and your deposit date history."],
+    ["ক্লাউড সার্ভারের সাথে সংযোগ হচ্ছে...", "Connecting to cloud server..."], ["অটো-হিসাব পোর্টাল", "Auto-Accounts Portal"],
+    ["এক্সেল অনুযায়ী জমার তারিখ, প্রফিট ও কিস্তির স্বয়ংক্রিয় হিসাব", "Automatic calculation of deposit dates, profit and installments"],
+    ["কানেক্ট হচ্ছে...", "Connecting..."], ["এই ট্যাবের PDF", "This tab as PDF"], ["লগ আউট", "Log out"],
+    ["ড্যাশবোর্ড ওভারভিউ", "Dashboard Overview"], ["ড্যাশবোর্ড PDF ডাউনলোড", "Download Dashboard PDF"], ["ড্যাশবোর্ড", "Dashboard"],
+    ["সবার জমার সারাংশ (অটো আপডেট)", "Everyone's Deposit Summary (auto-updated)"],
+    ["সবার জমার বিস্তারিত (সবার হিসাব, বকেয়া, স্ট্যাটাস ও প্রফিট)", "Full Deposit Details (accounts, dues, status & profit)"],
+    ["সবার জমার বিস্তারিত", "All Deposit Details"], ["জমার সারাংশ", "Deposit Summary"], ["অ্যাডমিন ও পিন", "Admin & PIN"],
+    ["কবে কবে টাকা জমা দিয়েছেন (জমার তারিখসমূহ)", "Deposit dates (when you paid)"],
+    ["কবে কবে টাকা জমা দিয়েছেন (জমার তারিখ ও ইতিহাস)", "Deposit dates & history"],
+    ["আপনার পিন (PIN) পরিবর্তন করুন", "Change your PIN"], ["অ্যাডমিন পিন (PIN) পরিবর্তন করুন", "Change admin PIN"],
+    ["নতুন পিন সেট (ঐচ্ছিক, >= ৪ অক্ষর)", "Set new PIN (optional, >= 4 chars)"],
+    ["নতুন পিন", "New PIN"], ["পিন নিশ্চিত করুন", "Confirm PIN"], ["পিন আপডেট করুন", "Update PIN"], ["বর্তমান পিন", "Current PIN"], ["পিন সেভ করুন", "Save PIN"],
+    ["নতুন জমা এন্ট্রি (সদস্য সিলেক্ট করলে শেষ জমা দেখা যাবে)", "New deposit entry (select a member to see the last deposit)"],
+    ["সদস্যের নাম সিলেক্ট করুন", "Select member"], ["জমার বছর", "Deposit year"], ["(হার: ৳", "(Rate: ৳"], ["(হার:", "(Rate:"], ["/শেয়ার", "/share"],
+    ["জমার পরিমাণ (টাকা)", "Deposit amount (BDT)"], ["কিস্তির মাস", "Installment month"], ["জমা সেভ করুন", "Save deposit"],
+    ["মাধ্যম অনুযায়ী জমার সারাংশ (কোন মাধ্যমে কত টাকা জমা হয়েছে)", "Deposit summary by method (how much was paid through each)"],
+    ["মাধ্যম অনুযায়ী ফিল্টার", "Filter by method"], ["মাধ্যম পরিবর্তন", "Change method"], ["মাধ্যম", "Method"],
+    ["নতুন মাধ্যমের নাম লিখুন অথবা তালিকা থেকে মাধ্যম বাছাই করুন!", "Enter a new method name or choose one from the list!"],
+    ["নতুন মাধ্যমের নাম লিখুন!", "Enter the new method name!"], ["নতুন মাধ্যমের নাম লিখুন", "Enter new method name"],
+    ["নতুন মাধ্যম যোগ করুন...", "Add new method..."], ["নতুন মাধ্যম যোগ করুন", "Add new method"], ["নতুন মাধ্যম", "New method"], ["যুক্ত হয়েছে!", "added!"],
+    ["নতুন", "New"], ["যোগ করুন", "Add"],
+    ["হিসাবের তারিখ ও সালভিত্তিক কিস্তির হার সেটিংস", "Calculation date & yearly installment rate settings"],
+    ["হিসাবের তারিখ (As-of Date)", "Calculation date (As-of Date)"], ["বছর (যেমন: 2027, 2028...)", "Year (e.g. 2027, 2028...)"],
+    ["প্রতি শেয়ার মাসিক কিস্তি (৳)", "Monthly installment per share (৳)"], ["হার সেভ / আপডেট করুন", "Save / update rate"],
+    ["গুগল ফায়ারবেস ক্লাউড সিংক (Firebase Server)", "Google Firebase Cloud Sync (Firebase Server)"],
+    ["ক্লাউড থেকে রিফ্রেশ", "Refresh from cloud"], ["সব ডাটা ক্লাউডে পাঠান", "Upload all data to cloud"], ["প্রজেক্ট:", "Project:"],
+    ["— সংযোগ যাচাই করা হচ্ছে...", "— verifying connection..."], ["ক্লিক করে এই বছরের হার পরিবর্তন করুন", "Click to change this year's rate"],
+    ["সারাংশ PDF ডাউনলোড", "Download Summary PDF"], ["বিস্তারিত PDF ডাউনলোড", "Download Details PDF"], ["ইউজার তালিকা PDF", "User list PDF"],
+    ["সদস্য খুঁজুন (নাম, আইডি বা গ্রাম)", "Search members (name, ID or village)"], ["স্ট্যাটাস ফিল্টার", "Status filter"],
+    ["সব সদস্য", "All members"], ["সক্রিয় সদস্য", "Active member"], ["ভোট/লাভ বঞ্চিত", "Vote/profit suspended"], ["শেয়ার বাজেয়াপ্ত", "Share forfeited"],
+    ["মোবাইলে সব কলাম দেখতে ডানে-বামে স্ক্রল করুন", "Scroll sideways on mobile to see all columns"],
+    ["জমা ২০২৫ (৳)", "Paid 2025 (৳)"], ["জমা ২০২৬ (৳)", "Paid 2026 (৳)"], ["জমা ২০২৭+ (৳)", "Paid 2027+ (৳)"],
+    ["জমা ২০২৫", "Paid 2025"], ["জমা ২০২৬", "Paid 2026"], ["জমা ২০২৭+", "Paid 2027+"],
+    ["মোট জমা (সদস্যদের)", "Total member deposits"], ["মোট জমা (৳)", "Total (৳)"], ["মোট জমা:", "Total deposited:"], ["মোট জমা", "Total deposited"],
+    ["প্রত্যাশিত কিস্তি", "Expected installments"], ["পরিশোধিত কিস্তি", "Paid installments"], ["বকেয়া (Due)", "Due"], ["বকেয়া:", "Due:"],
+    ["প্রফিট (৳)", "Profit (৳)"], ["প্রফিট:", "Profit:"], ["স্ট্যাটাস", "Status"],
+    ["সদস্য অনুযায়ী ফিল্টার", "Filter by member"], ["সকল সদস্য", "All members"], ["মাস অনুযায়ী ফিল্টার", "Filter by month"], ["সকল মাস", "All months"], ["সকল মাধ্যম", "All methods"],
+    ["নাম, মাস, তারিখ বা মাধ্যম দিয়ে খুঁজুন", "Search by name, month, date or method"],
+    ["পূর্ণাঙ্গ হিসাব, বকেয়া, স্ট্যাটাস ও প্রফিট", "Complete accounts, dues, status & profit"],
+    ["সর্বশেষ জমার তারিখ", "Last deposit date"], ["সর্বশেষ জমার পরিমাণ (৳)", "Last deposit amount (৳)"], ["লেনদেন সংখ্যা", "Transactions"], ["অংশ (%)", "Share (%)"],
+    ["সদস্য আইডি", "Member ID"], ["সদস্যের নাম", "Member name"], ["পরিমাণ (টাকা)", "Amount (BDT)"], ["পরিমাণ (৳)", "Amount (৳)"],
+    ["সাধারণ ইউজার / নতুন সদস্য যুক্ত করুন", "Add general user / new member"], ["ইউজার যুক্ত করুন", "Add user"],
+    ["পূর্ণ নাম", "Full name"], ["মোবাইল নম্বর", "Mobile number"], ["শেয়ার সংখ্যা", "Number of shares"], ["পিন স্ট্যাটাস", "PIN status"],
+    ["সেট করা আছে", "Set"], ["সেট করা নেই", "Not set"], ["সাধারণ ইউজার", "General user"], ["ক্যাশিয়ার", "Cashier"],
+    ["সদস্যের সম্পূর্ণ তথ্য এডিট করুন", "Edit full member details"], ["পরিবর্তন না করলে খালি রাখুন", "Leave blank to keep unchanged"],
+    ["পরিবর্তন সেভ করুন", "Save changes"], ["জমার লেনদেন এডিট করুন", "Edit deposit transaction"], ["লেনদেন সেভ করুন", "Save transaction"],
+    ["YYYY-MM-DD বা -", "YYYY-MM-DD or -"], ["যেমন: Afzal বা 8885/1", "e.g. Afzal or 8885/1"], ["যেমন: Dec-26 বা 15-Oct-26", "e.g. Dec-26 or 15-Oct-26"], ["যেমন:", "e.g."],
+    ["আপনার আইডি লিখুন", "Enter your ID"], ["আপনার পিন লিখুন", "Enter your PIN"], ["কমপক্ষে ৪ অক্ষর", "At least 4 characters"], ["আবার লিখুন", "Re-enter"],
+    ["মোট বকেয়া (Due)", "Total due"], ["মোট প্রফিট", "Total profit"], ["মোট সদস্য", "Total members"], ["আপনার শেয়ার", "Your shares"], ["কোনো জমা নেই", "No deposits"],
+    ["অ্যাডমিন প্যানেল", "Admin Panel"], ["অ্যাডমিন", "Admin"], ["-- বাছাই করুন --", "-- Select --"], ["অনির্ধারিত", "Unspecified"],
+    ["কোনো লেনদেন পাওয়া যায়নি", "No transactions found"], ["টি মাধ্যম)", " methods)"], ["মোট (", "Total ("], ["জন)", " members)"],
+    ["আরও ১০০টি দেখুন", "Show 100 more"], ["পিন রিসেট", "Reset PIN"], ["শেষ জমার তথ্য (", "Last deposit info ("], ["শেষ তারিখ:", "Last date:"], ["শেষ পরিমাণ:", "Last amount:"],
+    ["ক্লাউড সার্ভার এখনো সংযুক্ত নয়!", "Cloud server is not connected yet!"], ["ক্লাউড থেকে সর্বশেষ ডাটা রিফ্রেশ হয়েছে!", "Latest data refreshed from cloud!"],
+    ["ক্লাউড সার্ভার সংযুক্ত নয়!", "Cloud server is not connected!"], ["অ্যাডমিন পিন ভুল হয়েছে!", "Wrong admin PIN!"],
+    ["এই আইডির কোনো সদস্য পাওয়া যায়নি!", "No member found with this ID!"],
+    ["প্রথমবার লগ ইনের জন্য কমপক্ষে ৪ অক্ষরের নতুন পিন দিন।", "For first login, enter a new PIN of at least 4 characters."],
+    ["নতুন পিন সেট হয়েছে!", "New PIN set!"], ["পিন ভুল হয়েছে!", "Wrong PIN!"],
+    ["আইডি এবং নাম অবশ্যই দিতে হবে!", "ID and name are required!"], ["এই আইডি ইতিমধ্যে অন্য সদস্যের আছে!", "This ID already belongs to another member!"],
+    ["নতুন পিন কমপক্ষে ৪ অক্ষরের হতে হবে!", "New PIN must be at least 4 characters!"], ["লেনদেনের তথ্য আপডেট হয়েছে!", "Transaction updated!"],
+    ["সদস্যের পিন রিসেট হয়েছে। সে নতুন পিন সেট করতে পারবে।", "Member PIN reset. They can set a new PIN."], ["সদস্যকে মুছে ফেলতে চান?", "Delete this member?"],
+    ["লেনদেন মুছে ফেলা হয়েছে।", "Transaction deleted."], ["সঠিক জমার পরিমাণ দিন!", "Enter a valid deposit amount!"], ["জমা সফলভাবে সেভ হয়েছে!", "Deposit saved successfully!"],
+    ["বর্তমান পিন ভুল!", "Current PIN is wrong!"], ["অ্যাডমিন পিন পরিবর্তন হয়েছে!", "Admin PIN changed!"], ["পিন মিলছে না!", "PINs do not match!"],
+    ["আপনার পিন আপডেট হয়েছে!", "Your PIN has been updated!"], ["এই আইডি ইতিমধ্যে আছে!", "This ID already exists!"], ["নতুন সদস্য যুক্ত হয়েছে!", "New member added!"],
+    ["সঠিক বছর লিখুন (২০২৫ বা পরবর্তী)!", "Enter a valid year (2025 or later)!"], ["সঠিক কিস্তির পরিমাণ লিখুন!", "Enter a valid installment amount!"],
+    ["সালের প্রতি শেয়ার কিস্তির হার", "yearly per-share installment rate"], ["সেভ হয়েছে।", "saved."], ["সেভ হয়েছে!", "saved!"], ["(অটো)", "(auto)"],
+    ["-এর সম্পূর্ণ তথ্য আপডেট হয়েছে!", ": details updated!"], ["-এর মাধ্যম", ": method"],
+    ["টির মধ্যে", " of "], ["টি দেখানো হচ্ছে", " shown"],
+    /* expenses */
+    ["খরচের হিসাব (শুধু অ্যাডমিন)", "Expense Accounts (Admin only)"], ["নতুন খরচ এন্ট্রি", "New expense entry"], ["খরচ আপডেট করুন", "Update expense"],
+    ["খরচ এডিট করুন", "Edit expense"], ["প্রাপক / কাকে দেওয়া হয়েছে", "Paid to"], ["খরচ সেভ করুন", "Save expense"], ["মোট খরচ", "Total expenses"],
+    ["এ মাসের খরচ", "This month's expenses"], ["নিট ব্যালেন্স (জমা − খরচ)", "Net balance (deposits − expenses)"], ["ক্যাটাগরি অনুযায়ী খরচ", "Expenses by category"],
+    ["সব ক্যাটাগরি", "All categories"], ["খরচের তালিকা", "Expense list"], ["বিবরণ বা প্রাপক দিয়ে খুঁজুন", "Search by description or payee"],
+    ["কোনো খরচ পাওয়া যায়নি", "No expenses found"], ["খরচ সেভ হয়েছে!", "Expense saved!"], ["খরচ আপডেট হয়েছে!", "Expense updated!"],
+    ["খরচ মুছে ফেলা হয়েছে।", "Expense deleted."], ["এই খরচটি মুছে ফেলতে চান?", "Delete this expense?"], ["সঠিক খরচের পরিমাণ দিন!", "Enter a valid expense amount!"],
+    ["অফিস ও প্রশাসনিক", "Office & Admin"], ["যাতায়াত", "Transport"], ["সভা ও আপ্যায়ন", "Meetings & Hospitality"], ["মুদ্রণ ও স্টেশনারি", "Printing & Stationery"],
+    ["দান ও সহায়তা", "Donations & Aid"], ["সম্মানী/বেতন", "Honorarium / Salary"], ["অন্যান্য", "Other"], ["যেমন: অফিস ভাড়া", "e.g. Office rent"],
+    ["ক্যাটাগরি", "Category"], ["শুধু অ্যাডমিন এই কাজ করতে পারবেন।", "Only the admin can do this."],
+    ["ডিফল্ট পিন (1234) ব্যবহার হচ্ছে — নিরাপত্তার জন্য এখনই অ্যাডমিন পিন বদলান।", "Default PIN (1234) is in use — please change the admin PIN now."],
+    ["এডিট", "Edit"], ["মুছুন", "Delete"], ["বাতিল", "Cancel"], ["বন্ধ", "Close"], ["খরচ", "Expenses"], ["খুঁজুন", "Search"], ["বিবরণ", "Description"], ["প্রাপক", "Payee"],
+    ["অ্যাকশন", "Action"], ["স্ট্যাটাস", "Status"], ["আইডি", "ID"], ["নাম", "Name"], ["গ্রাম", "Village"], ["শেয়ার", "Shares"], ["মোবাইল", "Mobile"], ["রোল", "Role"],
+    ["তারিখ", "Date"], ["বছর", "Year"], ["মাস", "Month"], ["সদস্য", "Member"], ["নেই", "None"], ["১)", "1)"], ["২)", "2)"],
+    /* cloud status */
+    ["সিংক চালু হচ্ছে...", "Sync starting..."], ["— Firestore সার্ভার থেকে ডাটা লোড হচ্ছে...", "— loading data from Firestore..."], ["লাইভ সিংক", "Live sync"],
+    ["জন সদস্য ও", "members and"], ["জন সদস্য,", "members,"], ["টি লেনদেন রিয়েল-টাইম সিংক চালু আছে।", "transactions — real-time sync is on."],
+    ["টি লেনদেন ক্লাউডে সিংক হয়েছে।", "transactions synced to cloud."], ["খালি ডাটাবেস", "Empty database"],
+    ["Firebase সংযুক্ত আছে, কিন্তু ক্লাউড ডাটাবেস এখনো খালি।", "Firebase is connected, but the cloud database is still empty."],
+    ["লগ ইন করলে স্বয়ংক্রিয়ভাবে ডাটা ক্লাউডে আপলোড হবে।", "logs in, data will upload to the cloud automatically."], ["অফলাইন/লোকাল", "Offline/Local"],
+    ["লোকাল মোডে চলছে (ইন্টারনেট বা Firebase সেটআপ চেক করুন):", "Running in local mode (check internet or Firebase setup):"],
+    ["Authentication চালু নেই", "Authentication is off"], ["বন্ধ আছে (", "is off ("], ["করুন। আপাতত লোকাল মোডে চলছে।", "to fix. Running in local mode for now."],
+    ["Rules পাবলিশ প্রয়োজন", "Rules must be published"], ["পারমিশন নেই।", "permission missing."], ["ট্যাবে নতুন Rules পেস্ট করে", "tab and paste the new Rules,"],
+    ["সিংক ত্রুটি", "Sync error"], ["সংযোগ সমস্যা (", "connection problem ("], [") — লোকাল ডাটা থেকে চলছে।", ") — running from local data."],
+    ["সব ডাটা সফলভাবে Firebase ক্লাউডে আপলোড হয়েছে!", "All data uploaded to the Firebase cloud!"],
+    ["ক্লাউড আপলোড ব্যর্থ হয়েছে — Firebase Console সেটিংস দেখুন।", "Cloud upload failed — check Firebase Console settings."]
+  ];
+  const RX = [
+    [/মোট\s*([\d০-৯,]+)টির মধ্যে\s*([\d০-৯,]+)টি দেখানো হচ্ছে/g, "Showing $2 of $1 transactions"],
+    [/মোট\s*([\d০-৯,]+)টি লেনদেন দেখানো হচ্ছে/g, "Showing $1 transactions"],
+    [/সবগুলো \(([^)]*)\) দেখুন/g, "Show all ($1)"],
+    [/^(.+?)-এর শেয়ার সংখ্যা (\S+) সেভ হয়েছে।$/, "$1: shares set to $2."],
+    [/^(.+?)-এর প্রফিট (\S+)৳ সেভ হয়েছে।$/, "$1: profit set to ৳$2."]
+  ];
+  const BN = /[\u0980-\u09FF]/, BND = "০১২৩৪৫৬৭৮৯";
+  const NFC = (s) => s.normalize("NFC");
+  RX.forEach((r, i) => { RX[i][0] = new RegExp(NFC(r[0].source), r[0].flags); });
+  PAIRS.push(["মোট", "Total"], ["মোট (", "Total ("]);
+  const RXPOST = [[/যেমন:/g, "e.g."], [/\(অটো\)/g, "(auto)"], [/ বা /g, " or "]];
+  RX.push([/মোট \(([\d০-৯,]+) জন\)/g, "Total ($1 members)"]);
+  const EXACT = new Map(), FRAG = [];
+  PAIRS.forEach(([b0, e]) => { const b = NFC(b0); if ([...b].length <= 6) EXACT.set(b, e); else FRAG.push([b, e]); });
+  FRAG.sort((a, b) => b[0].length - a[0].length);
+  const digits = (s) => s.replace(/[০-৯]/g, (d) => BND.indexOf(d));
+  function T(s) {
+    if (!s || !BN.test(s)) return s;
+    s = NFC(s);
+    const t = s.trim();
+    if (EXACT.has(t)) return s.replace(t, EXACT.get(t));
+    const m = t.match(/^([^\u0980-\u09FFA-Za-z0-9]+)(.+)$/);
+    if (m && EXACT.has(m[2])) return s.replace(t, m[1] + EXACT.get(m[2]));
+    let r = s;
+    RX.forEach(([re, rep]) => { r = r.replace(re, rep); });
+    FRAG.forEach(([b, e]) => { if (r.includes(b)) r = r.split(b).join(e); });
+    RXPOST.forEach(([re, rep]) => { r = r.replace(re, rep); });
+    return digits(r);
+  }
+
+  let lang = localStorage.getItem("bf_lang") === "en" ? "en" : "bn";
+  const store = new WeakMap();
+  const ATTRS = ["placeholder", "title", "aria-label"];
+  function xText(n) {
+    const cur = n.nodeValue;
+    let o = store.get(n);
+    if (!o || (cur !== o.bn && cur !== o.en)) o = { bn: cur, en: cur };
+    if (lang === "en") { const en = T(o.bn); o.en = en; if (cur !== en) n.nodeValue = en; }
+    else if (cur !== o.bn) n.nodeValue = o.bn;
+    store.set(n, o);
+  }
+  function xAttrs(el) {
+    ATTRS.forEach((a) => {
+      if (!el.hasAttribute || !el.hasAttribute(a)) return;
+      const key = "__bf_" + a, cur = el.getAttribute(a);
+      let o = el[key];
+      if (!o || (cur !== o.bn && cur !== o.en)) o = { bn: cur, en: cur };
+      const want = lang === "en" ? T(o.bn) : o.bn;
+      o.en = lang === "en" ? want : o.en;
+      if (cur !== want) el.setAttribute(a, want);
+      el[key] = o;
+    });
+  }
+  function walk(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { xText(root); return; }
+    if (root.nodeType !== 1) return;
+    const tag = root.tagName;
+    if (tag === "SCRIPT" || tag === "STYLE") return;
+    xAttrs(root);
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    let n;
+    while ((n = tw.nextNode())) {
+      if (n.nodeType === 3) { if (n.parentNode && !/^(SCRIPT|STYLE)$/.test(n.parentNode.tagName)) xText(n); }
+      else xAttrs(n);
+    }
+  }
+  let queue = new Set(), raf = 0;
+  const mo = new MutationObserver((ms) => {
+    ms.forEach((m) => {
+      if (m.type === "characterData") queue.add(m.target);
+      else if (m.type === "attributes") queue.add(m.target);
+      else m.addedNodes.forEach((n) => queue.add(n));
+    });
+    if (!raf) raf = requestAnimationFrame(flush);
+  });
+  function flush() {
+    raf = 0;
+    const q = queue; queue = new Set();
+    q.forEach((n) => { if (n.nodeType === 1 && !n.isConnected) return; walk(n); });
+  }
+  function applyLang() {
+    document.documentElement.lang = lang === "en" ? "en" : "bn";
+    document.title = lang === "en"
+      ? "Bondhon Foundation — 36 Members & 37 Shares Auto-Accounts Portal"
+      : "Bondhon Foundation — ৩৬ সদস্য ও ৩৭ শেয়ার অটো-হিসাব পোর্টাল";
+    mo.disconnect();
+    walk(document.body);
+    if (lang === "en") mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    document.querySelectorAll(".lang-btn").forEach((b) => { b.textContent = lang === "en" ? "🌐 বাংলা" : "🌐 English"; });
+  }
+  window.setLang = function (l) { lang = l === "en" ? "en" : "bn"; localStorage.setItem("bf_lang", lang); applyLang(); };
+  ["confirm", "alert"].forEach((k) => { const f = window[k].bind(window); window[k] = (m) => f(lang === "en" ? T(String(m)) : m); });
+
+  /* ---------- 2. Fixed toast (timer bug) ---------- */
+  let toastTimer;
+  window.showToast = function (msg) {
+    const t = $("toast"); if (!t) return;
+    t.textContent = lang === "en" ? T(String(msg)) : msg;
+    t.style.display = "block";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.style.display = "none"; }, 3200);
+  };
+  const deny = () => window.showToast("শুধু অ্যাডমিন এই কাজ করতে পারবেন।");
+
+  /* ---------- 3. Admin-only enforcement for every edit/delete action ---------- */
+  ["updateTransactionMethod", "updateMemberShares", "updateMemberProfit", "editMemberInfo", "editTransactionInfo",
+   "resetMemberPassword", "deleteMember", "deleteTransaction", "openInlineMethodEditor", "selectYearRateForEdit"].forEach((n) => {
+    const f = window[n]; if (typeof f !== "function") return;
+    window[n] = function () { if (!isAdmin()) { deny(); return; } return f.apply(this, arguments); };
+  });
+  ["memberEditForm", "txEditForm", "depositForm", "addUserForm", "adminChangePassForm"].forEach((id) => {
+    const f = $(id); if (!f) return;
+    f.addEventListener("submit", (e) => { if (!isAdmin()) { e.preventDefault(); e.stopImmediatePropagation(); deny(); } }, true);
+  });
+  ["toggleNewMethodBtn", "saveNewMethodBtn", "saveYearlyRateBtn"].forEach((id) => {
+    const b = $(id); if (!b) return;
+    b.addEventListener("click", (e) => { if (!isAdmin()) { e.stopImmediatePropagation(); deny(); } }, true);
+  });
+
+  /* ---------- 4. Expenses (admin only) ---------- */
+  const EXP_KEY = "bf_expenses_v1";
+  const CATS = [["office", "অফিস ও প্রশাসনিক"], ["transport", "যাতায়াত"], ["meeting", "সভা ও আপ্যায়ন"], ["print", "মুদ্রণ ও স্টেশনারি"],
+                ["aid", "দান ও সহায়তা"], ["salary", "সম্মানী/বেতন"], ["other", "অন্যান্য"]];
+  const catLabel = (k) => (CATS.find((c) => c[0] === k) || CATS[CATS.length - 1])[1];
+  let expenses = [], editingId = null, expSyncOn = false;
+  const byDate = (a, b) => String(b.date || "").localeCompare(String(a.date || ""));
+  const persist = () => { try { localStorage.setItem(EXP_KEY, JSON.stringify(expenses)); } catch (_) {} };
+  function loadExp() { try { expenses = (JSON.parse(localStorage.getItem(EXP_KEY)) || []).sort(byDate); } catch (_) { expenses = []; } }
+
+  function fillCatSelects() {
+    $("expCat").innerHTML = CATS.map((c) => `<option value="${c[0]}">${c[1]}</option>`).join("");
+    $("expFilterCat").innerHTML = `<option value="ALL">সব ক্যাটাগরি</option>` + CATS.map((c) => `<option value="${c[0]}">${c[1]}</option>`).join("");
+  }
+  function renderExpenses() {
+    if (!isAdmin()) return;
+    const q = ($("expSearch").value || "").trim().toLowerCase(), fc = $("expFilterCat").value || "ALL";
+    const now = new Date(), ym = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+    const total = expenses.reduce((a, e) => a + e.amount, 0);
+    const month = expenses.filter((e) => String(e.date).startsWith(ym)).reduce((a, e) => a + e.amount, 0);
+    let dep = 0;
+    try { const em = getExpectedMonthsFromDate($("calcDate").value); dep = members.reduce((a, m) => a + calculateMemberStatus(m, em).totalPaid, 0); } catch (_) {}
+    const net = dep - total;
+    $("expCards").innerHTML =
+      `<div class="stat-card"><div class="label">মোট খরচ</div><div class="value">৳ ${fmt(total)}</div></div>` +
+      `<div class="stat-card"><div class="label">এ মাসের খরচ</div><div class="value">৳ ${fmt(month)}</div></div>` +
+      `<div class="stat-card"><div class="label">মোট জমা (সদস্যদের)</div><div class="value">৳ ${fmt(dep)}</div></div>` +
+      `<div class="stat-card"><div class="label">নিট ব্যালেন্স (জমা − খরচ)</div><div class="value ${net < 0 ? "neg" : ""}">৳ ${fmt(net)}</div></div>`;
+    const sums = {}; expenses.forEach((e) => { sums[e.category] = (sums[e.category] || 0) + e.amount; });
+    $("expBreak").innerHTML = CATS.filter((c) => sums[c[0]]).map((c) =>
+      `<div class="exp-cat"><span>${c[1]}</span><b>৳ ${fmt(sums[c[0]])}</b><div class="bar"><i style="width:${total ? Math.round(sums[c[0]] * 100 / total) : 0}%"></i></div></div>`).join("") || "—";
+    const rows = expenses.filter((e) => (fc === "ALL" || e.category === fc) &&
+      (!q || (e.desc + " " + e.payee).toLowerCase().includes(q)));
+    $("expBody").innerHTML = rows.length ? rows.map((e) =>
+      `<tr><td>${esc(e.date)}</td><td><span class="date-chip">${catLabel(e.category)}</span></td><td>${esc(e.desc)}</td><td>${esc(e.payee)}</td>` +
+      `<td class="num">${fmt(e.amount)}</td><td class="no-print"><button type="button" class="btn btn-outline" style="padding:4px 8px;font-size:.78rem" data-exp-edit="${esc(e.id)}">✏️ এডিট</button> ` +
+      `<button type="button" class="btn btn-danger" data-exp-del="${esc(e.id)}">মুছুন</button></td></tr>`).join("")
+      : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px">কোনো খরচ পাওয়া যায়নি</td></tr>`;
+    $("expFoot").innerHTML = rows.length ? `<tr><th colspan="4">মোট</th><th class="num">৳ ${fmt(rows.reduce((a, e) => a + e.amount, 0))}</th><th class="no-print"></th></tr>` : "";
+  }
+  function resetExpForm() {
+    editingId = null; $("expForm").reset(); $("expDate").value = getTodayIso();
+    $("expSubmitBtn").textContent = "খরচ সেভ করুন"; $("expCancelBtn").style.display = "none"; $("expFormTitle").textContent = "➕ নতুন খরচ এন্ট্রি";
+  }
+  function startExpSync(tries) {
+    tries = tries || 0;
+    if (!isAdmin() || expSyncOn) return;
+    const f = window.fbSync;
+    if (!f || !f.startExpenses || !f.isReady()) { if (tries < 30) setTimeout(() => startExpSync(tries + 1), 1000); return; }
+    expSyncOn = true;
+    f.startExpenses((list) => {
+      if (!isAdmin()) return;
+      if (!list.length && expenses.length) expenses.forEach((e) => f.saveExpense(e));
+      else { expenses = list.sort(byDate); persist(); }
+      renderExpenses();
+    });
+  }
+  $("expForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!isAdmin()) { deny(); return; }
+    const amount = Math.round(Number($("expAmount").value));
+    if (!(amount > 0)) { showToast("সঠিক খরচের পরিমাণ দিন!"); return; }
+    const rec = {
+      id: editingId || "EXP" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      date: $("expDate").value || getTodayIso(), category: $("expCat").value,
+      desc: $("expDesc").value.trim().slice(0, 200), payee: $("expPayee").value.trim().slice(0, 120), amount, updatedAt: Date.now()
+    };
+    const i = expenses.findIndex((x) => x.id === rec.id);
+    if (i >= 0) expenses[i] = rec; else expenses.push(rec);
+    expenses.sort(byDate); persist();
+    if (window.fbSync && window.fbSync.saveExpense) window.fbSync.saveExpense(rec);
+    showToast(i >= 0 ? "খরচ আপডেট হয়েছে!" : "খরচ সেভ হয়েছে!");
+    resetExpForm(); renderExpenses();
+  });
+  $("expCancelBtn").addEventListener("click", resetExpForm);
+  $("expBody").addEventListener("click", (e) => {
+    if (!isAdmin()) return;
+    const ed = e.target.closest("[data-exp-edit]"), del = e.target.closest("[data-exp-del]");
+    if (ed) {
+      const x = expenses.find((r) => r.id === ed.dataset.expEdit); if (!x) return;
+      editingId = x.id; $("expDate").value = x.date; $("expCat").value = x.category; $("expDesc").value = x.desc;
+      $("expPayee").value = x.payee; $("expAmount").value = x.amount;
+      $("expSubmitBtn").textContent = "খরচ আপডেট করুন"; $("expCancelBtn").style.display = ""; $("expFormTitle").textContent = "✏️ খরচ এডিট করুন";
+      $("expForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    } else if (del && confirm("এই খরচটি মুছে ফেলতে চান?")) {
+      expenses = expenses.filter((r) => r.id !== del.dataset.expDel); persist();
+      if (window.fbSync && window.fbSync.deleteExpense) window.fbSync.deleteExpense(del.dataset.expDel);
+      showToast("খরচ মুছে ফেলা হয়েছে।"); renderExpenses();
+    }
+  });
+  $("expSearch").addEventListener("input", renderExpenses);
+  $("expFilterCat").addEventListener("change", renderExpenses);
+  $("expenseTabBtn").addEventListener("click", () => { renderExpenses(); });
+
+  /* ---------- 5. Edit button in the summary table (admin only) ---------- */
+  function syncEditCol() {
+    const body = $("memberTableBody"); if (!body) return;
+    const table = body.closest("table"), hr = table && table.querySelector("thead tr");
+    if (!isAdmin()) { document.querySelectorAll(".bf-th-act,.bf-act").forEach((x) => x.remove()); return; }
+    if (hr && !hr.querySelector(".bf-th-act")) { const th = document.createElement("th"); th.className = "bf-th-act no-print"; th.textContent = "অ্যাকশন"; hr.appendChild(th); }
+    body.querySelectorAll("tr").forEach((tr) => {
+      if (tr.querySelector(".bf-act")) return;
+      const id = tr.cells[0] && tr.cells[0].textContent.trim();
+      if (!id || !members.some((m) => m.id === id)) return;
+      const td = document.createElement("td"); td.className = "bf-act no-print";
+      td.innerHTML = `<button type="button" class="btn btn-outline" style="padding:4px 8px;font-size:.78rem" data-bf-edit="${esc(id)}">✏️ এডিট</button>`;
+      tr.appendChild(td);
+    });
+    const ft = $("memberTableFoot");
+    if (ft) ft.querySelectorAll("tr").forEach((tr) => { if (!tr.querySelector(".bf-act")) { const td = document.createElement("td"); td.className = "bf-act no-print"; tr.appendChild(td); } });
+  }
+  $("memberTableBody").addEventListener("click", (e) => { const b = e.target.closest("[data-bf-edit]"); if (b) window.editMemberInfo(b.dataset.bfEdit); });
+
+  /* ---------- 6. Hooks into the existing app ---------- */
+  const _arv = window.applyRoleView;
+  window.applyRoleView = function () {
+    _arv();
+    syncEditCol();
+    if (isAdmin()) {
+      loadExp(); fillCatSelects(); resetExpForm(); renderExpenses(); startExpSync();
+      const p = getAdminPass();
+      if (p === "1234" || p === "H$" + hashPin("admin", "1234")) setTimeout(() => showToast("ডিফল্ট পিন (1234) ব্যবহার হচ্ছে — নিরাপত্তার জন্য এখনই অ্যাডমিন পিন বদলান।"), 900);
+    }
+  };
+  const _rcat = window.renderCurrentActiveTab;
+  window.renderCurrentActiveTab = function () {
+    if (typeof activeTabName !== "undefined" && activeTabName === "expense") { renderExpenses(); return; }
+    _rcat();
+    syncEditCol();
+  };
+  const _lo = window.logout;
+  window.logout = function () {
+    _lo();
+    expenses = []; editingId = null; expSyncOn = false;
+    if (window.fbSync && window.fbSync.stopExpenses) window.fbSync.stopExpenses();
+    ["expCards", "expBody", "expFoot", "expBreak"].forEach((id) => { const el = $(id); if (el) el.innerHTML = ""; });
+    document.querySelectorAll(".bf-th-act,.bf-act").forEach((x) => x.remove());
+  };
+
+  /* ---------- 7. Language toggle buttons + start ---------- */
+  function mkBtn() { const b = document.createElement("button"); b.type = "button"; b.className = "lang-btn"; b.onclick = () => setLang(lang === "en" ? "bn" : "en"); return b; }
+  const hr = document.querySelector(".header-right"); if (hr) hr.insertBefore(mkBtn(), hr.firstChild);
+  const lc = document.querySelector(".login-card"); if (lc) lc.insertBefore(mkBtn(), lc.firstChild);
+  applyLang();
+})();
+
+  </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
@@ -10976,6 +11771,21 @@
             await setDoc(doc(db, "bf_members", sid), sanitizeMember(Object.assign({}, memberObj, { hasPin: false })));
           }
         } catch (err) { handleFirestoreError(err); }
+      },
+      startExpenses(cb) {
+        if (!ready || !db || this._expUnsub) return;
+        this._expUnsub = onSnapshot(collection(db, "bf_expenses"), (snap) => {
+          const l = []; snap.forEach(d => l.push(d.data())); cb(l);
+        }, (err) => handleFirestoreError(err));
+      },
+      stopExpenses() { if (this._expUnsub) { this._expUnsub(); this._expUnsub = null; } },
+      async saveExpense(e) {
+        if (!ready || !db || !e) return;
+        try { await setDoc(doc(db, "bf_expenses", String(e.id)), e); } catch (err) { handleFirestoreError(err); }
+      },
+      async deleteExpense(id) {
+        if (!ready || !db) return;
+        try { await deleteDoc(doc(db, "bf_expenses", String(id))); } catch (err) { handleFirestoreError(err); }
       },
       async fetchAdminHash() {
         if (!ready || !db) return null;
