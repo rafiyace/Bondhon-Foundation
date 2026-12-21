@@ -11298,6 +11298,7 @@ tbody tr:hover{background:#eaf7f1}
     ["ক্লাউড আপলোড ব্যর্থ হয়েছে — Firebase Console সেটিংস দেখুন।", "Cloud upload failed — check Firebase Console settings."]
   ];
   PAIRS.push(
+    ["⚠️ ক্লাউডে সেভ হয়নি — Firebase Rules দেখুন।", "⚠️ Not saved to the cloud — check Firebase Rules."],
     ["হিসাব পোর্টাল", "Accounts Portal"], ["জমার তারিখ, প্রফিট ও কিস্তির হিসাব", "deposit dates, profit and installments"],
     ["সবার জমার সারাংশ", "Everyone's Deposit Summary"],
     ["মোট রেজিস্ট্রেশন ফী (সমিতির তহবিল)", "Total registration fees (association fund)"], ["তহবিলের ব্যালেন্স (ফী − খরচ)", "Fund balance (fees − expenses)"],
@@ -11433,7 +11434,7 @@ tbody tr:hover{background:#eaf7f1}
                 ["aid", "দান ও সহায়তা"], ["salary", "সম্মানী/বেতন"], ["other", "অন্যান্য"]];
   const catLabel = (k) => (CATS.find((c) => c[0] === k) || CATS[CATS.length - 1])[1];
   let expenses = [], editingId = null, expSyncOn = false;
-  const byDate = (a, b) => String(b.date || "").localeCompare(String(a.date || ""));
+  const byDate = (a, b) => String(b.date || "").localeCompare(String(a.date || "")) || String(b.id || "").localeCompare(String(a.id || ""));
   const persist = () => { try { localStorage.setItem(EXP_KEY, JSON.stringify(expenses)); } catch (_) {} };
   function loadExp() { try { expenses = (JSON.parse(localStorage.getItem(EXP_KEY)) || []).sort(byDate); } catch (_) { expenses = []; } }
 
@@ -11457,7 +11458,7 @@ tbody tr:hover{background:#eaf7f1}
     const sums = {}; expenses.forEach((e) => { sums[e.category] = (sums[e.category] || 0) + e.amount; });
     $("expBreak").innerHTML = CATS.filter((c) => sums[c[0]]).map((c) =>
       `<div class="exp-cat"><span>${c[1]}</span><b>৳ ${fmt(sums[c[0]])}</b><div class="bar"><i style="width:${total ? Math.round(sums[c[0]] * 100 / total) : 0}%"></i></div></div>`).join("") || "—";
-    const rows = expenses.filter((e) => (fc === "ALL" || e.category === fc) &&
+    const rows = expenses.slice().sort(byDate).filter((e) => (fc === "ALL" || e.category === fc) &&
       (!q || (e.desc + " " + e.payee).toLowerCase().includes(q)));
     $("expBody").innerHTML = rows.length ? rows.map((e) =>
       `<tr><td>${esc(e.date)}</td><td><span class="date-chip">${catLabel(e.category)}</span></td><td>${esc(e.desc)}</td><td>${esc(e.payee)}</td>` +
@@ -11548,20 +11549,21 @@ tbody tr:hover{background:#eaf7f1}
     const l = getMethodOptionsList(); if (cur && !l.includes(cur)) l.push(cur);
     return `<option value="">— নেই —</option>` + l.map((x) => `<option value="${esc(x)}"${x === cur ? " selected" : ""}>${esc(x)}</option>`).join("");
   };
+  const maskM = (v) => (v ? (isAdmin() ? esc(v) : "Bank") : "—");
   function addXCols(bodyId, footId) {
     const body = $(bodyId); if (!body) return;
     const table = body.closest("table"), hr = table && table.querySelector("thead tr");
-    if (hr) [["প্রফিট মাধ্যম", ""], ["রেজি. ফী (৳)", "num"], ["ফী-র মাধ্যম", ""]].forEach(([t, c]) => { const th = document.createElement("th"); th.className = "bf-th-x " + c; th.textContent = t; hr.appendChild(th); });
+    if (hr) (isAdmin() ? [["প্রফিট মাধ্যম", ""], ["রেজি. ফী (৳)", "num"], ["ফী-র মাধ্যম", ""]] : [["প্রফিট মাধ্যম", ""]]).forEach(([t, c]) => { const th = document.createElement("th"); th.className = "bf-th-x " + c; th.textContent = t; hr.appendChild(th); });
     body.querySelectorAll("tr").forEach((tr) => {
       const id = tr.cells[0] && tr.cells[0].textContent.trim(), m = members.find((x) => x.id === id); if (!m) return;
-      [[esc(m.profitMethod || "—"), ""], [fmt(m.regFee), "num"], [esc(m.regFeeMethod || "—"), ""]].forEach(([h, c]) => {
+      (isAdmin() ? [[maskM(m.profitMethod), ""], [fmt(m.regFee), "num"], [maskM(m.regFeeMethod), ""]] : [[(Number(m.excelProfit) > 0 || m.profitMethod) ? "Bank" : "—", ""]]).forEach(([h, c]) => {
         const td = document.createElement("td"); td.className = "bf-x " + c; td.innerHTML = h; tr.appendChild(td);
       });
     });
     const ft = $(footId);
     if (ft) ft.querySelectorAll("tr").forEach((tr) => {
       const tot = Array.from(body.querySelectorAll("tr")).reduce((a, r) => { const m = members.find((x) => x.id === (r.cells[0] && r.cells[0].textContent.trim())); return a + (m ? Number(m.regFee) || 0 : 0); }, 0);
-      [["", ""], ["৳ " + fmt(tot), "num"], ["", ""]].forEach(([h, c]) => { const td = document.createElement("td"); td.className = "bf-x " + c; td.textContent = h; tr.appendChild(td); });
+      (isAdmin() ? [["", ""], ["৳ " + fmt(tot), "num"], ["", ""]] : [["", ""]]).forEach(([h, c]) => { const td = document.createElement("td"); td.className = "bf-x " + c; td.textContent = h; tr.appendChild(td); });
     });
   }
   function syncCols() {
@@ -11622,7 +11624,7 @@ tbody tr:hover{background:#eaf7f1}
     showToast(f === "regFee" ? "রেজিস্ট্রেশন ফী সেভ হয়েছে!" : f === "profitMethod" ? "প্রফিটের মাধ্যম সেভ হয়েছে!" : "ফী-র মাধ্যম সেভ হয়েছে!");
   });
   function regCard() {
-    const box = $("summaryCards"); if (!box || box.querySelector(".bf-reg") || !currentUser) return;
+    const box = $("summaryCards"); if (!box || box.querySelector(".bf-reg") || !currentUser || !isAdmin()) return;
     const tot = getVisibleMembers().reduce((a, m) => a + (Number(m.regFee) || 0), 0);
     box.insertAdjacentHTML("beforeend", `<div class="stat-card bf-reg"><div class="label">${isAdmin() ? "মোট রেজিস্ট্রেশন ফী" : "আপনার রেজিস্ট্রেশন ফী"}</div><div class="value">৳ ${fmt(tot)}</div></div>`);
   }
@@ -11702,9 +11704,9 @@ tbody tr:hover{background:#eaf7f1}
         dates2025: Array.isArray(m.dates2025) ? m.dates2025.map(String) : [],
         dates2026: Array.isArray(m.dates2026) ? m.dates2026.map(String) : [],
         hasPin: Boolean(m.hasPin),
-        regFee: Math.max(0, Number(m.regFee) || 0),
-        regFeeMethod: String(m.regFeeMethod || "").slice(0, 60),
-        profitMethod: String(m.profitMethod || "").slice(0, 60),
+        ...(Number(m.regFee) > 0 ? { regFee: Math.round(Number(m.regFee)) } : {}),
+        ...(m.regFeeMethod ? { regFeeMethod: String(m.regFeeMethod).slice(0, 60) } : {}),
+        ...(m.profitMethod ? { profitMethod: String(m.profitMethod).slice(0, 60) } : {}),
         updatedAt: Date.now()
       };
       if (typeof m.excelMarginPct === "number" && !isNaN(m.excelMarginPct) && m.excelMarginPct >= 0) {
@@ -11798,6 +11800,7 @@ tbody tr:hover{background:#eaf7f1}
 
     function handleFirestoreError(err) {
       const code = err && err.code ? err.code : "";
+      if (code === "permission-denied" && typeof currentUser !== "undefined" && currentUser && currentUser.role === "admin" && typeof window.showToast === "function") window.showToast("⚠️ ক্লাউডে সেভ হয়নি — Firebase Rules দেখুন।");
       if (code === "permission-denied") {
         if (lastAuthError) {
           setCloudStatus("🔴 Authentication চালু নেই", `🔴 <strong>Anonymous Auth বন্ধ আছে (${lastAuthError})।</strong> Firebase Console → Build → Authentication → Get started → Sign-in method → <strong>Anonymous Enable</strong> করুন। আপাতত লোকাল মোডে চলছে।`, "#fef2f2");
