@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#14532d" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Bondhon Foundation" />
-  <title>Bondhon Foundation — ৩৬ সদস্য ও ৩৭ শেয়ার অটো-হিসাব পোর্টাল (v8)</title>
+  <title>Bondhon Foundation — হিসাব পোর্টাল</title>
   <link rel="icon" type="image/png" sizes="192x192" href="./logo-192.png" />
   <link rel="apple-touch-icon" href="./logo-512.png" />
   <link rel="manifest" href="./manifest.json" />
@@ -302,12 +302,11 @@ tbody tr:hover{background:#eaf7f1}
       <div class="brand-wrap">
         <img src="./logo-192.png" alt="Bandhon Foundation Logo" class="header-logo" id="headerLogoImg" onerror="if(window.__BONDHON_LOGO_DATA && this.src!==window.__BONDHON_LOGO_DATA){this.src=window.__BONDHON_LOGO_DATA;}" />
         <div>
-          <h1>Bondhon Foundation — অটো-হিসাব পোর্টাল</h1>
-          <p id="headerMeta">এক্সেল অনুযায়ী জমার তারিখ, প্রফিট ও কিস্তির স্বয়ংক্রিয় হিসাব</p>
+          <h1>Bondhon Foundation — হিসাব পোর্টাল</h1>
+          <p id="headerMeta">জমার তারিখ, প্রফিট ও কিস্তির হিসাব</p>
         </div>
       </div>
       <div class="header-right">
-        <span class="user-pill" id="cloudSyncBadge" title="Firebase Cloud Sync">🟡 কানেক্ট হচ্ছে...</span>
         <span class="user-pill" id="currentUserPill"></span>
         <button class="btn btn-light" onclick="printActiveTab()">📄 এই ট্যাবের PDF</button>
         <button class="btn btn-light" onclick="logout()">লগ আউট</button>
@@ -484,7 +483,7 @@ tbody tr:hover{background:#eaf7f1}
     <section id="tab-summary" class="tab-panel">
       <div class="panel no-print">
         <div class="panel-header">
-          <h2 id="summaryTabTitle">👥 সবার জমার সারাংশ (অটো আপডেট)</h2>
+          <h2 id="summaryTabTitle">👥 সবার জমার সারাংশ</h2>
           <button class="btn btn-outline" onclick="printActiveTab()">📄 সারাংশ PDF ডাউনলোড</button>
         </div>
         <div class="form-grid admin-only">
@@ -10605,6 +10604,7 @@ tbody tr:hover{background:#eaf7f1}
       m.excelProfit = Math.max(0, Number(document.getElementById("editMemberProfit").value) || 0);
       m.lastDepositDate = document.getElementById("editMemberLastDate").value.trim() || "-";
       m.lastDepositAmount = Math.max(0, Number(document.getElementById("editMemberLastAmount").value) || 0);
+      if (window.bfApplyEditExtras) window.bfApplyEditExtras(m);
 
       const touchedYears = new Set();
       if (newId !== oldId || newName !== oldName) {
@@ -11007,7 +11007,7 @@ tbody tr:hover{background:#eaf7f1}
       box.innerHTML = years.map(y => {
         const rate = getRateForYear(y);
         const isCustom = Object.prototype.hasOwnProperty.call(yearlyRates, String(y));
-        const suffix = isCustom ? "" : " (অটো)";
+        const suffix = "";
         return `<button type="button" class="date-chip" style="cursor:pointer;border:1px solid #cbd5e1;" onclick="selectYearRateForEdit(${y})" title="ক্লিক করে এই বছরের হার পরিবর্তন করুন"><strong>${y}:</strong> ৳ ${rate.toLocaleString()}/শেয়ার${suffix}</button>`;
       }).join("");
     }
@@ -11266,6 +11266,10 @@ tbody tr:hover{background:#eaf7f1}
     ["সালের প্রতি শেয়ার কিস্তির হার", "yearly per-share installment rate"], ["সেভ হয়েছে।", "saved."], ["সেভ হয়েছে!", "saved!"], ["(অটো)", "(auto)"],
     ["-এর সম্পূর্ণ তথ্য আপডেট হয়েছে!", ": details updated!"], ["-এর মাধ্যম", ": method"],
     ["টির মধ্যে", " of "], ["টি দেখানো হচ্ছে", " shown"],
+    ["রেজিস্ট্রেশন ফী (৳)", "Registration fee (৳)"], ["মোট রেজিস্ট্রেশন ফী", "Total registration fee"], ["আপনার রেজিস্ট্রেশন ফী", "Your registration fee"],
+    ["প্রফিটের মাধ্যম", "Profit method"], ["প্রফিট মাধ্যম", "Profit method"], ["রেজি. ফী (৳)", "Reg. fee (৳)"], ["ফী-র মাধ্যম", "Fee method"],
+    ["— নেই —", "— None —"], ["রেজিস্ট্রেশন ফী সেভ হয়েছে!", "Registration fee saved!"], ["প্রফিটের মাধ্যম সেভ হয়েছে!", "Profit method saved!"],
+    ["ফী-র মাধ্যম সেভ হয়েছে!", "Fee method saved!"],
     /* expenses */
     ["খরচের হিসাব (শুধু অ্যাডমিন)", "Expense Accounts (Admin only)"], ["নতুন খরচ এন্ট্রি", "New expense entry"], ["খরচ আপডেট করুন", "Update expense"],
     ["খরচ এডিট করুন", "Edit expense"], ["প্রাপক / কাকে দেওয়া হয়েছে", "Paid to"], ["খরচ সেভ করুন", "Save expense"], ["মোট খরচ", "Total expenses"],
@@ -11293,6 +11297,15 @@ tbody tr:hover{background:#eaf7f1}
     ["সব ডাটা সফলভাবে Firebase ক্লাউডে আপলোড হয়েছে!", "All data uploaded to the Firebase cloud!"],
     ["ক্লাউড আপলোড ব্যর্থ হয়েছে — Firebase Console সেটিংস দেখুন।", "Cloud upload failed — check Firebase Console settings."]
   ];
+  PAIRS.push(
+    ["হিসাব পোর্টাল", "Accounts Portal"], ["জমার তারিখ, প্রফিট ও কিস্তির হিসাব", "deposit dates, profit and installments"],
+    ["সবার জমার সারাংশ", "Everyone's Deposit Summary"],
+    ["মোট রেজিস্ট্রেশন ফী (সমিতির তহবিল)", "Total registration fees (association fund)"], ["তহবিলের ব্যালেন্স (ফী − খরচ)", "Fund balance (fees − expenses)"],
+    ["আপনার রেজিস্ট্রেশন ফী", "Your registration fee"], ["মোট রেজিস্ট্রেশন ফী", "Total registration fees"], ["রেজিস্ট্রেশন ফী (৳)", "Registration fee (৳)"],
+    ["রেজিস্ট্রেশন ফী সেভ হয়েছে!", "Registration fee saved!"], ["প্রফিটের মাধ্যম সেভ হয়েছে!", "Profit method saved!"], ["ফী-র মাধ্যম সেভ হয়েছে!", "Fee method saved!"],
+    ["প্রফিটের মাধ্যম", "Profit method"], ["প্রফিট মাধ্যম", "Profit method"], ["রেজি. ফী (৳)", "Reg. fee (৳)"], ["ফী-র মাধ্যম", "Fee method"], ["— নেই —", "— None —"],
+    ["⚠️ ক্লাউডে খরচ সেভ হয়নি — শুধু এই ডিভাইসে আছে।", "⚠️ Expenses were not saved to the cloud — stored on this device only."]
+  );
   const RX = [
     [/মোট\s*([\d০-৯,]+)টির মধ্যে\s*([\d০-৯,]+)টি দেখানো হচ্ছে/g, "Showing $2 of $1 transactions"],
     [/মোট\s*([\d০-৯,]+)টি লেনদেন দেখানো হচ্ছে/g, "Showing $1 transactions"],
@@ -11378,8 +11391,8 @@ tbody tr:hover{background:#eaf7f1}
   function applyLang() {
     document.documentElement.lang = lang === "en" ? "en" : "bn";
     document.title = lang === "en"
-      ? "Bondhon Foundation — 36 Members & 37 Shares Auto-Accounts Portal"
-      : "Bondhon Foundation — ৩৬ সদস্য ও ৩৭ শেয়ার অটো-হিসাব পোর্টাল";
+      ? "Bondhon Foundation — Accounts Portal"
+      : "Bondhon Foundation — হিসাব পোর্টাল";
     mo.disconnect();
     walk(document.body);
     if (lang === "en") mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
@@ -11434,14 +11447,13 @@ tbody tr:hover{background:#eaf7f1}
     const now = new Date(), ym = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
     const total = expenses.reduce((a, e) => a + e.amount, 0);
     const month = expenses.filter((e) => String(e.date).startsWith(ym)).reduce((a, e) => a + e.amount, 0);
-    let dep = 0;
-    try { const em = getExpectedMonthsFromDate($("calcDate").value); dep = members.reduce((a, m) => a + calculateMemberStatus(m, em).totalPaid, 0); } catch (_) {}
-    const net = dep - total;
+    const fees = members.reduce((s, m) => s + (Number(m.regFee) || 0), 0);
+    const net = fees - total;
     $("expCards").innerHTML =
       `<div class="stat-card"><div class="label">মোট খরচ</div><div class="value">৳ ${fmt(total)}</div></div>` +
       `<div class="stat-card"><div class="label">এ মাসের খরচ</div><div class="value">৳ ${fmt(month)}</div></div>` +
-      `<div class="stat-card"><div class="label">মোট জমা (সদস্যদের)</div><div class="value">৳ ${fmt(dep)}</div></div>` +
-      `<div class="stat-card"><div class="label">নিট ব্যালেন্স (জমা − খরচ)</div><div class="value ${net < 0 ? "neg" : ""}">৳ ${fmt(net)}</div></div>`;
+      `<div class="stat-card"><div class="label">মোট রেজিস্ট্রেশন ফী (সমিতির তহবিল)</div><div class="value">৳ ${fmt(fees)}</div></div>` +
+      `<div class="stat-card"><div class="label">তহবিলের ব্যালেন্স (ফী − খরচ)</div><div class="value ${net < 0 ? "neg" : ""}">৳ ${fmt(net)}</div></div>`;
     const sums = {}; expenses.forEach((e) => { sums[e.category] = (sums[e.category] || 0) + e.amount; });
     $("expBreak").innerHTML = CATS.filter((c) => sums[c[0]]).map((c) =>
       `<div class="exp-cat"><span>${c[1]}</span><b>৳ ${fmt(sums[c[0]])}</b><div class="bar"><i style="width:${total ? Math.round(sums[c[0]] * 100 / total) : 0}%"></i></div></div>`).join("") || "—";
@@ -11458,18 +11470,21 @@ tbody tr:hover{background:#eaf7f1}
     editingId = null; $("expForm").reset(); $("expDate").value = getTodayIso();
     $("expSubmitBtn").textContent = "খরচ সেভ করুন"; $("expCancelBtn").style.display = "none"; $("expFormTitle").textContent = "➕ নতুন খরচ এন্ট্রি";
   }
+  function noteExp(bad) { const n = $("expNote"); if (n) n.style.display = bad ? "" : "none"; }
+  function pushExp() { const f = window.fbSync; if (f && f.saveExpenses) f.saveExpenses(expenses).then((ok) => noteExp(!ok)); }
   function startExpSync(tries) {
     tries = tries || 0;
     if (!isAdmin() || expSyncOn) return;
     const f = window.fbSync;
     if (!f || !f.startExpenses || !f.isReady()) { if (tries < 30) setTimeout(() => startExpSync(tries + 1), 1000); return; }
     expSyncOn = true;
-    f.startExpenses((list) => {
+    f.startExpenses((items) => {
       if (!isAdmin()) return;
-      if (!list.length && expenses.length) expenses.forEach((e) => f.saveExpense(e));
-      else { expenses = list.sort(byDate); persist(); }
+      noteExp(false);
+      if (items === null) { if (expenses.length) pushExp(); }
+      else { expenses = items.sort(byDate); persist(); }
       renderExpenses();
-    });
+    }, () => { expSyncOn = false; noteExp(true); });
   }
   $("expForm").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -11484,7 +11499,7 @@ tbody tr:hover{background:#eaf7f1}
     const i = expenses.findIndex((x) => x.id === rec.id);
     if (i >= 0) expenses[i] = rec; else expenses.push(rec);
     expenses.sort(byDate); persist();
-    if (window.fbSync && window.fbSync.saveExpense) window.fbSync.saveExpense(rec);
+    pushExp();
     showToast(i >= 0 ? "খরচ আপডেট হয়েছে!" : "খরচ সেভ হয়েছে!");
     resetExpForm(); renderExpenses();
   });
@@ -11500,7 +11515,7 @@ tbody tr:hover{background:#eaf7f1}
       $("expForm").scrollIntoView({ behavior: "smooth", block: "center" });
     } else if (del && confirm("এই খরচটি মুছে ফেলতে চান?")) {
       expenses = expenses.filter((r) => r.id !== del.dataset.expDel); persist();
-      if (window.fbSync && window.fbSync.deleteExpense) window.fbSync.deleteExpense(del.dataset.expDel);
+      pushExp();
       showToast("খরচ মুছে ফেলা হয়েছে।"); renderExpenses();
     }
   });
@@ -11527,11 +11542,96 @@ tbody tr:hover{background:#eaf7f1}
   }
   $("memberTableBody").addEventListener("click", (e) => { const b = e.target.closest("[data-bf-edit]"); if (b) window.editMemberInfo(b.dataset.bfEdit); });
 
+
+  /* ---------- 5b. Profit method + registration fee (+ method) per member ---------- */
+  const methodOpts = (cur) => {
+    const l = getMethodOptionsList(); if (cur && !l.includes(cur)) l.push(cur);
+    return `<option value="">— নেই —</option>` + l.map((x) => `<option value="${esc(x)}"${x === cur ? " selected" : ""}>${esc(x)}</option>`).join("");
+  };
+  function addXCols(bodyId, footId) {
+    const body = $(bodyId); if (!body) return;
+    const table = body.closest("table"), hr = table && table.querySelector("thead tr");
+    if (hr) [["প্রফিট মাধ্যম", ""], ["রেজি. ফী (৳)", "num"], ["ফী-র মাধ্যম", ""]].forEach(([t, c]) => { const th = document.createElement("th"); th.className = "bf-th-x " + c; th.textContent = t; hr.appendChild(th); });
+    body.querySelectorAll("tr").forEach((tr) => {
+      const id = tr.cells[0] && tr.cells[0].textContent.trim(), m = members.find((x) => x.id === id); if (!m) return;
+      [[esc(m.profitMethod || "—"), ""], [fmt(m.regFee), "num"], [esc(m.regFeeMethod || "—"), ""]].forEach(([h, c]) => {
+        const td = document.createElement("td"); td.className = "bf-x " + c; td.innerHTML = h; tr.appendChild(td);
+      });
+    });
+    const ft = $(footId);
+    if (ft) ft.querySelectorAll("tr").forEach((tr) => {
+      const tot = Array.from(body.querySelectorAll("tr")).reduce((a, r) => { const m = members.find((x) => x.id === (r.cells[0] && r.cells[0].textContent.trim())); return a + (m ? Number(m.regFee) || 0 : 0); }, 0);
+      [["", ""], ["৳ " + fmt(tot), "num"], ["", ""]].forEach(([h, c]) => { const td = document.createElement("td"); td.className = "bf-x " + c; td.textContent = h; tr.appendChild(td); });
+    });
+  }
+  function syncCols() {
+    document.querySelectorAll(".bf-th-x,.bf-x,.bf-th-act,.bf-act").forEach((x) => x.remove());
+    addXCols("memberTableBody", "memberTableFoot");
+    addXCols("detailedSummaryBody", "detailedSummaryFoot");
+    syncEditCol();
+  }
+  function injectModalFields() {
+    const p = $("editMemberProfit"); if (!p || $("editMemberRegFee")) return;
+    p.closest(".field").insertAdjacentHTML("afterend",
+      `<div class="field"><label for="editMemberProfitMethod">প্রফিটের মাধ্যম</label><select id="editMemberProfitMethod"></select></div>` +
+      `<div class="field"><label for="editMemberRegFee">রেজিস্ট্রেশন ফী (৳)</label><input type="number" id="editMemberRegFee" min="0" step="1" /></div>` +
+      `<div class="field"><label for="editMemberRegMethod">ফী-র মাধ্যম</label><select id="editMemberRegMethod"></select></div>`);
+  }
+  const _emi = window.editMemberInfo;
+  window.editMemberInfo = function (id) {
+    _emi.call(this, id);
+    const m = members.find((x) => x.id === id); if (!m) return;
+    injectModalFields();
+    $("editMemberProfitMethod").innerHTML = methodOpts(m.profitMethod || "");
+    $("editMemberRegFee").value = Number(m.regFee) || 0;
+    $("editMemberRegMethod").innerHTML = methodOpts(m.regFeeMethod || "");
+    if (lang === "en") walk($("memberEditModal"));
+  };
+  window.bfApplyEditExtras = function (m) {
+    if (!isAdmin() || !$("editMemberRegFee")) return;
+    m.profitMethod = $("editMemberProfitMethod").value;
+    m.regFee = Math.max(0, Number($("editMemberRegFee").value) || 0);
+    m.regFeeMethod = $("editMemberRegMethod").value;
+  };
+  const _rau = window.renderAdminUsers;
+  window.renderAdminUsers = function () {
+    _rau();
+    const body = $("adminUsersBody"), hr = body.closest("table").querySelector("thead tr");
+    if (!hr.querySelector(".bf-th-au")) {
+      const ref = hr.children[5];
+      const mk = (t) => { const th = document.createElement("th"); th.className = "bf-th-au"; th.textContent = t; return th; };
+      ref.after(mk("প্রফিটের মাধ্যম"), mk("রেজিস্ট্রেশন ফী (৳)"), mk("ফী-র মাধ্যম"));
+    }
+    body.querySelectorAll("tr").forEach((tr) => {
+      if (tr.querySelector(".bf-au")) return;
+      const id = tr.cells[0] && tr.cells[0].textContent.trim(), m = members.find((x) => x.id === id); if (!m) return;
+      const mk = (h) => { const td = document.createElement("td"); td.className = "bf-au"; td.innerHTML = h; return td; };
+      const sel = (f, cur) => `<select data-bf-f="${f}" data-id="${esc(id)}" style="padding:4px 6px;max-width:130px">${methodOpts(cur)}</select>`;
+      tr.cells[5].after(mk(sel("profitMethod", m.profitMethod || "")),
+        mk(`<input type="number" min="0" data-bf-f="regFee" data-id="${esc(id)}" value="${Number(m.regFee) || 0}" style="width:90px;padding:4px 6px;" />`),
+        mk(sel("regFeeMethod", m.regFeeMethod || "")));
+    });
+  };
+  $("adminUsersBody").addEventListener("change", (e) => {
+    const t = e.target.closest("[data-bf-f]"); if (!t) return;
+    if (!isAdmin()) { deny(); return; }
+    const m = members.find((x) => x.id === t.dataset.id); if (!m) return;
+    const f = t.dataset.bfF;
+    m[f] = f === "regFee" ? Math.max(0, Number(t.value) || 0) : String(t.value || "");
+    saveData(); syncMemberCloud(m); renderAll();
+    showToast(f === "regFee" ? "রেজিস্ট্রেশন ফী সেভ হয়েছে!" : f === "profitMethod" ? "প্রফিটের মাধ্যম সেভ হয়েছে!" : "ফী-র মাধ্যম সেভ হয়েছে!");
+  });
+  function regCard() {
+    const box = $("summaryCards"); if (!box || box.querySelector(".bf-reg") || !currentUser) return;
+    const tot = getVisibleMembers().reduce((a, m) => a + (Number(m.regFee) || 0), 0);
+    box.insertAdjacentHTML("beforeend", `<div class="stat-card bf-reg"><div class="label">${isAdmin() ? "মোট রেজিস্ট্রেশন ফী" : "আপনার রেজিস্ট্রেশন ফী"}</div><div class="value">৳ ${fmt(tot)}</div></div>`);
+  }
+
   /* ---------- 6. Hooks into the existing app ---------- */
   const _arv = window.applyRoleView;
   window.applyRoleView = function () {
     _arv();
-    syncEditCol();
+    syncCols();
     if (isAdmin()) {
       loadExp(); fillCatSelects(); resetExpForm(); renderExpenses(); startExpSync();
       const p = getAdminPass();
@@ -11542,7 +11642,8 @@ tbody tr:hover{background:#eaf7f1}
   window.renderCurrentActiveTab = function () {
     if (typeof activeTabName !== "undefined" && activeTabName === "expense") { renderExpenses(); return; }
     _rcat();
-    syncEditCol();
+    syncCols();
+    if (typeof activeTabName !== "undefined" && activeTabName === "dashboard") regCard();
   };
   const _lo = window.logout;
   window.logout = function () {
@@ -11550,13 +11651,19 @@ tbody tr:hover{background:#eaf7f1}
     expenses = []; editingId = null; expSyncOn = false;
     if (window.fbSync && window.fbSync.stopExpenses) window.fbSync.stopExpenses();
     ["expCards", "expBody", "expFoot", "expBreak"].forEach((id) => { const el = $(id); if (el) el.innerHTML = ""; });
-    document.querySelectorAll(".bf-th-act,.bf-act").forEach((x) => x.remove());
+    document.querySelectorAll(".bf-th-act,.bf-act,.bf-th-x,.bf-x,.bf-th-au,.bf-au").forEach((x) => x.remove());
   };
 
   /* ---------- 7. Language toggle buttons + start ---------- */
   function mkBtn() { const b = document.createElement("button"); b.type = "button"; b.className = "lang-btn"; b.onclick = () => setLang(lang === "en" ? "bn" : "en"); return b; }
   const hr = document.querySelector(".header-right"); if (hr) hr.insertBefore(mkBtn(), hr.firstChild);
   const lc = document.querySelector(".login-card"); if (lc) lc.insertBefore(mkBtn(), lc.firstChild);
+  (function () {
+    const note = document.createElement("div");
+    note.id = "expNote"; note.className = "notice-box"; note.style.cssText = "display:none;background:#fef3c7;color:#92400e;margin-bottom:12px";
+    note.textContent = "⚠️ ক্লাউডে খরচ সেভ হয়নি — শুধু এই ডিভাইসে আছে।";
+    $("tab-expense").insertBefore(note, $("expCards"));
+  })();
   applyLang();
 })();
 
@@ -11595,6 +11702,9 @@ tbody tr:hover{background:#eaf7f1}
         dates2025: Array.isArray(m.dates2025) ? m.dates2025.map(String) : [],
         dates2026: Array.isArray(m.dates2026) ? m.dates2026.map(String) : [],
         hasPin: Boolean(m.hasPin),
+        regFee: Math.max(0, Number(m.regFee) || 0),
+        regFeeMethod: String(m.regFeeMethod || "").slice(0, 60),
+        profitMethod: String(m.profitMethod || "").slice(0, 60),
         updatedAt: Date.now()
       };
       if (typeof m.excelMarginPct === "number" && !isNaN(m.excelMarginPct) && m.excelMarginPct >= 0) {
@@ -11772,20 +11882,18 @@ tbody tr:hover{background:#eaf7f1}
           }
         } catch (err) { handleFirestoreError(err); }
       },
-      startExpenses(cb) {
+      startExpenses(cb, errCb) {
         if (!ready || !db || this._expUnsub) return;
-        this._expUnsub = onSnapshot(collection(db, "bf_expenses"), (snap) => {
-          const l = []; snap.forEach(d => l.push(d.data())); cb(l);
-        }, (err) => handleFirestoreError(err));
+        this._expUnsub = onSnapshot(doc(db, "bf_config", "expenses_v1"), (snap) => {
+          const d = snap.exists() ? snap.data() : null;
+          cb(d && Array.isArray(d.items) ? d.items : null);
+        }, (err) => { this._expUnsub = null; if (errCb) errCb(err); });
       },
       stopExpenses() { if (this._expUnsub) { this._expUnsub(); this._expUnsub = null; } },
-      async saveExpense(e) {
-        if (!ready || !db || !e) return;
-        try { await setDoc(doc(db, "bf_expenses", String(e.id)), e); } catch (err) { handleFirestoreError(err); }
-      },
-      async deleteExpense(id) {
-        if (!ready || !db) return;
-        try { await deleteDoc(doc(db, "bf_expenses", String(id))); } catch (err) { handleFirestoreError(err); }
+      async saveExpenses(items) {
+        if (!ready || !db) return false;
+        try { await setDoc(doc(db, "bf_config", "expenses_v1"), { items: Array.isArray(items) ? items : [], updatedAt: Date.now() }); return true; }
+        catch (err) { return false; }
       },
       async fetchAdminHash() {
         if (!ready || !db) return null;
@@ -11892,6 +12000,18 @@ tbody tr:hover{background:#eaf7f1}
         }
       }
     };
+    (function () {
+      let last = 0;
+      const refresh = () => {
+        if (!ready || !db || document.hidden || Date.now() - last < 15000) return;
+        last = Date.now();
+        window.fbSync.pullAll();
+      };
+      document.addEventListener("visibilitychange", refresh);
+      window.addEventListener("online", refresh);
+      window.addEventListener("focus", refresh);
+    })();
+
   </script>
 </body>
 </html>
