@@ -11418,6 +11418,9 @@ tbody tr:hover{background:#eaf7f1}
     ["Profit & Registration (শুধু অ্যাডমিন)", "Profit & Registration (Admin only)"]
   );
   PAIRS.push(
+    ["🗑 শেয়ার ইতিহাস মুছুন", "🗑 Clear share history"],
+    ["শেয়ার ইতিহাস মুছে ফেলা হয়েছে।", "Share history cleared."],
+    ["শেয়ার ইতিহাস মুছে ফেলতে চান? বর্তমান শেয়ার সংখ্যাই সব সালে ধরা হবে।", "Clear share history? The current share count will apply to all years."],
     ["— বিভিন্ন —", "— Mixed —"], ["প্রফিট মাধ্যম", "Profit method"], ["পেনাল্টি মাধ্যম", "Penalty method"],
     ["কিস্তি (মাসিক জমা)", "Installment (monthly deposit)"], ["রেজিস্ট্রেশন ফী", "Registration fee"], ["প্রফিট", "Profit"], ["পেনাল্টি", "Penalty"],
     ["সেভ হয়েছে!", "Saved!"], ["সঠিক পরিমাণ দিন!", "Enter a valid amount!"]
@@ -11948,13 +11951,32 @@ tbody tr:hover{background:#eaf7f1}
   const shHist = document.createElement("div");
   shHist.id = "bfShareHist"; shHist.style.cssText = "font-size:.78rem;color:var(--muted);margin-top:4px";
   $("editMemberShares").insertAdjacentElement("afterend", shHist);
+  const shClr = document.createElement("button");
+  shClr.type = "button"; shClr.id = "bfShareClear"; shClr.className = "btn btn-outline";
+  shClr.style.cssText = "padding:4px 8px;font-size:.78rem;margin-top:6px;display:none";
+  shClr.textContent = "🗑 শেয়ার ইতিহাস মুছুন";
+  shHist.insertAdjacentElement("afterend", shClr);
+  function refreshShHist(m) {
+    const h = m && Array.isArray(m.shareHistory) && m.shareHistory.length ? m.shareHistory : null;
+    shHist.textContent = h ? "শেয়ার ইতিহাস: " + h.map((e) => (e.year ? e.year + " সাল থেকে: " : "শুরুতে: ") + e.shares).join(" → ") : "";
+    shClr.style.display = h && isAdmin() ? "" : "none";
+  }
+  shClr.addEventListener("click", () => {
+    if (!isAdmin()) { deny(); return; }
+    const m = members.find((x) => x.id === window.__bfEditId); if (!m) return;
+    if (!confirm("শেয়ার ইতিহাস মুছে ফেলতে চান? বর্তমান শেয়ার সংখ্যাই সব সালে ধরা হবে।")) return;
+    delete m.shareHistory;
+    commitMembers([m]);
+    showToast("শেয়ার ইতিহাস মুছে ফেলা হয়েছে।");
+    refreshShHist(m);
+  });
   const _emi5d = window.editMemberInfo;
   window.editMemberInfo = function (id) {
     const m = members.find((x) => x.id === id);
     window.__bfOld = m ? { m, shares: Number(m.shares) || 1 } : null;
     const r = _emi5d.apply(this, arguments);
-    const h = m && Array.isArray(m.shareHistory) && m.shareHistory.length > 1 ? m.shareHistory : null;
-    shHist.textContent = h ? "শেয়ার ইতিহাস: " + h.map((e) => (e.year ? e.year + " সাল থেকে: " : "শুরুতে: ") + e.shares).join(" → ") : "";
+    window.__bfEditId = id;
+    refreshShHist(m);
     return r;
   };
   const _brf5d = window.bfReadFeeFields;
