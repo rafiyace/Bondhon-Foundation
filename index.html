@@ -11422,6 +11422,9 @@ tbody tr:hover{background:#eaf7f1}
     ["কিস্তি (মাসিক জমা)", "Installment (monthly deposit)"], ["রেজিস্ট্রেশন ফী", "Registration fee"], ["প্রফিট", "Profit"], ["পেনাল্টি", "Penalty"],
     ["সেভ হয়েছে!", "Saved!"], ["সঠিক পরিমাণ দিন!", "Enter a valid amount!"]
   );
+  PAIRS.push(
+    ["সর্বমোট (জমা + প্রফিট + রেজি. + পেনাল্টি − খরচ)", "Grand total (deposits + profit + reg. + penalty − expenses)"]
+  );
   const RX = [
     [/মোট\s*([\d০-৯,]+)টির মধ্যে\s*([\d০-৯,]+)টি দেখানো হচ্ছে/g, "Showing $2 of $1 transactions"],
     [/মোট\s*([\d০-৯,]+)টি লেনদেন দেখানো হচ্ছে/g, "Showing $1 transactions"],
@@ -11783,7 +11786,7 @@ tbody tr:hover{background:#eaf7f1}
     const dep = $("depositForm") && $("depositForm").closest(".panel");
     (dep || box).insertAdjacentElement("afterend", p);
     const H = holdings(), keys = Object.keys(H);
-    const fundOf = (h) => h.reg + h.pen - h.exp, totOf = (h) => h.dep + fundOf(h);
+    const fundOf = (h) => h.reg + h.pen - h.exp, totOf = (h) => h.dep + h.pr + fundOf(h);
     keys.sort((x, y) => totOf(H[y]) - totOf(H[x]));
     const T = { dep: 0, pr: 0, reg: 0, pen: 0, exp: 0 };
     const rows = keys.filter((k) => Object.values(H[k]).some((v) => v)).map((k) => {
@@ -11791,7 +11794,8 @@ tbody tr:hover{background:#eaf7f1}
       return `<tr><td><strong>${esc(k)}</strong></td><td class="num">${fmt(h.dep)}</td><td class="num">${fmt(h.pr)}</td><td class="num">${fmt(h.reg)}</td><td class="num">${fmt(h.pen)}</td><td class="num">${fmt(h.exp)}</td><td class="num">${fmt(fundOf(h))}</td><td class="num"><strong>${fmt(totOf(h))}</strong></td></tr>`;
     }).join("");
     const fT = T.reg + T.pen - T.exp;
-    p.innerHTML = `<h2 style="margin-bottom:10px;">💼 মাধ্যম অনুযায়ী মোট টাকা</h2><div class="table-wrap"><table><thead><tr><th>মাধ্যম</th><th class="num">মাসিক জমা</th><th class="num">প্রফিট</th><th class="num">রেজিস্ট্রেশন ফী</th><th class="num">পেনাল্টি</th><th class="num">খরচ (−)</th><th class="num">তহবিল (রেজি. + পেনাল্টি − খরচ)</th><th class="num">সর্বমোট (জমা + তহবিল)</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th>সর্বমোট</th><th class="num">${fmt(T.dep)}</th><th class="num">${fmt(T.pr)}</th><th class="num">${fmt(T.reg)}</th><th class="num">${fmt(T.pen)}</th><th class="num">${fmt(T.exp)}</th><th class="num">৳ ${fmt(fT)}</th><th class="num">৳ ${fmt(T.dep + fT)}</th></tr></tfoot></table></div><p style="color:var(--muted);font-size:.8rem;margin-top:8px;">প্রফিটের টাকা আলাদা কলামে দেখানো হয়েছে; সর্বমোটে ধরা হয়নি। প্রফিট মোট: ৳ ${fmt(T.pr)}</p>`;
+    const gT = T.dep + T.pr + fT;
+    p.innerHTML = `<h2 style="margin-bottom:10px;">💼 মাধ্যম অনুযায়ী মোট টাকা</h2><div class="table-wrap"><table><thead><tr><th>মাধ্যম</th><th class="num">মাসিক জমা</th><th class="num">প্রফিট</th><th class="num">রেজিস্ট্রেশন ফী</th><th class="num">পেনাল্টি</th><th class="num">খরচ (−)</th><th class="num">তহবিল (রেজি. + পেনাল্টি − খরচ)</th><th class="num">সর্বমোট (জমা + প্রফিট + রেজি. + পেনাল্টি − খরচ)</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th>সর্বমোট</th><th class="num">${fmt(T.dep)}</th><th class="num">${fmt(T.pr)}</th><th class="num">${fmt(T.reg)}</th><th class="num">${fmt(T.pen)}</th><th class="num">${fmt(T.exp)}</th><th class="num">৳ ${fmt(fT)}</th><th class="num">৳ ${fmt(gT)}</th></tr></tfoot></table></div>`;
   }
 
   function allEntries() {
