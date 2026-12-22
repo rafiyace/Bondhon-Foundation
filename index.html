@@ -318,9 +318,9 @@ tbody tr:hover{background:#eaf7f1}
       <button class="tab-btn active" data-tab="dashboard">📊 ড্যাশবোর্ড</button>
       <button class="tab-btn" data-tab="summary" id="summaryTabBtn">👥 জমার সারাংশ</button>
       <button class="tab-btn" data-tab="ledger" id="ledgerTabBtn">🧾 সবার জমার বিস্তারিত</button>
-      <button class="tab-btn" data-tab="admin" id="adminTabBtn">🔐 অ্যাডমিন ও পিন</button>
       <button class="tab-btn admin-only" data-tab="expense" id="expenseTabBtn">💸 খরচ</button>
-      <button class="tab-btn admin-only" data-tab="pp" id="ppTabBtn">💰 প্রফিট ও পেনাল্টি</button>
+      <button class="tab-btn admin-only" data-tab="pp" id="ppTabBtn">💰 Profit &amp; Registration</button>
+      <button class="tab-btn" data-tab="admin" id="adminTabBtn">🔐 অ্যাডমিন ও পিন</button>
     </nav>
 
     <!-- TAB 1: DASHBOARD -->
@@ -365,7 +365,7 @@ tbody tr:hover{background:#eaf7f1}
             <label for="depMember">সদস্যের নাম সিলেক্ট করুন</label>
             <select id="depMember" required></select>
           </div>
-          <div class="field">
+          <div class="field"><label for="depKind">ধরন</label><select id="depKind"><option value="installment">কিস্তি (মাসিক জমা)</option><option value="profit">প্রফিট</option><option value="penalty">পেনাল্টি</option><option value="registration">রেজিস্ট্রেশন ফী</option></select></div><div class="field">
             <label for="depYear">জমার বছর</label>
             <select id="depYear">
               <option value="2026" selected>2026 (হার: ১,৫০০/শেয়ার)</option>
@@ -374,7 +374,7 @@ tbody tr:hover{background:#eaf7f1}
           </div>
           <div class="field">
             <label for="depAmount">জমার পরিমাণ (টাকা)</label>
-            <input type="number" id="depAmount" min="1" step="1" placeholder="যেমন: 1500" required />
+            <input type="number" id="depAmount" min="0" step="1" placeholder="যেমন: 1500" />
           </div>
           <div class="field">
             <label for="depDate">তারিখ</label>
@@ -486,10 +486,21 @@ tbody tr:hover{background:#eaf7f1}
     <!-- TAB: PROFIT & PENALTY ENTRIES (admin only) -->
     <section id="tab-pp" class="tab-panel admin-only">
       <div class="panel-header no-print">
-        <h2 style="color:var(--primary);font-size:1.05rem;">💰 প্রফিট ও পেনাল্টি (শুধু অ্যাডমিন)</h2>
+        <h2 style="color:var(--primary);font-size:1.05rem;">💰 Profit & Registration (শুধু অ্যাডমিন)</h2>
         <button class="btn btn-outline" onclick="printActiveTab()">📄 এই ট্যাবের PDF</button>
       </div>
       <div class="cards-grid" id="ppCards"></div>
+      <div class="panel">
+        <h2 style="margin-bottom:10px;">👥 সদস্যভিত্তিক প্রফিট, পেনাল্টি ও রেজিস্ট্রেশন ফী</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>আইডি</th><th>নাম</th><th class="num">প্রফিট (৳)</th><th>প্রফিট মাধ্যম</th><th class="num">পেনাল্টি (৳)</th><th>পেনাল্টি মাধ্যম</th><th class="num">রেজিস্ট্রেশন ফী (৳)</th><th>ফী-র মাধ্যম</th></tr></thead>
+            <tbody id="ppMemBody"></tbody>
+            <tfoot id="ppMemFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+      
       <div class="panel no-print">
         <h2 style="margin-bottom:10px;" id="ppFormTitle">➕ নতুন এন্ট্রি</h2>
         <form id="ppForm" class="form-grid">
@@ -11385,6 +11396,32 @@ tbody tr:hover{background:#eaf7f1}
     ["নতুন শেয়ার সংখ্যা কোন সাল থেকে কার্যকর হবে?", "From which year does the new share count apply?"],
     ["শেয়ার ইতিহাস:", "Share history:"], ["সাল থেকে:", "onward:"], ["শুরুতে:", "Initially:"]
   );
+  PAIRS.push(
+    ["মাধ্যম অনুযায়ী মোট টাকা (প্রফিট বাদে)", "Total money by method"], ["মাধ্যম অনুযায়ী মোট টাকা", "Total money by method"],
+    ["তহবিল (রেজি. + পেনাল্টি − খরচ)", "Fund (reg. + penalty − expenses)"],
+    ["প্রফিটের টাকা আলাদা কলামে দেখানো হয়েছে; সর্বমোটে ধরা হয়নি। প্রফিট মোট:", "Profit is shown in a separate column and not in the grand total. Profit total:"],
+    ["প্রফিট (শুধু অ্যাডমিন)", "Profit (Admin only)"], ["প্রফিট", "Profit"],
+    ["পেনাল্টি (৳)", "Penalty (৳)"], ["পেনাল্টির মাধ্যম", "Penalty method"],
+    ["নতুন পেনাল্টি (৳) — সেভ করলে যোগ হবে", "New penalty (৳) — added on save"],
+    ["মোট প্রফিট জমা", "Total profit received"]
+  );
+  PAIRS.push(
+    ["👥 সদস্যভিত্তিক প্রফিট, পেনাল্টি ও রেজিস্ট্রেশন ফী", "👥 Member-wise profit, penalty & registration fee"],
+    ["মোট", "Total"]
+  );
+  PAIRS.push(
+    ["প্রফিট (৳) — ঐচ্ছিক", "Profit (৳) — optional"], ["পেনাল্টি (৳) — ঐচ্ছিক", "Penalty (৳) — optional"],
+    ["রেজিস্ট্রেশন ফী (৳) — একবার", "Registration fee (৳) — once"],
+    ["প্রফিট / পেনাল্টি / রেজিস্ট্রেশন ফী সেভ হয়েছে!", "Profit / penalty / registration fee saved!"],
+    ["এই সদস্যের রেজিস্ট্রেশন ফী আগেই নেওয়া হয়েছে — Profit & Registration ট্যাবে এডিট করুন", "This member's registration fee was already taken — edit it in the Profit & Registration tab"],
+    ["মোট রেজিস্ট্রেশন ফী", "Total registration fee"], ["সদস্য বাছাই করুন!", "Select a member!"],
+    ["Profit & Registration (শুধু অ্যাডমিন)", "Profit & Registration (Admin only)"]
+  );
+  PAIRS.push(
+    ["— বিভিন্ন —", "— Mixed —"], ["প্রফিট মাধ্যম", "Profit method"], ["পেনাল্টি মাধ্যম", "Penalty method"],
+    ["কিস্তি (মাসিক জমা)", "Installment (monthly deposit)"], ["রেজিস্ট্রেশন ফী", "Registration fee"], ["প্রফিট", "Profit"], ["পেনাল্টি", "Penalty"],
+    ["সেভ হয়েছে!", "Saved!"], ["সঠিক পরিমাণ দিন!", "Enter a valid amount!"]
+  );
   const RX = [
     [/মোট\s*([\d০-৯,]+)টির মধ্যে\s*([\d০-৯,]+)টি দেখানো হচ্ছে/g, "Showing $2 of $1 transactions"],
     [/মোট\s*([\d০-৯,]+)টি লেনদেন দেখানো হচ্ছে/g, "Showing $1 transactions"],
@@ -11634,17 +11671,17 @@ tbody tr:hover{background:#eaf7f1}
   function addXCols(bodyId, footId) {
     const body = $(bodyId); if (!body) return;
     const table = body.closest("table"), hr = table && table.querySelector("thead tr");
-    if (hr) (isAdmin() ? [["রেজি. ফী (৳)", "num"]] : []).forEach(([t, c]) => { const th = document.createElement("th"); th.className = "bf-th-x " + c; th.textContent = t; hr.appendChild(th); });
+    if (hr) [].forEach(([t, c]) => { const th = document.createElement("th"); th.className = "bf-th-x " + c; th.textContent = t; hr.appendChild(th); });
     body.querySelectorAll("tr").forEach((tr) => {
       const id = tr.cells[0] && tr.cells[0].textContent.trim(), m = members.find((x) => x.id === id); if (!m) return;
-      (isAdmin() ? [[fmt(m.regFee), "num"]] : []).forEach(([h, c]) => {
+      [].forEach(([h, c]) => {
         const td = document.createElement("td"); td.className = "bf-x " + c; td.innerHTML = h; tr.appendChild(td);
       });
     });
     const ft = $(footId);
     if (ft) ft.querySelectorAll("tr").forEach((tr) => {
       const tot = Array.from(body.querySelectorAll("tr")).reduce((a, r) => { const m = members.find((x) => x.id === (r.cells[0] && r.cells[0].textContent.trim())); return a + (m ? Number(m.regFee) || 0 : 0); }, 0);
-      (isAdmin() ? [["৳ " + fmt(tot), "num"]] : []).forEach(([h, c]) => { const td = document.createElement("td"); td.className = "bf-x " + c; td.textContent = h; tr.appendChild(td); });
+      [].forEach(([h, c]) => { const td = document.createElement("td"); td.className = "bf-x " + c; td.textContent = h; tr.appendChild(td); });
     });
   }
   function syncCols() {
@@ -11656,43 +11693,40 @@ tbody tr:hover{background:#eaf7f1}
   function injectModalFields() {
     const p = $("editMemberProfit"); if (!p || $("editMemberRegFee")) return;
     p.closest(".field").insertAdjacentHTML("afterend",
-      `<div class="field"><label for="editMemberProfitMethod">প্রফিটের মাধ্যম</label><select id="editMemberProfitMethod"></select></div>` +
       `<div class="field"><label for="editMemberRegFee">রেজিস্ট্রেশন ফী (৳)</label><input type="number" id="editMemberRegFee" min="0" step="1" /></div>` +
-      `<div class="field"><label for="editMemberRegMethod">ফী-র মাধ্যম</label><select id="editMemberRegMethod"></select></div>`);
+      `<div class="field"><label for="editMemberRegMethod">ফী-র মাধ্যম</label><select id="editMemberRegMethod"></select></div>` +
+      `<div class="field"><label for="editMemberPenAmt">নতুন পেনাল্টি (৳) — সেভ করলে যোগ হবে</label><input type="number" id="editMemberPenAmt" min="0" step="1" placeholder="0" /></div>` +
+      `<div class="field"><label for="editMemberPenMethod">পেনাল্টির মাধ্যম</label><select id="editMemberPenMethod"></select></div>`);
   }
   const _emi = window.editMemberInfo;
   window.editMemberInfo = function (id) {
     _emi.call(this, id);
     const m = members.find((x) => x.id === id); if (!m) return;
     injectModalFields();
-    $("editMemberProfitMethod").innerHTML = methodOpts(m.profitMethod || "");
     $("editMemberRegFee").value = Number(m.regFee) || 0;
     $("editMemberRegMethod").innerHTML = methodOpts(m.regFeeMethod || "");
+    $("editMemberPenAmt").value = "";
+    $("editMemberPenMethod").innerHTML = methodOpts("");
     if (lang === "en") walk($("memberEditModal"));
   };
   window.bfApplyEditExtras = function (m) {
     if (!isAdmin() || !$("editMemberRegFee")) return;
-    m.profitMethod = $("editMemberProfitMethod").value;
     m.regFee = Math.max(0, Number($("editMemberRegFee").value) || 0);
     m.regFeeMethod = $("editMemberRegMethod").value;
+    const pa = Math.round(Number($("editMemberPenAmt").value) || 0);
+    if (pa > 0) (m.penalties = m.penalties || []).push({ id: "PN" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), date: getTodayIso(), amount: pa, method: $("editMemberPenMethod").value, note: "" });
   };
   const _rau = window.renderAdminUsers;
   window.renderAdminUsers = function () {
     _rau();
     const body = $("adminUsersBody"), hr = body.closest("table").querySelector("thead tr");
-    if (!hr.querySelector(".bf-th-au")) {
-      const ref = hr.children[5];
-      const mk = (t) => { const th = document.createElement("th"); th.className = "bf-th-au"; th.textContent = t; return th; };
-      ref.after(mk("প্রফিটের মাধ্যম"), mk("রেজিস্ট্রেশন ফী (৳)"), mk("ফী-র মাধ্যম"));
+    if (!hr.dataset.bfAu) {
+      const pIdx = Array.from(hr.children).findIndex((th) => /প্রফিট/.test(th.textContent));
+      if (pIdx >= 0) hr.children[pIdx].remove();
+      hr.dataset.bfAu = "1";
     }
     body.querySelectorAll("tr").forEach((tr) => {
-      if (tr.querySelector(".bf-au")) return;
-      const id = tr.cells[0] && tr.cells[0].textContent.trim(), m = members.find((x) => x.id === id); if (!m) return;
-      const mk = (h) => { const td = document.createElement("td"); td.className = "bf-au"; td.innerHTML = h; return td; };
-      const sel = (f, cur) => `<select data-bf-f="${f}" data-id="${esc(id)}" style="padding:4px 6px;max-width:130px">${methodOpts(cur)}</select>`;
-      tr.cells[5].after(mk(sel("profitMethod", m.profitMethod || "")),
-        mk(`<input type="number" min="0" data-bf-f="regFee" data-id="${esc(id)}" value="${Number(m.regFee) || 0}" style="width:90px;padding:4px 6px;" />`),
-        mk(sel("regFeeMethod", m.regFeeMethod || "")));
+      if (tr.cells[5] && tr.cells[5].querySelector('[onchange^="updateMemberProfit"]')) tr.cells[5].remove();
     });
   };
   $("adminUsersBody").addEventListener("change", (e) => {
@@ -11738,26 +11772,25 @@ tbody tr:hover{background:#eaf7f1}
     let p = $("holdPanel");
     if (!isAdmin()) { if (p) p.remove(); return; }
     const box = $("summaryCards"); if (!box) return;
-    if (!p) { p = document.createElement("div"); p.id = "holdPanel"; p.className = "panel"; box.insertAdjacentElement("afterend", p); }
+    if (!p) { p = document.createElement("div"); p.id = "holdPanel"; p.className = "panel"; }
+    const dep = $("depositForm") && $("depositForm").closest(".panel");
+    (dep || box).insertAdjacentElement("afterend", p);
     const H = holdings(), keys = Object.keys(H);
     const fundOf = (h) => h.reg + h.pen - h.exp, totOf = (h) => h.dep + fundOf(h);
-    keys.sort((a, b) => totOf(H[b]) - totOf(H[a]));
-    const T = { dep: 0, reg: 0, pen: 0, exp: 0 };
-    const r1 = keys.filter((k) => H[k].dep || H[k].reg || H[k].pen || H[k].exp).map((k) => { const h = H[k]; Object.keys(T).forEach((x) => { T[x] += h[x]; });
-      return `<tr><td><strong>${esc(k)}</strong></td><td class="num">${fmt(h.dep)}</td><td class="num">${fmt(h.reg)}</td><td class="num">${fmt(h.pen)}</td><td class="num">${fmt(h.exp)}</td><td class="num">${fmt(fundOf(h))}</td><td class="num"><strong>${fmt(totOf(h))}</strong></td></tr>`; }).join("");
+    keys.sort((x, y) => totOf(H[y]) - totOf(H[x]));
+    const T = { dep: 0, pr: 0, reg: 0, pen: 0, exp: 0 };
+    const rows = keys.filter((k) => Object.values(H[k]).some((v) => v)).map((k) => {
+      const h = H[k]; Object.keys(T).forEach((x) => { T[x] += h[x]; });
+      return `<tr><td><strong>${esc(k)}</strong></td><td class="num">${fmt(h.dep)}</td><td class="num">${fmt(h.pr)}</td><td class="num">${fmt(h.reg)}</td><td class="num">${fmt(h.pen)}</td><td class="num">${fmt(h.exp)}</td><td class="num">${fmt(fundOf(h))}</td><td class="num"><strong>${fmt(totOf(h))}</strong></td></tr>`;
+    }).join("");
     const fT = T.reg + T.pen - T.exp;
-    let tp = 0;
-    const r2 = keys.filter((k) => H[k].pr).sort((a, b) => H[b].pr - H[a].pr).map((k) => { tp += H[k].pr; return `<tr><td><strong>${esc(k)}</strong></td><td class="num">${fmt(H[k].pr)}</td></tr>`; }).join("");
-    p.innerHTML = '<h2 style="margin-bottom:10px;">💼 মাধ্যম অনুযায়ী মোট টাকা (প্রফিট বাদে)</h2><div class="table-wrap"><table><thead><tr><th>মাধ্যম</th><th class="num">মাসিক জমা</th><th class="num">রেজিস্ট্রেশন ফী</th><th class="num">পেনাল্টি</th><th class="num">খরচ (−)</th><th class="num">রেজিস্ট্রেশন + পেনাল্টি − খরচ (তহবিল)</th><th class="num">সর্বমোট (জমা + তহবিল)</th></tr></thead><tbody>' + r1 +
-      `</tbody><tfoot><tr><th>সর্বমোট</th><th class="num">${fmt(T.dep)}</th><th class="num">${fmt(T.reg)}</th><th class="num">${fmt(T.pen)}</th><th class="num">${fmt(T.exp)}</th><th class="num">৳ ${fmt(fT)}</th><th class="num">৳ ${fmt(T.dep + fT)}</th></tr></tfoot></table></div>` +
-      '<h2 style="margin:18px 0 10px;">🌱 প্রফিটের টাকা (আলাদা — সর্বমোটে ধরা হয়নি)</h2><div class="table-wrap"><table><thead><tr><th>মাধ্যম</th><th class="num">প্রফিট</th></tr></thead><tbody>' + (r2 || '<tr><td colspan="2" style="text-align:center;color:var(--muted)">—</td></tr>') +
-      `</tbody><tfoot><tr><th>সর্বমোট</th><th class="num">৳ ${fmt(tp)}</th></tr></tfoot></table></div>`;
+    p.innerHTML = `<h2 style="margin-bottom:10px;">💼 মাধ্যম অনুযায়ী মোট টাকা</h2><div class="table-wrap"><table><thead><tr><th>মাধ্যম</th><th class="num">মাসিক জমা</th><th class="num">প্রফিট</th><th class="num">রেজিস্ট্রেশন ফী</th><th class="num">পেনাল্টি</th><th class="num">খরচ (−)</th><th class="num">তহবিল (রেজি. + পেনাল্টি − খরচ)</th><th class="num">সর্বমোট (জমা + তহবিল)</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th>সর্বমোট</th><th class="num">${fmt(T.dep)}</th><th class="num">${fmt(T.pr)}</th><th class="num">${fmt(T.reg)}</th><th class="num">${fmt(T.pen)}</th><th class="num">${fmt(T.exp)}</th><th class="num">৳ ${fmt(fT)}</th><th class="num">৳ ${fmt(T.dep + fT)}</th></tr></tfoot></table></div><p style="color:var(--muted);font-size:.8rem;margin-top:8px;">প্রফিটের টাকা আলাদা কলামে দেখানো হয়েছে; সর্বমোটে ধরা হয়নি। প্রফিট মোট: ৳ ${fmt(T.pr)}</p>`;
   }
 
   function allEntries() {
     const r = [];
     members.forEach((m) => ["profit", "penalty"].forEach((t) => (m[arrOf(t)] || []).forEach((e) => r.push(Object.assign({}, e, { type: t, mid: m.id, mname: m.name })))));
-    return r.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || String(b.id).localeCompare(String(a.id)));
+    return r.sort((x, y) => String(y.date || "").localeCompare(String(x.date || "")) || String(y.id).localeCompare(String(x.id)));
   }
   function fillPP() {
     const opts = members.map((m) => `<option value="${esc(m.id)}">${esc(m.name)} (${esc(m.id)})</option>`).join("");
@@ -11769,14 +11802,62 @@ tbody tr:hover{background:#eaf7f1}
     ppEdit = null; $("ppForm").reset(); $("ppDate").value = getTodayIso();
     $("ppSubmitBtn").textContent = "এন্ট্রি সেভ করুন"; $("ppCancelBtn").style.display = "none"; $("ppFormTitle").textContent = "➕ নতুন এন্ট্রি";
   }
+  /* ---------- 5e. Member-wise profit / penalty / registration fee (Profit tab) ---------- */
+  const soleOr = (list) => { const u = Array.from(new Set(list.filter(Boolean))); return u.length === 1 ? u[0] : (u.length ? "__MIXED__" : ""); };
+  const mixedOpts = (cur) => {
+    if (cur === "__MIXED__") return '<option value="__MIXED__">— বিভিন্ন —</option>' + methodOpts("");
+    const extra = cur && !getMethodOptionsList().includes(cur) ? `<option value="${esc(cur)}">${esc(cur)}</option>` : "";
+    return extra + methodOpts(cur);
+  };
+  function renderPPMem() {
+    const body = $("ppMemBody"); if (!body || !isAdmin()) return;
+    const list = members.slice().sort((x, y) => String(x.id).localeCompare(String(y.id)));
+    body.innerHTML = list.map((m) => {
+      const pen = (m.penalties || []).reduce((s, x) => s + (Number(x.amount) || 0), 0);
+      const prM = soleOr((m.profitEntries && m.profitEntries.length) ? m.profitEntries.map((x) => x.method) : [m.profitMethod]);
+      const peM = soleOr((m.penalties || []).map((x) => x.method));
+      return `<tr><td>${esc(m.id)}</td><td>${esc(m.name)}</td><td class="num">${fmt(m.excelProfit)}</td>` +
+        `<td><select data-bf-f="profitM" data-id="${esc(m.id)}" style="padding:4px 6px;max-width:130px">${mixedOpts(prM)}</select></td>` +
+        `<td class="num">${fmt(pen)}</td>` +
+        `<td><select data-bf-f="penM" data-id="${esc(m.id)}" style="padding:4px 6px;max-width:130px">${mixedOpts(peM)}</select></td>` +
+        `<td><input type="number" min="0" data-bf-f="regFee" data-id="${esc(m.id)}" value="${Number(m.regFee) || 0}" style="width:90px;padding:4px 6px;" /></td>` +
+        `<td><select data-bf-f="regFeeMethod" data-id="${esc(m.id)}" style="padding:4px 6px;max-width:130px">${methodOpts(m.regFeeMethod || "")}</select></td></tr>`;
+    }).join("");
+    list.forEach((m) => {
+      const pr = soleOr((m.profitEntries && m.profitEntries.length) ? m.profitEntries.map((x) => x.method) : [m.profitMethod]);
+      const pe = soleOr((m.penalties || []).map((x) => x.method));
+      body.querySelectorAll("select[data-bf-f]").forEach((s) => {
+        if (s.dataset.id !== String(m.id)) return;
+        if (s.dataset.bfF === "profitM" && pr !== "__MIXED__") s.value = pr;
+        if (s.dataset.bfF === "penM" && pe !== "__MIXED__") s.value = pe;
+      });
+    });
+    const S = (f) => list.reduce((s, m) => s + (Number(m[f]) || 0), 0);
+    const P = list.reduce((s, m) => s + (m.penalties || []).reduce((q, x) => q + (Number(x.amount) || 0), 0), 0);
+    $("ppMemFoot").innerHTML = `<tr><th colspan="2">মোট</th><th class="num">${fmt(S("excelProfit"))}</th><th></th><th class="num">${fmt(P)}</th><th></th><th class="num">${fmt(S("regFee"))}</th><th></th></tr>`;
+  }
+  $("ppMemBody").addEventListener("change", (e) => {
+    const t = e.target.closest("[data-bf-f]"); if (!t) return;
+    if (!isAdmin()) { deny(); return; }
+    const m = members.find((x) => x.id === t.dataset.id); if (!m) return;
+    const f = t.dataset.bfF;
+    if (f === "profitM") { if (t.value === "__MIXED__") return; (m.profitEntries || []).forEach((x) => { x.method = t.value; }); m.profitMethod = t.value; }
+    else if (f === "penM") { if (t.value === "__MIXED__") return; (m.penalties || []).forEach((x) => { x.method = t.value; }); }
+    else m[f] = f === "regFee" ? Math.max(0, Number(t.value) || 0) : String(t.value || "");
+    saveData(); syncMemberCloud(m); renderAll();
+    showToast("সেভ হয়েছে!");
+  });
+
   function renderPP() {
     if (!isAdmin()) return;
+    renderPPMem();
     if ($("ppMember").options.length !== members.length) fillPP();
     const cur = $("ppMethod").value; $("ppMethod").innerHTML = methodOpts(cur);
     const fm = $("ppFilterMember").value || "ALL", ft = $("ppFilterType").value || "ALL";
     const all = allEntries();
     const sum = (t) => all.filter((e) => e.type === t).reduce((a, e) => a + (Number(e.amount) || 0), 0);
-    $("ppCards").innerHTML = `<div class="stat-card"><div class="label">মোট প্রফিট জমা</div><div class="value">৳ ${fmt(sum("profit"))}</div></div><div class="stat-card"><div class="label">মোট পেনাল্টি</div><div class="value">৳ ${fmt(sum("penalty"))}</div></div>`;
+    const regSum = members.reduce((s, m) => s + (Number(m.regFee) || 0), 0);
+    $("ppCards").innerHTML = `<div class="stat-card"><div class="label">মোট প্রফিট জমা</div><div class="value">৳ ${fmt(sum("profit"))}</div></div><div class="stat-card"><div class="label">মোট পেনাল্টি</div><div class="value">৳ ${fmt(sum("penalty"))}</div></div><div class="stat-card"><div class="label">মোট রেজিস্ট্রেশন ফী</div><div class="value">৳ ${fmt(regSum)}</div></div>`;
     const rows = all.filter((e) => (fm === "ALL" || e.mid === fm) && (ft === "ALL" || e.type === ft));
     $("ppBody").innerHTML = rows.length ? rows.map((e) =>
       `<tr><td>${esc(e.date)}</td><td>${esc(e.mname)} (${esc(e.mid)})</td><td><span class="date-chip">${TYPE_LABEL[e.type]}</span></td><td class="num">${fmt(e.amount)}</td><td>${esc(e.method || "—")}</td><td>${esc(e.note || "")}</td>` +
@@ -11874,6 +11955,52 @@ tbody tr:hover{background:#eaf7f1}
     }
     return _brf5d.apply(this, arguments);
   };
+
+  /* ---------- 5f. Deposit form: one type dropdown decides which fields apply ---------- */
+  const depKind = () => ($("depKind") || {}).value || "installment";
+  function depMethodValue() {
+    let v = ($("depMethod") || {}).value || "";
+    if (v === "__NEW__") { const clean = String(($("newMethodName") || {}).value || "").trim(); v = clean ? addCustomMethod(clean, true) : ""; }
+    return v;
+  }
+  function applyDepKind() {
+    const k = depKind();
+    const show = (id, on) => { const el = $(id); const f = el && el.closest(".field"); if (f) f.style.display = on ? "" : "none"; };
+    show("depYear", k === "installment"); show("depMonth", k === "installment");
+    const lab = document.querySelector('label[for="depAmount"]');
+    if (lab) { lab.textContent = k === "installment" ? "জমার পরিমাণ (টাকা)" : "পরিমাণ (টাকা)"; if (lab.parentNode && lang === "en") walk(lab.parentNode); }
+  }
+  function applyDepExtras(snap) {
+    const m = members.find((x) => x.id === snap.id);
+    if (!m) { showToast("সদস্য বাছাই করুন!"); return false; }
+    let did = false;
+    if (snap.prof > 0) { (m.profitEntries = m.profitEntries || []).push({ id: newId("PF"), date: snap.date, amount: snap.prof, method: snap.profM, note: "" }); m.excelProfit = (Number(m.excelProfit) || 0) + snap.prof; did = true; }
+    if (snap.pen > 0) { (m.penalties = m.penalties || []).push({ id: newId("PN"), date: snap.date, amount: snap.pen, method: snap.penM, note: "" }); did = true; }
+    if (snap.reg > 0) {
+      if (Number(m.regFee) > 0) showToast("এই সদস্যের রেজিস্ট্রেশন ফী আগেই নেওয়া হয়েছে — Profit & Registration ট্যাবে এডিট করুন");
+      else { m.regFee = snap.reg; m.regFeeMethod = snap.regM; did = true; }
+    }
+    if (!did) return false;
+    commitMembers([m]);
+    if ($("depAmount")) $("depAmount").value = "";
+    showToast("সেভ হয়েছে!");
+    if (isAdmin()) renderPP();
+    return true;
+  }
+  const depForm = $("depositForm");
+  depForm.addEventListener("change", (e) => { if (e.target && e.target.id === "depKind") applyDepKind(); });
+  depForm.addEventListener("submit", (e) => {
+    if (!isAdmin() || depKind() === "installment") return; // installment: original flow
+    e.preventDefault(); e.stopImmediatePropagation();
+    const k = depKind(), amt = Math.max(0, Math.round(Number(($("depAmount") || {}).value) || 0));
+    if (!amt) { showToast("সঠিক পরিমাণ দিন!"); return; }
+    const mv = depMethodValue();
+    applyDepExtras({ id: ($("depMember") || {}).value, date: ($("depDate") || {}).value || getTodayIso(),
+      prof: k === "profit" ? amt : 0, profM: k === "profit" ? mv : "",
+      pen: k === "penalty" ? amt : 0, penM: k === "penalty" ? mv : "",
+      reg: k === "registration" ? amt : 0, regM: k === "registration" ? mv : "" });
+  }, true);
+  applyDepKind();
 
   /* ---------- 6. Hooks into the existing app ---------- */
   const _arv = window.applyRoleView;
