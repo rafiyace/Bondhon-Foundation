@@ -11725,21 +11725,15 @@ tbody tr:hover{background:#eaf7f1}
   const _rau = window.renderAdminUsers;
   window.renderAdminUsers = function () {
     _rau();
-    const body = $("adminUsersBody"), hr = body.closest("table").querySelector("thead tr");
-    if (!hr.dataset.bfAu) {
-      const pIdx = Array.from(hr.children).findIndex((th) => /প্রফিট/.test(th.textContent));
-      if (pIdx >= 0) hr.children[pIdx].remove();
-      const th = document.createElement("th"); th.textContent = "NID"; th.className = "bf-th-au";
-      hr.children[3].after(th);
-      hr.dataset.bfAu = "1";
-    }
+    const body = $("adminUsersBody"), thr = body.closest("table").querySelector("thead tr");
+    thr.innerHTML = '<th>আইডি</th><th>নাম</th><th>গ্রাম</th><th>মোবাইল</th><th>NID</th><th class="num">শেয়ার</th><th>পিন স্ট্যাটাস</th><th class="no-print">অ্যাকশন</th>';
     body.querySelectorAll("tr").forEach((tr) => {
-      if (tr.cells[5] && tr.cells[5].querySelector('[onchange^="updateMemberProfit"]')) tr.cells[5].remove();
-      if (tr.cells.length && !tr.querySelector(".bf-nid")) {
-        const m = members.find((x) => x.id === tr.cells[0].textContent.trim());
-        const td = document.createElement("td"); td.className = "bf-nid"; td.textContent = (m && m.nid) || "—";
-        tr.cells[3].after(td);
-      }
+      const profitTd = Array.from(tr.cells).find((td) => td.querySelector('[onchange^="updateMemberProfit"]'));
+      if (profitTd) profitTd.remove();
+      if (tr.querySelector(".bf-nid")) return;
+      const id = tr.cells[0] && tr.cells[0].textContent.trim(), m = members.find((x) => x.id === id);
+      const td = document.createElement("td"); td.className = "bf-nid"; td.textContent = (m && m.nid) || "—";
+      if (tr.cells[3]) tr.cells[3].after(td);
     });
   };
   $("adminUsersBody").addEventListener("change", (e) => {
