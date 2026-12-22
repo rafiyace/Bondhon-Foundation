@@ -11693,6 +11693,7 @@ tbody tr:hover{background:#eaf7f1}
   function injectModalFields() {
     const p = $("editMemberProfit"); if (!p || $("editMemberRegFee")) return;
     p.closest(".field").insertAdjacentHTML("afterend",
+      `<div class="field"><label for="editMemberNid">NID</label><input type="text" id="editMemberNid" maxlength="30" /></div>` +
       `<div class="field"><label for="editMemberRegFee">রেজিস্ট্রেশন ফী (৳)</label><input type="number" id="editMemberRegFee" min="0" step="1" /></div>` +
       `<div class="field"><label for="editMemberRegMethod">ফী-র মাধ্যম</label><select id="editMemberRegMethod"></select></div>` +
       `<div class="field"><label for="editMemberPenAmt">নতুন পেনাল্টি (৳) — সেভ করলে যোগ হবে</label><input type="number" id="editMemberPenAmt" min="0" step="1" placeholder="0" /></div>` +
@@ -11704,15 +11705,20 @@ tbody tr:hover{background:#eaf7f1}
     const m = members.find((x) => x.id === id); if (!m) return;
     injectModalFields();
     $("editMemberRegFee").value = Number(m.regFee) || 0;
+    if ($("editMemberNid")) $("editMemberNid").value = m.nid || "";
     $("editMemberRegMethod").innerHTML = methodOpts(m.regFeeMethod || "");
     $("editMemberPenAmt").value = "";
     $("editMemberPenMethod").innerHTML = methodOpts("");
+    ["editMemberProfit", "editMemberRegFee", "editMemberRegMethod", "editMemberPenAmt", "editMemberPenMethod"].forEach((id) => {
+      const el = $(id), f = el && el.closest(".field"); if (f) f.style.display = "none";
+    });
     if (lang === "en") walk($("memberEditModal"));
   };
   window.bfApplyEditExtras = function (m) {
     if (!isAdmin() || !$("editMemberRegFee")) return;
     m.regFee = Math.max(0, Number($("editMemberRegFee").value) || 0);
     m.regFeeMethod = $("editMemberRegMethod").value;
+    m.nid = String($("editMemberNid") ? $("editMemberNid").value : "").trim().slice(0, 30);
     const pa = Math.round(Number($("editMemberPenAmt").value) || 0);
     if (pa > 0) (m.penalties = m.penalties || []).push({ id: "PN" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), date: getTodayIso(), amount: pa, method: $("editMemberPenMethod").value, note: "" });
   };
@@ -11723,10 +11729,17 @@ tbody tr:hover{background:#eaf7f1}
     if (!hr.dataset.bfAu) {
       const pIdx = Array.from(hr.children).findIndex((th) => /প্রফিট/.test(th.textContent));
       if (pIdx >= 0) hr.children[pIdx].remove();
+      const th = document.createElement("th"); th.textContent = "NID"; th.className = "bf-th-au";
+      hr.children[3].after(th);
       hr.dataset.bfAu = "1";
     }
     body.querySelectorAll("tr").forEach((tr) => {
       if (tr.cells[5] && tr.cells[5].querySelector('[onchange^="updateMemberProfit"]')) tr.cells[5].remove();
+      if (tr.cells.length && !tr.querySelector(".bf-nid")) {
+        const m = members.find((x) => x.id === tr.cells[0].textContent.trim());
+        const td = document.createElement("td"); td.className = "bf-nid"; td.textContent = (m && m.nid) || "—";
+        tr.cells[3].after(td);
+      }
     });
   };
   $("adminUsersBody").addEventListener("change", (e) => {
@@ -11811,7 +11824,7 @@ tbody tr:hover{background:#eaf7f1}
   };
   function renderPPMem() {
     const body = $("ppMemBody"); if (!body || !isAdmin()) return;
-    const list = members.slice().sort((x, y) => String(x.id).localeCompare(String(y.id)));
+    const list = members.slice().sort(byName);
     body.innerHTML = list.map((m) => {
       const pen = (m.penalties || []).reduce((s, x) => s + (Number(x.amount) || 0), 0);
       const prM = soleOr((m.profitEntries && m.profitEntries.length) ? m.profitEntries.map((x) => x.method) : [m.profitMethod]);
@@ -12002,6 +12015,12 @@ tbody tr:hover{background:#eaf7f1}
   }, true);
   applyDepKind();
 
+  /* ---------- 5g. Name order on every page ---------- */
+  const byName = (a, b) => String(a.name || "").localeCompare(String(b.name || ""), "bn");
+  members.sort(byName);
+  const _rall = window.renderAll;
+  window.renderAll = function () { if (Array.isArray(members)) members.sort(byName); return _rall.apply(this, arguments); };
+
   /* ---------- 6. Hooks into the existing app ---------- */
   const _arv = window.applyRoleView;
   window.applyRoleView = function () {
@@ -12085,6 +12104,7 @@ tbody tr:hover{background:#eaf7f1}
         ...(Number(m.regFee) > 0 ? { regFee: Math.round(Number(m.regFee)) } : {}),
         ...(m.regFeeMethod ? { regFeeMethod: String(m.regFeeMethod).slice(0, 60) } : {}),
         ...(m.profitMethod ? { profitMethod: String(m.profitMethod).slice(0, 60) } : {}),
+        ...(m.nid ? { nid: String(m.nid).slice(0, 30) } : {}),
         ...(Array.isArray(m.shareHistory) && m.shareHistory.length ? { shareHistory: m.shareHistory.slice(0, 30).map((e) => ({ year: Math.round(Number(e.year) || 0), shares: Math.max(1, Math.round(Number(e.shares) || 1)) })) } : {}),
         ...(Array.isArray(m.profitEntries) && m.profitEntries.length ? { profitEntries: m.profitEntries.slice(0, 200).map((e) => ({ id: String(e.id || "").slice(0, 40), date: String(e.date || "").slice(0, 20), amount: Math.max(0, Math.round(Number(e.amount) || 0)), method: String(e.method || "").slice(0, 60), note: String(e.note || "").slice(0, 120) })) } : {}),
         ...(Array.isArray(m.penalties) && m.penalties.length ? { penalties: m.penalties.slice(0, 200).map((e) => ({ id: String(e.id || "").slice(0, 40), date: String(e.date || "").slice(0, 20), amount: Math.max(0, Math.round(Number(e.amount) || 0)), method: String(e.method || "").slice(0, 60), note: String(e.note || "").slice(0, 120) })) } : {}),
