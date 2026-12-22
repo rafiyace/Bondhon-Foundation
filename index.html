@@ -193,8 +193,9 @@
   <style id="bf-theme">
 /* ===== Bondhon v8 theme (redesign) ===== */
 :root{--bg:#eef3f1;--surface:#fff;--primary:#0f5c4a;--primary-hover:#0b4a3b;--primary-light:#d9f2e8;--accent:#e9a23b;--text:#12202b;--muted:#5d6b76;--border:#e3e9ee;--radius:16px;--shadow:0 1px 2px rgba(16,40,50,.05),0 8px 24px rgba(16,40,50,.07)}
+html,body{width:100%;min-height:100vh}
 body{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1100px 380px at 50% -120px,#cfeadf,transparent),var(--bg);padding:12px 14px 28px;-webkit-font-smoothing:antialiased}
-.container{max-width:1320px;margin:0 auto}
+.container{max-width:100%!important;width:100%!important;margin:0!important}
 .btn,.tab-btn,input,select{font-family:inherit}
 /* login */
 .login-screen{background:linear-gradient(135deg,#0f5c4a 0%,#127c7a 55%,#1b8fa6 100%);border-radius:24px;padding:20px}
@@ -319,6 +320,7 @@ tbody tr:hover{background:#eaf7f1}
       <button class="tab-btn" data-tab="ledger" id="ledgerTabBtn">🧾 সবার জমার বিস্তারিত</button>
       <button class="tab-btn" data-tab="admin" id="adminTabBtn">🔐 অ্যাডমিন ও পিন</button>
       <button class="tab-btn admin-only" data-tab="expense" id="expenseTabBtn">💸 খরচ</button>
+      <button class="tab-btn admin-only" data-tab="pp" id="ppTabBtn">💰 প্রফিট ও পেনাল্টি</button>
     </nav>
 
     <!-- TAB 1: DASHBOARD -->
@@ -442,6 +444,7 @@ tbody tr:hover{background:#eaf7f1}
         <h2 style="color:var(--primary);font-size:1.05rem;">💸 খরচের হিসাব (শুধু অ্যাডমিন)</h2>
         <button class="btn btn-outline" onclick="printActiveTab()">📄 এই ট্যাবের PDF</button>
       </div>
+      <div class="notice-box no-print" style="margin-bottom:12px;">সকল খরচ রেজিস্ট্রেশন ফী ও পেনাল্টির তহবিল থেকে কাটা হয়; সদস্যদের মাসিক কিস্তি অপরিবর্তিত থাকে।</div>
       <div class="cards-grid" id="expCards"></div>
       <div class="panel no-print">
         <h2 style="margin-bottom:10px;" id="expFormTitle">➕ নতুন খরচ এন্ট্রি</h2>
@@ -450,6 +453,7 @@ tbody tr:hover{background:#eaf7f1}
           <div class="field"><label for="expCat">ক্যাটাগরি</label><select id="expCat"></select></div>
           <div class="field"><label for="expDesc">বিবরণ</label><input type="text" id="expDesc" maxlength="200" placeholder="যেমন: অফিস ভাড়া" /></div>
           <div class="field"><label for="expPayee">প্রাপক / কাকে দেওয়া হয়েছে</label><input type="text" id="expPayee" maxlength="120" /></div>
+          <div class="field"><label for="expMethod">যে মাধ্যম থেকে খরচ</label><select id="expMethod"></select></div>
           <div class="field"><label for="expAmount">পরিমাণ (৳)</label><input type="number" id="expAmount" min="1" step="1" placeholder="যেমন: 1500" required /></div>
           <div class="field" style="display:flex;gap:8px;">
             <button type="submit" class="btn btn-primary" style="flex:1;" id="expSubmitBtn">খরচ সেভ করুন</button>
@@ -471,9 +475,49 @@ tbody tr:hover{background:#eaf7f1}
         <h2 style="margin-bottom:10px;">🧾 খরচের তালিকা</h2>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>তারিখ</th><th>ক্যাটাগরি</th><th>বিবরণ</th><th>প্রাপক</th><th class="num">পরিমাণ (৳)</th><th class="no-print">অ্যাকশন</th></tr></thead>
+            <thead><tr><th>তারিখ</th><th>ক্যাটাগরি</th><th>বিবরণ</th><th>প্রাপক</th><th>মাধ্যম</th><th class="num">পরিমাণ (৳)</th><th class="no-print">অ্যাকশন</th></tr></thead>
             <tbody id="expBody"></tbody>
             <tfoot id="expFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: PROFIT & PENALTY ENTRIES (admin only) -->
+    <section id="tab-pp" class="tab-panel admin-only">
+      <div class="panel-header no-print">
+        <h2 style="color:var(--primary);font-size:1.05rem;">💰 প্রফিট ও পেনাল্টি (শুধু অ্যাডমিন)</h2>
+        <button class="btn btn-outline" onclick="printActiveTab()">📄 এই ট্যাবের PDF</button>
+      </div>
+      <div class="cards-grid" id="ppCards"></div>
+      <div class="panel no-print">
+        <h2 style="margin-bottom:10px;" id="ppFormTitle">➕ নতুন এন্ট্রি</h2>
+        <form id="ppForm" class="form-grid">
+          <div class="field"><label for="ppMember">সদস্য</label><select id="ppMember"></select></div>
+          <div class="field"><label for="ppType">ধরন</label><select id="ppType"><option value="profit">প্রফিট জমা</option><option value="penalty">পেনাল্টি</option></select></div>
+          <div class="field"><label for="ppDate">তারিখ</label><input type="date" id="ppDate" required /></div>
+          <div class="field"><label for="ppAmount">পরিমাণ (৳)</label><input type="number" id="ppAmount" min="1" step="1" required /></div>
+          <div class="field"><label for="ppMethod">মাধ্যম</label><select id="ppMethod"></select></div>
+          <div class="field"><label for="ppNote">নোট / কারণ</label><input type="text" id="ppNote" maxlength="120" /></div>
+          <div class="field" style="display:flex;gap:8px;">
+            <button type="submit" class="btn btn-primary" style="flex:1;" id="ppSubmitBtn">এন্ট্রি সেভ করুন</button>
+            <button type="button" class="btn btn-outline" id="ppCancelBtn" style="display:none;">বাতিল</button>
+          </div>
+        </form>
+      </div>
+      <div class="panel no-print">
+        <div class="form-grid" style="max-width:760px;">
+          <div class="field"><label for="ppFilterMember">সদস্য অনুযায়ী ফিল্টার</label><select id="ppFilterMember"></select></div>
+          <div class="field"><label for="ppFilterType">ধরন</label><select id="ppFilterType"><option value="ALL">সব ধরন</option><option value="profit">প্রফিট জমা</option><option value="penalty">পেনাল্টি</option></select></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 style="margin-bottom:10px;">🧾 এন্ট্রির তালিকা</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>তারিখ</th><th>সদস্য</th><th>ধরন</th><th class="num">পরিমাণ (৳)</th><th>মাধ্যম</th><th>নোট / কারণ</th><th class="no-print">অ্যাকশন</th></tr></thead>
+            <tbody id="ppBody"></tbody>
+            <tfoot id="ppFoot"></tfoot>
           </table>
         </div>
       </div>
@@ -514,7 +558,7 @@ tbody tr:hover{background:#eaf7f1}
               <th class="num">শেয়ার</th>
               <th class="num">জমা ২০২৫</th>
               <th class="num">জমা ২০২৬</th>
-              <th class="num" id="colHeader2027" style="display:none;">জমা ২০২৭+</th>
+              <th class="num" id="colHeader2027" style="display:none;">জমা ২০২৭</th>
               <th class="num">মোট জমা</th>
               <th class="num">প্রত্যাশিত কিস্তি</th>
               <th class="num">পরিশোধিত কিস্তি</th>
@@ -594,7 +638,7 @@ tbody tr:hover{background:#eaf7f1}
                 <th class="num">লেনদেন সংখ্যা</th>
                 <th class="num">২০২৫ (৳)</th>
                 <th class="num">২০২৬ (৳)</th>
-                <th class="num" id="methodColHeader2027" style="display:none;">২০২৭+ (৳)</th>
+                <th class="num" id="methodColHeader2027" style="display:none;">২০২৭ (৳)</th>
                 <th class="num">মোট জমা (৳)</th>
                 <th class="num">অংশ (%)</th>
               </tr>
@@ -757,7 +801,7 @@ tbody tr:hover{background:#eaf7f1}
             <input type="number" id="editMemberDep26" min="0" step="1" required />
           </div>
           <div class="field">
-            <label for="editMemberDep27">জমা ২০২৭+ (৳)</label>
+            <label for="editMemberDep27">জমা ২০২৭ (৳)</label>
             <input type="number" id="editMemberDep27" min="0" step="1" />
           </div>
           <div class="field">
@@ -10119,6 +10163,14 @@ tbody tr:hover{background:#eaf7f1}
       return y <= 2025 ? 1000 : 1500;
     }
 
+    function sharesForYear(m, y) {
+      const h = m && Array.isArray(m.shareHistory) ? m.shareHistory.slice().sort((a, b) => Number(a.year) - Number(b.year)) : [];
+      if (!h.length) return Number(m && m.shares) || 1;
+      let cur = Number(h[0].shares) || 1;
+      h.forEach(e => { if (Number(e.year) <= Number(y)) cur = Number(e.shares) || cur; });
+      return cur;
+    }
+
     function calculateMemberStatus(m, expectedMonths) {
       const shares = Number(m.shares) || 1;
       const paid2025 = Number(m.deposit2025) || 0;
@@ -10131,16 +10183,16 @@ tbody tr:hover{background:#eaf7f1}
       let yr = 2025;
       while (rem > 0) {
         const mInYr = Math.min(12, rem);
-        expectedAmount += mInYr * shares * getRateForYear(yr);
+        expectedAmount += mInYr * sharesForYear(m, yr) * getRateForYear(yr);
         rem -= mInYr;
         yr++;
       }
 
       const dueAmount = Math.max(0, expectedAmount - totalPaid);
-      let paidInstallments = Math.floor(paid2025 / (shares * getRateForYear(2025))) + (paid2026 / (shares * getRateForYear(2026)));
+      let paidInstallments = Math.floor(paid2025 / (sharesForYear(m, 2025) * getRateForYear(2025))) + (paid2026 / (sharesForYear(m, 2026) * getRateForYear(2026)));
       if (m.extraDeposits) {
         Object.keys(m.extraDeposits).forEach(yKey => {
-          paidInstallments += (Number(m.extraDeposits[yKey]) || 0) / (shares * getRateForYear(Number(yKey)));
+          paidInstallments += (Number(m.extraDeposits[yKey]) || 0) / (sharesForYear(m, Number(yKey)) * getRateForYear(Number(yKey)));
         });
       }
       paidInstallments = Number(paidInstallments.toFixed(2));
@@ -11307,6 +11359,32 @@ tbody tr:hover{background:#eaf7f1}
     ["প্রফিটের মাধ্যম", "Profit method"], ["প্রফিট মাধ্যম", "Profit method"], ["রেজি. ফী (৳)", "Reg. fee (৳)"], ["ফী-র মাধ্যম", "Fee method"], ["— নেই —", "— None —"],
     ["⚠️ ক্লাউডে খরচ সেভ হয়নি — শুধু এই ডিভাইসে আছে।", "⚠️ Expenses were not saved to the cloud — stored on this device only."]
   );
+  PAIRS.push(
+    ["প্রফিট ও পেনাল্টি (শুধু অ্যাডমিন)", "Profit & Penalty (Admin only)"], ["প্রফিট ও পেনাল্টি", "Profit & Penalty"], ["আপনার প্রফিট ও পেনাল্টির বিবরণ", "Your profit & penalty details"],
+    ["নতুন এন্ট্রি", "New entry"], ["এন্ট্রি এডিট করুন", "Edit entry"], ["এন্ট্রি সেভ করুন", "Save entry"], ["এন্ট্রি আপডেট করুন", "Update entry"],
+    ["প্রফিট জমা", "Profit received"], ["পেনাল্টি", "Penalty"], ["নোট / কারণ", "Note / reason"], ["ধরন", "Type"], ["সব ধরন", "All types"],
+    ["এন্ট্রির তালিকা", "Entry list"], ["কোনো এন্ট্রি পাওয়া যায়নি", "No entries found"], ["এন্ট্রি সেভ হয়েছে!", "Entry saved!"], ["এন্ট্রি আপডেট হয়েছে!", "Entry updated!"],
+    ["এন্ট্রি মুছে ফেলা হয়েছে।", "Entry deleted."], ["এই এন্ট্রি মুছে ফেলতে চান?", "Delete this entry?"], ["সঠিক পরিমাণ দিন!", "Enter a valid amount!"], ["সদস্য বাছাই করুন!", "Select a member!"],
+    ["রেজিস্ট্রেশন ফী", "Registration fee"], ["মোট প্রফিট জমা", "Total profit received"],
+ ["মোট পেনাল্টি", "Total penalty"],
+    ["মাধ্যম অনুযায়ী মোট টাকা (কোন মাধ্যমে কত আছে)", "Total money by method (how much is held in each)"],
+    ["মাসিক জমা", "Monthly deposits"], ["খরচ (−)", "Expenses (−)"], ["নিট টাকা", "Net money"], ["সর্বমোট", "Grand total"], ["প্রফিট", "Profit"],
+    ["যে মাধ্যম থেকে খরচ", "Paid from (method)"],
+    ["সকল খরচ রেজিস্ট্রেশন ফী তহবিল থেকে কাটা হয়; সদস্যদের মাসিক কিস্তি অপরিবর্তিত থাকে।", "All expenses are deducted from the registration fee fund; members' monthly installments are unchanged."]
+  );
+  PAIRS.push(
+    ["মাধ্যম অনুযায়ী মোট টাকা (প্রফিট বাদে)", "Total money by method (excluding profit)"],
+    ["রেজিস্ট্রেশন + পেনাল্টি − খরচ (তহবিল)", "Registration + Penalty − Expenses (fund)"], ["সর্বমোট (জমা + তহবিল)", "Grand total (deposits + fund)"],
+    ["প্রফিটের টাকা (আলাদা — সর্বমোটে ধরা হয়নি)", "Profit money (separate — not in the grand total)"],
+    ["সমিতির তহবিল (রেজিস্ট্রেশন + পেনাল্টি − খরচ)", "Association fund (Registration + Penalty − Expenses)"],
+    ["মোট রেজিস্ট্রেশন ফী + পেনাল্টি (সমিতির তহবিল)", "Total registration fees + penalties (association fund)"],
+    ["তহবিলের ব্যালেন্স (রেজিস্ট্রেশন + পেনাল্টি − খরচ)", "Fund balance (registration + penalty − expenses)"],
+    ["সকল খরচ রেজিস্ট্রেশন ফী ও পেনাল্টির তহবিল থেকে কাটা হয়; সদস্যদের মাসিক কিস্তি অপরিবর্তিত থাকে।", "All expenses are deducted from the registration fee & penalty fund; members' monthly installments are unchanged."],
+    ["আপনার প্রফিটের বিবরণ", "Your profit details"], ["প্রফিট (৳)", "Profit (৳)"],
+    ["জমা ২০২৭ (৳)", "Paid 2027 (৳)"], ["জমা ২০২৭", "Paid 2027"],
+    ["নতুন শেয়ার সংখ্যা কোন সাল থেকে কার্যকর হবে?", "From which year does the new share count apply?"],
+    ["শেয়ার ইতিহাস:", "Share history:"], ["সাল থেকে:", "onward:"], ["শুরুতে:", "Initially:"]
+  );
   const RX = [
     [/মোট\s*([\d০-৯,]+)টির মধ্যে\s*([\d০-৯,]+)টি দেখানো হচ্ছে/g, "Showing $2 of $1 transactions"],
     [/মোট\s*([\d০-৯,]+)টি লেনদেন দেখানো হচ্ছে/g, "Showing $1 transactions"],
@@ -11401,6 +11479,7 @@ tbody tr:hover{background:#eaf7f1}
   }
   window.setLang = function (l) { lang = l === "en" ? "en" : "bn"; localStorage.setItem("bf_lang", lang); applyLang(); };
   ["confirm", "alert"].forEach((k) => { const f = window[k].bind(window); window[k] = (m) => f(lang === "en" ? T(String(m)) : m); });
+  const _pr = window.prompt.bind(window); window.prompt = (m, d) => _pr(lang === "en" ? T(String(m)) : m, d);
 
   /* ---------- 2. Fixed toast (timer bug) ---------- */
   let toastTimer;
@@ -11439,6 +11518,7 @@ tbody tr:hover{background:#eaf7f1}
   function loadExp() { try { expenses = (JSON.parse(localStorage.getItem(EXP_KEY)) || []).sort(byDate); } catch (_) { expenses = []; } }
 
   function fillCatSelects() {
+    $("expMethod").innerHTML = methodOpts("");
     $("expCat").innerHTML = CATS.map((c) => `<option value="${c[0]}">${c[1]}</option>`).join("");
     $("expFilterCat").innerHTML = `<option value="ALL">সব ক্যাটাগরি</option>` + CATS.map((c) => `<option value="${c[0]}">${c[1]}</option>`).join("");
   }
@@ -11448,24 +11528,25 @@ tbody tr:hover{background:#eaf7f1}
     const now = new Date(), ym = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
     const total = expenses.reduce((a, e) => a + e.amount, 0);
     const month = expenses.filter((e) => String(e.date).startsWith(ym)).reduce((a, e) => a + e.amount, 0);
-    const fees = members.reduce((s, m) => s + (Number(m.regFee) || 0), 0);
+    const fees = members.reduce((s, m) => s + (Number(m.regFee) || 0) + (m.penalties || []).reduce((q, x) => q + (Number(x.amount) || 0), 0), 0);
     const net = fees - total;
     $("expCards").innerHTML =
       `<div class="stat-card"><div class="label">মোট খরচ</div><div class="value">৳ ${fmt(total)}</div></div>` +
       `<div class="stat-card"><div class="label">এ মাসের খরচ</div><div class="value">৳ ${fmt(month)}</div></div>` +
-      `<div class="stat-card"><div class="label">মোট রেজিস্ট্রেশন ফী (সমিতির তহবিল)</div><div class="value">৳ ${fmt(fees)}</div></div>` +
-      `<div class="stat-card"><div class="label">তহবিলের ব্যালেন্স (ফী − খরচ)</div><div class="value ${net < 0 ? "neg" : ""}">৳ ${fmt(net)}</div></div>`;
+      `<div class="stat-card"><div class="label">মোট রেজিস্ট্রেশন ফী + পেনাল্টি (সমিতির তহবিল)</div><div class="value">৳ ${fmt(fees)}</div></div>` +
+      `<div class="stat-card"><div class="label">তহবিলের ব্যালেন্স (রেজিস্ট্রেশন + পেনাল্টি − খরচ)</div><div class="value ${net < 0 ? "neg" : ""}">৳ ${fmt(net)}</div></div>`;
     const sums = {}; expenses.forEach((e) => { sums[e.category] = (sums[e.category] || 0) + e.amount; });
     $("expBreak").innerHTML = CATS.filter((c) => sums[c[0]]).map((c) =>
       `<div class="exp-cat"><span>${c[1]}</span><b>৳ ${fmt(sums[c[0]])}</b><div class="bar"><i style="width:${total ? Math.round(sums[c[0]] * 100 / total) : 0}%"></i></div></div>`).join("") || "—";
     const rows = expenses.slice().sort(byDate).filter((e) => (fc === "ALL" || e.category === fc) &&
       (!q || (e.desc + " " + e.payee).toLowerCase().includes(q)));
     $("expBody").innerHTML = rows.length ? rows.map((e) =>
-      `<tr><td>${esc(e.date)}</td><td><span class="date-chip">${catLabel(e.category)}</span></td><td>${esc(e.desc)}</td><td>${esc(e.payee)}</td>` +
+      `<tr><td>${esc(e.date)}</td><td><span class="date-chip">${catLabel(e.category)}</span></td><td>${esc(e.desc)}</td><td>${esc(e.payee)}</td><td>${esc(e.method || "—")}</td>` +
       `<td class="num">${fmt(e.amount)}</td><td class="no-print"><button type="button" class="btn btn-outline" style="padding:4px 8px;font-size:.78rem" data-exp-edit="${esc(e.id)}">✏️ এডিট</button> ` +
       `<button type="button" class="btn btn-danger" data-exp-del="${esc(e.id)}">মুছুন</button></td></tr>`).join("")
-      : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px">কোনো খরচ পাওয়া যায়নি</td></tr>`;
-    $("expFoot").innerHTML = rows.length ? `<tr><th colspan="4">মোট</th><th class="num">৳ ${fmt(rows.reduce((a, e) => a + e.amount, 0))}</th><th class="no-print"></th></tr>` : "";
+      : `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px">কোনো খরচ পাওয়া যায়নি</td></tr>`;
+    refreshDash();
+    $("expFoot").innerHTML = rows.length ? `<tr><th colspan="5">মোট</th><th class="num">৳ ${fmt(rows.reduce((a, e) => a + e.amount, 0))}</th><th class="no-print"></th></tr>` : "";
   }
   function resetExpForm() {
     editingId = null; $("expForm").reset(); $("expDate").value = getTodayIso();
@@ -11495,7 +11576,7 @@ tbody tr:hover{background:#eaf7f1}
     const rec = {
       id: editingId || "EXP" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       date: $("expDate").value || getTodayIso(), category: $("expCat").value,
-      desc: $("expDesc").value.trim().slice(0, 200), payee: $("expPayee").value.trim().slice(0, 120), amount, updatedAt: Date.now()
+      desc: $("expDesc").value.trim().slice(0, 200), payee: $("expPayee").value.trim().slice(0, 120), method: $("expMethod").value, amount, updatedAt: Date.now()
     };
     const i = expenses.findIndex((x) => x.id === rec.id);
     if (i >= 0) expenses[i] = rec; else expenses.push(rec);
@@ -11511,7 +11592,7 @@ tbody tr:hover{background:#eaf7f1}
     if (ed) {
       const x = expenses.find((r) => r.id === ed.dataset.expEdit); if (!x) return;
       editingId = x.id; $("expDate").value = x.date; $("expCat").value = x.category; $("expDesc").value = x.desc;
-      $("expPayee").value = x.payee; $("expAmount").value = x.amount;
+      $("expPayee").value = x.payee; $("expAmount").value = x.amount; $("expMethod").innerHTML = methodOpts(x.method || "");
       $("expSubmitBtn").textContent = "খরচ আপডেট করুন"; $("expCancelBtn").style.display = ""; $("expFormTitle").textContent = "✏️ খরচ এডিট করুন";
       $("expForm").scrollIntoView({ behavior: "smooth", block: "center" });
     } else if (del && confirm("এই খরচটি মুছে ফেলতে চান?")) {
@@ -11553,17 +11634,17 @@ tbody tr:hover{background:#eaf7f1}
   function addXCols(bodyId, footId) {
     const body = $(bodyId); if (!body) return;
     const table = body.closest("table"), hr = table && table.querySelector("thead tr");
-    if (hr) (isAdmin() ? [["প্রফিট মাধ্যম", ""], ["রেজি. ফী (৳)", "num"], ["ফী-র মাধ্যম", ""]] : [["প্রফিট মাধ্যম", ""]]).forEach(([t, c]) => { const th = document.createElement("th"); th.className = "bf-th-x " + c; th.textContent = t; hr.appendChild(th); });
+    if (hr) (isAdmin() ? [["রেজি. ফী (৳)", "num"]] : []).forEach(([t, c]) => { const th = document.createElement("th"); th.className = "bf-th-x " + c; th.textContent = t; hr.appendChild(th); });
     body.querySelectorAll("tr").forEach((tr) => {
       const id = tr.cells[0] && tr.cells[0].textContent.trim(), m = members.find((x) => x.id === id); if (!m) return;
-      (isAdmin() ? [[maskM(m.profitMethod), ""], [fmt(m.regFee), "num"], [maskM(m.regFeeMethod), ""]] : [[(Number(m.excelProfit) > 0 || m.profitMethod) ? "Bank" : "—", ""]]).forEach(([h, c]) => {
+      (isAdmin() ? [[fmt(m.regFee), "num"]] : []).forEach(([h, c]) => {
         const td = document.createElement("td"); td.className = "bf-x " + c; td.innerHTML = h; tr.appendChild(td);
       });
     });
     const ft = $(footId);
     if (ft) ft.querySelectorAll("tr").forEach((tr) => {
       const tot = Array.from(body.querySelectorAll("tr")).reduce((a, r) => { const m = members.find((x) => x.id === (r.cells[0] && r.cells[0].textContent.trim())); return a + (m ? Number(m.regFee) || 0 : 0); }, 0);
-      (isAdmin() ? [["", ""], ["৳ " + fmt(tot), "num"], ["", ""]] : [["", ""]]).forEach(([h, c]) => { const td = document.createElement("td"); td.className = "bf-x " + c; td.textContent = h; tr.appendChild(td); });
+      (isAdmin() ? [["৳ " + fmt(tot), "num"]] : []).forEach(([h, c]) => { const td = document.createElement("td"); td.className = "bf-x " + c; td.textContent = h; tr.appendChild(td); });
     });
   }
   function syncCols() {
@@ -11624,18 +11705,185 @@ tbody tr:hover{background:#eaf7f1}
     showToast(f === "regFee" ? "রেজিস্ট্রেশন ফী সেভ হয়েছে!" : f === "profitMethod" ? "প্রফিটের মাধ্যম সেভ হয়েছে!" : "ফী-র মাধ্যম সেভ হয়েছে!");
   });
   function regCard() {
-    const box = $("summaryCards"); if (!box || box.querySelector(".bf-reg") || !currentUser || !isAdmin()) return;
-    const tot = getVisibleMembers().reduce((a, m) => a + (Number(m.regFee) || 0), 0);
-    box.insertAdjacentHTML("beforeend", `<div class="stat-card bf-reg"><div class="label">${isAdmin() ? "মোট রেজিস্ট্রেশন ফী" : "আপনার রেজিস্ট্রেশন ফী"}</div><div class="value">৳ ${fmt(tot)}</div></div>`);
+    const box = $("summaryCards"); if (!box || !currentUser || !isAdmin()) return;
+    const old = box.querySelector(".bf-reg"); if (old) old.remove();
+    const fees = members.reduce((s, m) => s + (Number(m.regFee) || 0) + (m.penalties || []).reduce((q, x) => q + (Number(x.amount) || 0), 0), 0);
+    const ex = expenses.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+    box.insertAdjacentHTML("beforeend", `<div class="stat-card bf-reg"><div class="label">সমিতির তহবিল (রেজিস্ট্রেশন + পেনাল্টি − খরচ)</div><div class="value ${fees - ex < 0 ? "neg" : ""}">৳ ${fmt(fees - ex)}</div></div>`);
   }
+  function refreshDash() { regCard(); renderHoldings(); }
+
+  /* ---------- 5c. Profit & penalty entries, money held per method ---------- */
+  const mName = (v) => ((v && v !== "Excel Record" && String(v).trim()) ? String(v).trim() : "অনির্ধারিত");
+  const newId = (p) => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  const TYPE_LABEL = { profit: "প্রফিট জমা", penalty: "পেনাল্টি" };
+  const arrOf = (type) => (type === "profit" ? "profitEntries" : "penalties");
+  let ppEdit = null;
+
+  function holdings() {
+    const H = {};
+    const add = (m, k, a) => { a = Number(a) || 0; if (!a) return; const key = mName(m); (H[key] = H[key] || { dep: 0, pr: 0, reg: 0, pen: 0, exp: 0 })[k] += a; };
+    transactions.forEach((t) => add(t.method, "dep", t.amount));
+    members.forEach((m) => {
+      let s = 0;
+      (m.profitEntries || []).forEach((e) => { add(e.method, "pr", e.amount); s += Number(e.amount) || 0; });
+      const rest = (Number(m.excelProfit) || 0) - s; if (rest > 0) add(m.profitMethod, "pr", rest);
+      add(m.regFeeMethod, "reg", m.regFee);
+      (m.penalties || []).forEach((p) => add(p.method, "pen", p.amount));
+    });
+    expenses.forEach((e) => add(e.method, "exp", e.amount));
+    return H;
+  }
+  function renderHoldings() {
+    let p = $("holdPanel");
+    if (!isAdmin()) { if (p) p.remove(); return; }
+    const box = $("summaryCards"); if (!box) return;
+    if (!p) { p = document.createElement("div"); p.id = "holdPanel"; p.className = "panel"; box.insertAdjacentElement("afterend", p); }
+    const H = holdings(), keys = Object.keys(H);
+    const fundOf = (h) => h.reg + h.pen - h.exp, totOf = (h) => h.dep + fundOf(h);
+    keys.sort((a, b) => totOf(H[b]) - totOf(H[a]));
+    const T = { dep: 0, reg: 0, pen: 0, exp: 0 };
+    const r1 = keys.filter((k) => H[k].dep || H[k].reg || H[k].pen || H[k].exp).map((k) => { const h = H[k]; Object.keys(T).forEach((x) => { T[x] += h[x]; });
+      return `<tr><td><strong>${esc(k)}</strong></td><td class="num">${fmt(h.dep)}</td><td class="num">${fmt(h.reg)}</td><td class="num">${fmt(h.pen)}</td><td class="num">${fmt(h.exp)}</td><td class="num">${fmt(fundOf(h))}</td><td class="num"><strong>${fmt(totOf(h))}</strong></td></tr>`; }).join("");
+    const fT = T.reg + T.pen - T.exp;
+    let tp = 0;
+    const r2 = keys.filter((k) => H[k].pr).sort((a, b) => H[b].pr - H[a].pr).map((k) => { tp += H[k].pr; return `<tr><td><strong>${esc(k)}</strong></td><td class="num">${fmt(H[k].pr)}</td></tr>`; }).join("");
+    p.innerHTML = '<h2 style="margin-bottom:10px;">💼 মাধ্যম অনুযায়ী মোট টাকা (প্রফিট বাদে)</h2><div class="table-wrap"><table><thead><tr><th>মাধ্যম</th><th class="num">মাসিক জমা</th><th class="num">রেজিস্ট্রেশন ফী</th><th class="num">পেনাল্টি</th><th class="num">খরচ (−)</th><th class="num">রেজিস্ট্রেশন + পেনাল্টি − খরচ (তহবিল)</th><th class="num">সর্বমোট (জমা + তহবিল)</th></tr></thead><tbody>' + r1 +
+      `</tbody><tfoot><tr><th>সর্বমোট</th><th class="num">${fmt(T.dep)}</th><th class="num">${fmt(T.reg)}</th><th class="num">${fmt(T.pen)}</th><th class="num">${fmt(T.exp)}</th><th class="num">৳ ${fmt(fT)}</th><th class="num">৳ ${fmt(T.dep + fT)}</th></tr></tfoot></table></div>` +
+      '<h2 style="margin:18px 0 10px;">🌱 প্রফিটের টাকা (আলাদা — সর্বমোটে ধরা হয়নি)</h2><div class="table-wrap"><table><thead><tr><th>মাধ্যম</th><th class="num">প্রফিট</th></tr></thead><tbody>' + (r2 || '<tr><td colspan="2" style="text-align:center;color:var(--muted)">—</td></tr>') +
+      `</tbody><tfoot><tr><th>সর্বমোট</th><th class="num">৳ ${fmt(tp)}</th></tr></tfoot></table></div>`;
+  }
+
+  function allEntries() {
+    const r = [];
+    members.forEach((m) => ["profit", "penalty"].forEach((t) => (m[arrOf(t)] || []).forEach((e) => r.push(Object.assign({}, e, { type: t, mid: m.id, mname: m.name })))));
+    return r.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || String(b.id).localeCompare(String(a.id)));
+  }
+  function fillPP() {
+    const opts = members.map((m) => `<option value="${esc(m.id)}">${esc(m.name)} (${esc(m.id)})</option>`).join("");
+    const cm = $("ppMember").value, cf = $("ppFilterMember").value;
+    $("ppMember").innerHTML = opts; $("ppFilterMember").innerHTML = '<option value="ALL">সকল সদস্য</option>' + opts;
+    if (cm) $("ppMember").value = cm; if (cf) $("ppFilterMember").value = cf;
+  }
+  function resetPP() {
+    ppEdit = null; $("ppForm").reset(); $("ppDate").value = getTodayIso();
+    $("ppSubmitBtn").textContent = "এন্ট্রি সেভ করুন"; $("ppCancelBtn").style.display = "none"; $("ppFormTitle").textContent = "➕ নতুন এন্ট্রি";
+  }
+  function renderPP() {
+    if (!isAdmin()) return;
+    if ($("ppMember").options.length !== members.length) fillPP();
+    const cur = $("ppMethod").value; $("ppMethod").innerHTML = methodOpts(cur);
+    const fm = $("ppFilterMember").value || "ALL", ft = $("ppFilterType").value || "ALL";
+    const all = allEntries();
+    const sum = (t) => all.filter((e) => e.type === t).reduce((a, e) => a + (Number(e.amount) || 0), 0);
+    $("ppCards").innerHTML = `<div class="stat-card"><div class="label">মোট প্রফিট জমা</div><div class="value">৳ ${fmt(sum("profit"))}</div></div><div class="stat-card"><div class="label">মোট পেনাল্টি</div><div class="value">৳ ${fmt(sum("penalty"))}</div></div>`;
+    const rows = all.filter((e) => (fm === "ALL" || e.mid === fm) && (ft === "ALL" || e.type === ft));
+    $("ppBody").innerHTML = rows.length ? rows.map((e) =>
+      `<tr><td>${esc(e.date)}</td><td>${esc(e.mname)} (${esc(e.mid)})</td><td><span class="date-chip">${TYPE_LABEL[e.type]}</span></td><td class="num">${fmt(e.amount)}</td><td>${esc(e.method || "—")}</td><td>${esc(e.note || "")}</td>` +
+      `<td class="no-print"><button type="button" class="btn btn-outline" style="padding:4px 8px;font-size:.78rem" data-pp-edit="${esc(e.id)}" data-mid="${esc(e.mid)}" data-type="${e.type}">✏️ এডিট</button> ` +
+      `<button type="button" class="btn btn-danger" data-pp-del="${esc(e.id)}" data-mid="${esc(e.mid)}" data-type="${e.type}">মুছুন</button></td></tr>`).join("")
+      : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px">কোনো এন্ট্রি পাওয়া যায়নি</td></tr>';
+    $("ppFoot").innerHTML = rows.length ? `<tr><th colspan="3">মোট</th><th class="num">৳ ${fmt(rows.reduce((a, e) => a + (Number(e.amount) || 0), 0))}</th><th colspan="3"></th></tr>` : "";
+  }
+  function removeEntry(mid, type, id) {
+    const m = members.find((x) => x.id === mid); if (!m) return null;
+    const old = (m[arrOf(type)] || []).find((x) => x.id === id); if (!old) return m;
+    if (type === "profit") m.excelProfit = Math.max(0, (Number(m.excelProfit) || 0) - (Number(old.amount) || 0));
+    m[arrOf(type)] = m[arrOf(type)].filter((x) => x.id !== id);
+    return m;
+  }
+  function commitMembers(list) { saveData(); new Set(list.filter(Boolean)).forEach((m) => syncMemberCloud(m)); renderAll(); }
+  $("ppForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!isAdmin()) { deny(); return; }
+    const m = members.find((x) => x.id === $("ppMember").value); if (!m) { showToast("সদস্য বাছাই করুন!"); return; }
+    const amount = Math.round(Number($("ppAmount").value)); if (!(amount > 0)) { showToast("সঠিক পরিমাণ দিন!"); return; }
+    const type = $("ppType").value, wasEdit = !!ppEdit, touched = [m];
+    const rec = { id: ppEdit ? ppEdit.id : newId("PE"), date: $("ppDate").value || getTodayIso(), amount, method: $("ppMethod").value, note: $("ppNote").value.trim().slice(0, 120) };
+    if (ppEdit) touched.push(removeEntry(ppEdit.mid, ppEdit.type, ppEdit.id));
+    (m[arrOf(type)] = m[arrOf(type)] || []).push(rec);
+    if (type === "profit") m.excelProfit = (Number(m.excelProfit) || 0) + amount;
+    commitMembers(touched); showToast(wasEdit ? "এন্ট্রি আপডেট হয়েছে!" : "এন্ট্রি সেভ হয়েছে!");
+    resetPP(); renderPP();
+  });
+  $("ppCancelBtn").addEventListener("click", resetPP);
+  $("ppBody").addEventListener("click", (e) => {
+    if (!isAdmin()) return;
+    const ed = e.target.closest("[data-pp-edit]"), del = e.target.closest("[data-pp-del]");
+    if (ed) {
+      const m = members.find((x) => x.id === ed.dataset.mid), r = m && (m[arrOf(ed.dataset.type)] || []).find((x) => x.id === ed.dataset.ppEdit); if (!r) return;
+      ppEdit = { id: r.id, mid: m.id, type: ed.dataset.type };
+      $("ppMember").value = m.id; $("ppType").value = ed.dataset.type; $("ppDate").value = r.date; $("ppAmount").value = r.amount;
+      $("ppMethod").innerHTML = methodOpts(r.method || ""); $("ppNote").value = r.note || "";
+      $("ppSubmitBtn").textContent = "এন্ট্রি আপডেট করুন"; $("ppCancelBtn").style.display = ""; $("ppFormTitle").textContent = "✏️ এন্ট্রি এডিট করুন";
+      $("ppForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    } else if (del && confirm("এই এন্ট্রি মুছে ফেলতে চান?")) {
+      commitMembers([removeEntry(del.dataset.mid, del.dataset.type, del.dataset.ppDel)]); showToast("এন্ট্রি মুছে ফেলা হয়েছে।"); renderPP();
+    }
+  });
+  $("ppFilterMember").addEventListener("change", renderPP);
+  $("ppFilterType").addEventListener("change", renderPP);
+  $("ppTabBtn").addEventListener("click", () => { renderPP(); });
+
+  function renderMyEntries() {
+    let p = $("myEntries");
+    const m = (!isAdmin() && currentUser) ? getVisibleMembers()[0] : null;
+    const rows = m ? allEntries().filter((e) => e.mid === m.id && e.type === "profit") : [];
+    if (!rows.length) { if (p) p.remove(); return; }
+    if (!p) { p = document.createElement("div"); p.id = "myEntries"; p.className = "panel"; $("tab-summary").appendChild(p); }
+    p.innerHTML = '<h2 style="margin-bottom:10px;">💰 আপনার প্রফিটের বিবরণ</h2><div class="table-wrap"><table><thead><tr><th>তারিখ</th><th class="num">প্রফিট (৳)</th><th>মাধ্যম</th></tr></thead><tbody>' +
+      rows.map((e) => `<tr><td>${esc(e.date)}</td><td class="num">${fmt(e.amount)}</td><td>Bank</td></tr>`).join("") + "</tbody></table></div>";
+  }
+
+  /* ---------- 5d. A share increase counts from the chosen year only ---------- */
+  const askYear = (def) => { const r = prompt("নতুন শেয়ার সংখ্যা কোন সাল থেকে কার্যকর হবে? (যেমন: " + def + ")", String(def)); if (r === null) return null; const y = parseInt(r, 10); return (y >= 2025 && y <= 2100) ? y : null; };
+  const curYear = () => parseInt(String(($("calcDate") && $("calcDate").value) || getTodayIso()).slice(0, 4), 10) || new Date().getFullYear();
+  function trackShares(m, oldN, newN, year) {
+    let h = Array.isArray(m.shareHistory) ? m.shareHistory.slice() : [];
+    if (!h.length) h = [{ year: 0, shares: oldN }];
+    h = h.filter((e) => Number(e.year) !== year); h.push({ year, shares: newN });
+    m.shareHistory = h.sort((a, b) => a.year - b.year);
+  }
+  const _ums5d = window.updateMemberShares;
+  window.updateMemberShares = function (id, val) {
+    const m = members.find((x) => x.id === id);
+    if (isAdmin() && m) {
+      const n = Math.max(1, parseInt(val, 10) || 1), old = Number(m.shares) || 1;
+      if (n !== old) { const y = askYear(curYear()); if (y === null) { renderAll(); return; } trackShares(m, old, n, y); }
+    }
+    return _ums5d.apply(this, arguments);
+  };
+  const shHist = document.createElement("div");
+  shHist.id = "bfShareHist"; shHist.style.cssText = "font-size:.78rem;color:var(--muted);margin-top:4px";
+  $("editMemberShares").insertAdjacentElement("afterend", shHist);
+  const _emi5d = window.editMemberInfo;
+  window.editMemberInfo = function (id) {
+    const m = members.find((x) => x.id === id);
+    window.__bfOld = m ? { m, shares: Number(m.shares) || 1 } : null;
+    const r = _emi5d.apply(this, arguments);
+    const h = m && Array.isArray(m.shareHistory) && m.shareHistory.length > 1 ? m.shareHistory : null;
+    shHist.textContent = h ? "শেয়ার ইতিহাস: " + h.map((e) => (e.year ? e.year + " সাল থেকে: " : "শুরুতে: ") + e.shares).join(" → ") : "";
+    return r;
+  };
+  const _brf5d = window.bfReadFeeFields;
+  window.bfReadFeeFields = function (m) {
+    const o = window.__bfOld;
+    if (o && o.m === m && (Number(m.shares) || 1) !== o.shares) {
+      const y = askYear(curYear());
+      if (y === null) m.shares = o.shares; else trackShares(m, o.shares, Number(m.shares) || 1, y);
+    }
+    return _brf5d.apply(this, arguments);
+  };
 
   /* ---------- 6. Hooks into the existing app ---------- */
   const _arv = window.applyRoleView;
   window.applyRoleView = function () {
     _arv();
     syncCols();
+    renderHoldings();
+    renderMyEntries();
     if (isAdmin()) {
-      loadExp(); fillCatSelects(); resetExpForm(); renderExpenses(); startExpSync();
+      loadExp(); fillCatSelects(); resetExpForm(); fillPP(); resetPP(); renderExpenses(); startExpSync();
       const p = getAdminPass();
       if (p === "1234" || p === "H$" + hashPin("admin", "1234")) setTimeout(() => showToast("ডিফল্ট পিন (1234) ব্যবহার হচ্ছে — নিরাপত্তার জন্য এখনই অ্যাডমিন পিন বদলান।"), 900);
     }
@@ -11643,16 +11891,19 @@ tbody tr:hover{background:#eaf7f1}
   const _rcat = window.renderCurrentActiveTab;
   window.renderCurrentActiveTab = function () {
     if (typeof activeTabName !== "undefined" && activeTabName === "expense") { renderExpenses(); return; }
+    if (typeof activeTabName !== "undefined" && activeTabName === "pp") { renderPP(); return; }
     _rcat();
     syncCols();
-    if (typeof activeTabName !== "undefined" && activeTabName === "dashboard") regCard();
+    if (typeof activeTabName !== "undefined" && activeTabName === "dashboard") { regCard(); renderHoldings(); }
+    if (typeof activeTabName !== "undefined" && activeTabName === "summary") renderMyEntries();
   };
   const _lo = window.logout;
   window.logout = function () {
     _lo();
     expenses = []; editingId = null; expSyncOn = false;
     if (window.fbSync && window.fbSync.stopExpenses) window.fbSync.stopExpenses();
-    ["expCards", "expBody", "expFoot", "expBreak"].forEach((id) => { const el = $(id); if (el) el.innerHTML = ""; });
+    ["holdPanel", "myEntries"].forEach((id) => { const el = $(id); if (el) el.remove(); });
+    ["expCards", "expBody", "expFoot", "expBreak", "ppCards", "ppBody", "ppFoot"].forEach((id) => { const el = $(id); if (el) el.innerHTML = ""; });
     document.querySelectorAll(".bf-th-act,.bf-act,.bf-th-x,.bf-x,.bf-th-au,.bf-au").forEach((x) => x.remove());
   };
 
@@ -11707,6 +11958,9 @@ tbody tr:hover{background:#eaf7f1}
         ...(Number(m.regFee) > 0 ? { regFee: Math.round(Number(m.regFee)) } : {}),
         ...(m.regFeeMethod ? { regFeeMethod: String(m.regFeeMethod).slice(0, 60) } : {}),
         ...(m.profitMethod ? { profitMethod: String(m.profitMethod).slice(0, 60) } : {}),
+        ...(Array.isArray(m.shareHistory) && m.shareHistory.length ? { shareHistory: m.shareHistory.slice(0, 30).map((e) => ({ year: Math.round(Number(e.year) || 0), shares: Math.max(1, Math.round(Number(e.shares) || 1)) })) } : {}),
+        ...(Array.isArray(m.profitEntries) && m.profitEntries.length ? { profitEntries: m.profitEntries.slice(0, 200).map((e) => ({ id: String(e.id || "").slice(0, 40), date: String(e.date || "").slice(0, 20), amount: Math.max(0, Math.round(Number(e.amount) || 0)), method: String(e.method || "").slice(0, 60), note: String(e.note || "").slice(0, 120) })) } : {}),
+        ...(Array.isArray(m.penalties) && m.penalties.length ? { penalties: m.penalties.slice(0, 200).map((e) => ({ id: String(e.id || "").slice(0, 40), date: String(e.date || "").slice(0, 20), amount: Math.max(0, Math.round(Number(e.amount) || 0)), method: String(e.method || "").slice(0, 60), note: String(e.note || "").slice(0, 120) })) } : {}),
         updatedAt: Date.now()
       };
       if (typeof m.excelMarginPct === "number" && !isNaN(m.excelMarginPct) && m.excelMarginPct >= 0) {
