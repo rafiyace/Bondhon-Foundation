@@ -11418,6 +11418,7 @@ tbody tr:hover{background:#eaf7f1}
     ["Profit & Registration (শুধু অ্যাডমিন)", "Profit & Registration (Admin only)"]
   );
   PAIRS.push(
+    ["তহবিল", "Fund"], ["সর্বমোট", "Grand total"],
     ["🗑 শেয়ার ইতিহাস মুছুন", "🗑 Clear share history"],
     ["শেয়ার ইতিহাস মুছে ফেলা হয়েছে।", "Share history cleared."],
     ["শেয়ার ইতিহাস মুছে ফেলতে চান? বর্তমান শেয়ার সংখ্যাই সব সালে ধরা হবে।", "Clear share history? The current share count will apply to all years."],
@@ -11798,7 +11799,7 @@ tbody tr:hover{background:#eaf7f1}
     }).join("");
     const fT = T.reg + T.pen - T.exp;
     const gT = T.dep + T.pr + fT;
-    p.innerHTML = `<h2 style="margin-bottom:10px;">💼 মাধ্যম অনুযায়ী মোট টাকা</h2><div class="table-wrap"><table><thead><tr><th>মাধ্যম</th><th class="num">মাসিক জমা</th><th class="num">প্রফিট</th><th class="num">রেজিস্ট্রেশন ফী</th><th class="num">পেনাল্টি</th><th class="num">খরচ (−)</th><th class="num">তহবিল (রেজি. + পেনাল্টি − খরচ)</th><th class="num">সর্বমোট (জমা + প্রফিট + রেজি. + পেনাল্টি − খরচ)</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th>সর্বমোট</th><th class="num">${fmt(T.dep)}</th><th class="num">${fmt(T.pr)}</th><th class="num">${fmt(T.reg)}</th><th class="num">${fmt(T.pen)}</th><th class="num">${fmt(T.exp)}</th><th class="num">৳ ${fmt(fT)}</th><th class="num">৳ ${fmt(gT)}</th></tr></tfoot></table></div>`;
+    p.innerHTML = `<h2 style="margin-bottom:10px;">💼 মাধ্যম অনুযায়ী মোট টাকা</h2><div class="table-wrap"><table><thead><tr><th>মাধ্যম</th><th class="num">মাসিক জমা</th><th class="num">প্রফিট</th><th class="num">রেজিস্ট্রেশন ফী</th><th class="num">পেনাল্টি</th><th class="num">খরচ (−)</th><th class="num">তহবিল</th><th class="num">সর্বমোট</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th>সর্বমোট</th><th class="num">${fmt(T.dep)}</th><th class="num">${fmt(T.pr)}</th><th class="num">${fmt(T.reg)}</th><th class="num">${fmt(T.pen)}</th><th class="num">${fmt(T.exp)}</th><th class="num">৳ ${fmt(fT)}</th><th class="num">৳ ${fmt(gT)}</th></tr></tfoot></table></div>`;
   }
 
   function allEntries() {
